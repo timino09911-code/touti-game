@@ -75,7 +75,8 @@ html[lang="fr"] .hero h1,html[lang="fr"] .section h2{font-family:Georgia,"Times 
   padding:.85rem 3.2rem;box-shadow:0 10px 26px rgba(198,161,91,.32),inset 0 1px 0 #fff9,inset 0 0 0 3px rgba(255,248,225,.35);
   transition:transform .15s}
 .cta:hover{transform:translateY(-2px)}
-.cta-note{display:block;margin-top:.55rem;font-size:.9rem;color:#d6c69c}
+.cta-note{display:block;margin-top:.65rem;font-size:.98rem;line-height:1.9;color:#eadfc6}
+.cta-note .cta-600{color:var(--gold2);font-weight:700;font-size:1.22em;letter-spacing:.02em}
 .hero-cards{display:flex;justify-content:center;gap:.7rem;margin-top:1.5rem;direction:ltr;position:relative;z-index:1}
 .hero-cards .pcard{transform:rotate(var(--r,0deg)) translateY(var(--y,0))}
 .section{max-width:1080px;margin:0 auto;padding:1.5rem 1rem}
@@ -344,7 +345,7 @@ body::before{height:4px;background:linear-gradient(90deg,#8c3049,var(--gold) 50%
 .arch::after{height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);border-top:none}
 .star-medal{width:84px;height:84px}
 .hero .sub{color:#f2e7cf;font-weight:500}
-.cta-note{color:#eadfc6;font-size:.95rem}
+.cta-note{color:#eadfc6;font-size:clamp(.9rem,4.2vw,.98rem);line-height:1.9}
 .lang-btn{background:rgba(7,30,24,.88);color:var(--ivory)}
 .section h2{color:#f0d9a8}
 .section h2::before,.section h2::after{height:1px;border:none;opacity:1;
@@ -484,7 +485,7 @@ footer{color:#dccba6}
       <h1 data-fr-html="Vivez l'ambiance du <span class='gold'>Touti marocain</span>">عيش أجواء <span class="gold">التوتي المغربي</span></h1>
       <p class="sub" data-fr="Le jeu marocain authentique… maintenant en ligne">اللعبة المغربية الأصيلة… دابا أونلاين</p>
       <button class="cta" id="playBtn" data-fr="Jouer maintenant">العب الآن</button>
-      <span class="cta-note" data-fr="Vous et votre partenaire contre deux adversaires — table à quatre, première équipe à 600 gagne">أنت وشريكك ضد خصمين — طاولة رباعية، أول فريق يوصل 600 يربح</span>
+      <span class="cta-note" data-fr-html="Vous et votre partenaire contre deux adversaires<br>table à quatre — première équipe à <strong class='cta-600'>600</strong> gagne">أنت وشريكك ضد خصمين — طاولة رباعية<br>أول فريق يوصل <strong class="cta-600">600</strong> يربح</span>
       <div class="hero-cards" id="heroCards" aria-hidden="true"></div>
     </div>
   </header>
