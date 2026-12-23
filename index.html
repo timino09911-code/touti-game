@@ -111,6 +111,9 @@ footer{text-align:center;padding:1.4rem 1rem 1.2rem;color:#c3b184;font-size:.92r
 .lang-btn{background:rgba(8,34,27,.72);border:1px solid var(--line);color:#ecdfc4;border-radius:999px;
   padding:.4rem 1.5rem;font-weight:700;font-size:.98rem;transition:all .15s}
 .lang-btn.on{background:linear-gradient(180deg,#efd49c,var(--gold));color:#2b1f08;border-color:var(--gold-dark)}
+.lang-toggle{flex-wrap:wrap}
+.sound-home{display:inline-flex;align-items:center;gap:.4rem;border-color:rgba(198,161,91,.75)}
+.sound-home .sound-ico{font-size:1.02rem;line-height:1}
 .suits-row{display:flex;justify-content:center;gap:.8rem;flex-wrap:wrap;margin:.2rem 0 1rem}
 .suit-item{text-align:center;font-weight:700;color:var(--ivory);background:var(--panel);
   border:1px solid var(--line);border-radius:16px 16px 12px 12px;padding:.6rem .95rem .5rem;
@@ -481,6 +484,7 @@ footer{color:#dccba6}
       <div class="lang-toggle" role="group" aria-label="اللغة / Langue">
         <button class="lang-btn on" data-lang="ar">العربية</button>
         <button class="lang-btn" data-lang="fr">Français</button>
+        <button class="lang-btn sound-home" id="homeSoundBtn" aria-label="الموسيقى الهادئة في الخلفية" title="موسيقى هادئة في الخلفية"><span class="sound-ico" id="homeSoundIco">🔊</span><span data-fr="Musique">الموسيقى</span></button>
       </div>
       <h1 data-fr-html="Vivez l'ambiance du <span class='gold'>Touti marocain</span>">عيش أجواء <span class="gold">التوتي المغربي</span></h1>
       <p class="sub" data-fr="Le jeu marocain authentique… maintenant en ligne">اللعبة المغربية الأصيلة… دابا أونلاين</p>
@@ -1076,11 +1080,13 @@ function beep(freq,dur){
   }catch(e){}
 }
 /* ---- Background music: very calm, sparse oud for focus, played
-   quietly in the background during the game. Slow single notes with
-   long rests between them, no percussion and no drone, at low volume
-   so it never fights the player's concentration. It starts by itself
-   when the player taps Play (that tap is the user gesture browsers
-   require for sound); the speaker button mutes it.
+   quietly in the background on the home page and during the game.
+   Slow single notes with long rests between them, no percussion and
+   no drone, at low volume so it never fights the player's
+   concentration. Browsers only allow sound after a user gesture, so
+   it starts on the first tap/key press anywhere on the home page
+   (or the Play tap) and then keeps playing seamlessly into the game
+   and back home; the speaker/music buttons mute it.
    No external player and no link are shown. ---- */
 function pluck(freq,vol,when,dest,decay){
   var ctx=audioCtx,t=when||ctx.currentTime,dec=decay||1.5;
@@ -1212,7 +1218,7 @@ function startSynthMusic(){
   startBreeze();
   bgNextTime=ctx.currentTime+.12;
   bgTimer=setInterval(function(){
-    if(!soundOn||!$('game').classList.contains('on'))return;
+    if(!soundOn||!wantBgMusic)return; /* home page and game alike */
     if(bgNextTime<audioCtx.currentTime-.1)bgNextTime=audioCtx.currentTime+.06;
     while(bgNextTime<audioCtx.currentTime+.75){
       scheduleBgStep(bgStep%BG_TOTAL,bgNextTime);
@@ -1235,7 +1241,7 @@ function stopSynthMusic(){
   }
 }
 var wantBgMusic=false;
-function startBgMusic(){ /* starts inside the Play tap, so sound is allowed */
+function startBgMusic(){ /* called from a tap/key press, so sound is allowed; idempotent */
   if(!soundOn)return;
   wantBgMusic=true;
   startSynthMusic();
@@ -1421,7 +1427,8 @@ function hideModal(){$("modal").classList.remove("on");}
 $("modalBtn").addEventListener("click",function(){hideModal();if(modalAction)modalAction();});
 $("modalExit").addEventListener("click",exitToHome);
 function exitToHome(){
-  clearTimers();hideModal();stopBgMusic();
+  clearTimers();hideModal();
+  if(soundOn)startBgMusic(); /* music carries on over the home page */
   $("game").classList.remove("on");$("home").style.display="";
   window.scrollTo(0,0);
 }
@@ -1436,10 +1443,33 @@ $("playBtn").addEventListener("click",startGame);
 $("playBtn2").addEventListener("click",startGame);
 $("exitBtn").addEventListener("click",exitToHome);
 $("newMatchBtn").addEventListener("click",function(){hideModal();newMatch();toast("مباراة جديدة");});
-$("soundBtn").addEventListener("click",function(){
-  soundOn=!soundOn;$("soundBtn").textContent=soundOn?"🔊":"🔇";
+function updateSoundButtons(){
+  $("soundBtn").textContent=soundOn?"🔊":"🔇";
+  $("homeSoundIco").textContent=soundOn?"🔊":"🔇";
+  $("homeSoundBtn").classList.toggle("on",soundOn);
+}
+function toggleSound(){
+  soundOn=!soundOn;updateSoundButtons();
   if(soundOn){beep(700,.07);startBgMusic();}else stopBgMusic();
-});
+}
+$("soundBtn").addEventListener("click",toggleSound);
+$("homeSoundBtn").addEventListener("click",toggleSound);
+updateSoundButtons();
+/* Home page music: browsers block sound before any interaction, so
+   start the calm background music on the first tap or key press on
+   the home page. Taps on the music button itself are left to the
+   toggle above, and a muted choice is never overridden. */
+(function(){
+  function armHomeMusic(e){
+    var t=e.target;
+    if(t&&t.closest&&t.closest("#homeSoundBtn,#soundBtn"))return;
+    document.removeEventListener("pointerdown",armHomeMusic);
+    document.removeEventListener("keydown",armHomeMusic);
+    if(soundOn&&!$("game").classList.contains("on"))startBgMusic();
+  }
+  document.addEventListener("pointerdown",armHomeMusic);
+  document.addEventListener("keydown",armHomeMusic);
+})();
 
 /* language toggle: rules AR/FR + main UI labels */
 function setLang(lang){
@@ -1453,12 +1483,12 @@ function setLang(lang){
   });
   $("rulesAr").hidden=lang!=="ar";
   $("rulesFr").hidden=lang!=="fr";
-  Array.prototype.forEach.call(document.querySelectorAll(".lang-btn"),function(btn){
+  Array.prototype.forEach.call(document.querySelectorAll(".lang-btn[data-lang]"),function(btn){
     btn.classList.toggle("on",btn.getAttribute("data-lang")===lang);
   });
   document.documentElement.lang=lang==="fr"?"fr":"ar";
 }
-Array.prototype.forEach.call(document.querySelectorAll(".lang-btn"),function(btn){
+Array.prototype.forEach.call(document.querySelectorAll(".lang-btn[data-lang]"),function(btn){
   btn.addEventListener("click",function(){setLang(btn.getAttribute("data-lang"));});
 });
 
