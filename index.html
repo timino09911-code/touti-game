@@ -386,6 +386,22 @@ footer{color:#dccba6}
   linear-gradient(180deg,#15503f,#0c3128)}
 .modal-star{width:56px;height:56px}
 @media (max-width:560px){.star-medal{width:68px;height:68px}.rules-panel{padding-inline:1.05rem}}
+/* Atout banner: stays written at the top for the whole round once chosen */
+.atout-banner{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:.35rem .65rem;
+  width:fit-content;max-width:100%;min-height:56px;margin:.55rem auto .05rem;padding:.35rem 1.15rem;
+  border-radius:999px;border:1.5px dashed rgba(198,161,91,.45);background:rgba(7,30,24,.72);text-align:center}
+.atout-banner .atout-label{font-size:.95rem;font-weight:600;color:#eadfc6}
+.atout-banner .atout-wait{font-size:.95rem;color:#cdbd97}
+.atout-banner.on{border:2px solid var(--gold);background:linear-gradient(180deg,#15503f,#0c3128);
+  box-shadow:0 8px 22px rgba(0,0,0,.45),inset 0 0 0 2px rgba(198,161,91,.25)}
+.atout-banner .mini-card{width:30px;margin:0;border-radius:3px}
+.atout-banner .atout-name{font-size:1.5rem;font-weight:800;line-height:1.25;color:var(--gold2)}
+.atout-banner .atout-by{font-size:.92rem;color:#dccba6}
+.atout-banner .atout-by b{color:var(--gold2);font-size:1.05rem}
+@keyframes atoutPop{0%{transform:scale(.82)}55%{transform:scale(1.07)}100%{transform:scale(1)}}
+.atout-banner.pop{animation:atoutPop .55s ease}
+@media (max-width:560px){.atout-banner{min-height:50px;padding:.3rem .9rem;gap:.25rem .5rem}
+  .atout-banner .atout-name{font-size:1.32rem}.atout-banner .mini-card{width:26px}}
 </style>
 </head>
 <body class="page-bg">
@@ -472,7 +488,7 @@ footer{color:#dccba6}
 
       <div class="rule-item">
         <h4>1. توزيع الورق</h4>
-        <p>كنلعبو بـ40 ورقة. كل لاعب كياخذ 10 ورقات. الأوراق فيها 4 ألوان: الذهب، الكوبا، السيف والعصي.</p>
+        <p>كنلعبو بـ40 ورقة. كل لاعب كياخذ 10 ورقات. الأوراق فيها 4 ألوان: الذهب، لكحل، شباضة والگوباص.</p>
       </div>
       <div class="rule-item">
         <h4>2. الشرا (المزايدة)</h4>
@@ -529,7 +545,7 @@ footer{color:#dccba6}
 
       <div class="rule-item">
         <h4>1. Distribution des cartes</h4>
-        <p>On joue avec 40 cartes. Chaque joueur reçoit 10 cartes. Les cartes comportent 4 couleurs : l'Or (Oros), la Coupe (Copas), l'Épée (Espadas) et le Bâton (Bastos).</p>
+        <p>On joue avec 40 cartes. Chaque joueur reçoit 10 cartes. Les cartes comportent 4 couleurs : الذهب (Dheb, l'Or), لكحل (Lekhel, le Bâton), شباضة (Chbada, l'Épée) et الگوباص (Koubbas, la Coupe).</p>
       </div>
       <div class="rule-item">
         <h4>2. Les enchères (Chra)</h4>
@@ -593,6 +609,7 @@ footer{color:#dccba6}
     <button class="icon-btn" id="soundBtn" aria-label="الصوت">🔊</button>
     <button class="icon-btn" id="newMatchBtn" data-fr="Nouvelle partie">مباراة جديدة</button>
   </div>
+  <div class="atout-banner waiting" id="atoutBanner" aria-live="polite"><span class="atout-label">الأتو:</span><span class="atout-wait">مازال ما تختارش</span></div>
   <div class="scoreboard">
     <div class="score us"><div><div class="who" data-fr="Nous">نحن</div><div class="small" id="usRound">نقاط الجولة: 0</div></div><div class="big" id="usScore">0</div></div>
     <div class="score them"><div><div class="who" data-fr="Adversaires">الخصوم</div><div class="small" id="themRound">نقاط الجولة: 0</div></div><div class="big" id="themScore">0</div></div>
@@ -614,7 +631,7 @@ footer{color:#dccba6}
     <div class="bid-row" id="bidRow"></div>
   </div>
   <div class="panel" id="trumpPanel">
-    <div class="panel-title">ربحت المزايدة! اختر الترونفو (اللون الرابح)</div>
+    <div class="panel-title">ربحت المزايدة! اختر الأتو (اللون الرابح)</div>
     <div class="bid-row" id="trumpRow"></div>
   </div>
 
@@ -642,10 +659,10 @@ footer{color:#dccba6}
 "use strict";
 /* ================= Touti engine ================= */
 var SUITS=[
- {id:"oros",   name:"ذهب",  color:"#a87f2d"},
- {id:"copas",  name:"كؤوس", color:"#8c3049"},
- {id:"espadas",name:"سيوف", color:"#31597f"},
- {id:"bastos", name:"عصي",  color:"#176B52"}
+ {id:"oros",   name:"الذهب",  color:"#a87f2d"},
+ {id:"copas",  name:"الگوباص", color:"#8c3049"},
+ {id:"espadas",name:"شباضة", color:"#31597f"},
+ {id:"bastos", name:"لكحل",  color:"#176B52"}
 ];
 var RANKS=[1,2,3,4,5,6,7,10,11,12];
 var STRENGTH={1:10,3:9,12:8,11:7,10:6,7:5,6:4,5:3,4:2,2:1};
@@ -751,17 +768,17 @@ function finishBidding(){
   renderAll();
   if(S.bidder===0){
     showTrumpPanel();
-    setMsg("ربحت المزايدة بـ<span class='hl'>"+S.highBid+"</span> — اختر الترونفو");
+    setMsg("ربحت المزايدة بـ<span class='hl'>"+S.highBid+"</span> — اختر الأتو");
   }else{
-    setMsg("<span class='hl'>"+NAMES[S.bidder]+"</span> ربح المزايدة بـ<span class='hl'>"+S.highBid+"</span> ويختار الترونفو…");
+    setMsg("<span class='hl'>"+NAMES[S.bidder]+"</span> ربح المزايدة بـ<span class='hl'>"+S.highBid+"</span> ويختار الأتو…");
     later(function(){chooseTrump(bestTrumpSuit(S.hands[S.bidder]));},1100);
   }
 }
 function chooseTrump(suit){
   S.trump=suit;S.phase="play";S.leader=S.bidder;S.turn=S.bidder;
   hidePanels();renderAll();
-  toast("الترونفو: "+SUITS[suit].name);
-  setMsg("الترونفو <span class='hl'>"+SUITS[suit].name+"</span> — "+NAMES[S.bidder]+" يبدأ اللعب");
+  toast(NAMES[S.bidder]+" شرا بـ"+S.highBid+" — الأتو هو "+SUITS[suit].name);
+  setMsg("<span class='hl'>"+NAMES[S.bidder]+"</span> شرا بـ<span class='hl'>"+S.highBid+"</span> — الأتو هو <span class='hl'>"+SUITS[suit].name+"</span>، وهو يبدأ اللعب");
   beep(780,.09);
   later(function(){playTurn();},900);
 }
@@ -925,7 +942,7 @@ function endRound(){
   renderAll();
   var usBidder=bidderTeam===0;
   var title=made?(usBidder?"أحسنت! كملتو المزايدة 🎉":"الخصوم كملو مزايدتهم"):(usBidder?"ما كملتوش المزايدة 😖":"الخصوم طاحو في المزايدة! 🎉");
-  var lines="المزايدة: <b>"+S.highBid+"</b> من "+NAMES[S.bidder]+" · الترونفو: <b>"+SUITS[S.trump].name+"</b><br>"
+  var lines="المزايدة: <b>"+S.highBid+"</b> من "+NAMES[S.bidder]+" · الأتو: <b>"+SUITS[S.trump].name+"</b><br>"
     +"نقاط فريق المزايد: <b>"+S.roundPoints[bidderTeam]+"</b>"+(S.ghnaPoints?" (منها غنا "+S.ghnaPoints+")":"")+"<br>"
     +"نقاط الفريق الآخر: <b>"+S.roundPoints[1-bidderTeam]+"</b><br>"
     +(made?"الفريق المزايد ياخذ <b>"+S.highBid+"</b>":"الفريق المزايد فشل — الخصوم ياخذو <b>"+S.highBid+"</b>")+"<br>"
@@ -1009,8 +1026,26 @@ function renderScores(){
   $("themRound").textContent="نقاط الجولة: "+S.roundPoints[1];
   var c="";
   if(S.phase==="bidding")c=S.highBid?("المزايدة: <b>"+S.highBid+"</b> — "+NAMES[S.highBidder]):"المزايدة جارية…";
-  else if(S.bidder>=0)c="المزايدة <b>"+S.highBid+"</b> ("+NAMES[S.bidder]+") · الترونفو <b>"+(S.trump>=0?SUITS[S.trump].name:"؟")+"</b>"+(S.ghnaPoints?" · غنا +"+S.ghnaPoints:"");
+  else if(S.bidder>=0)c=(S.trump<0?"المزايدة <b>"+S.highBid+"</b> ("+NAMES[S.bidder]+") · يختار الأتو…":"")+(S.ghnaPoints?(S.trump<0?" · ":"")+"غنا +"+S.ghnaPoints:"");
   $("contract").innerHTML=c;
+  renderAtout();
+}
+var atoutShown=-1;
+function renderAtout(){
+  var el=$("atoutBanner");if(!el)return;
+  if(S.trump<0){
+    atoutShown=-1;
+    el.className="atout-banner waiting";
+    el.innerHTML='<span class="atout-label">الأتو:</span><span class="atout-wait">مازال ما تختارش</span>';
+    return;
+  }
+  var isNew=atoutShown!==S.trump;
+  atoutShown=S.trump;
+  el.className="atout-banner on"+(isNew?" pop":"");
+  el.innerHTML=suitCardHtml(S.trump)
+    +'<span class="atout-label">الأتو هو:</span>'
+    +'<span class="atout-name">'+SUITS[S.trump].name+'</span>'
+    +(S.bidder>=0?'<span class="atout-by">'+NAMES[S.bidder]+' شرا بـ<b>'+S.highBid+'</b></span>':"");
 }
 var SEAT_CLASS=["seat-bottom","seat-right","seat-top","seat-left"];
 var AVATAR=["أ","ي","ش","س"];
