@@ -402,6 +402,52 @@ footer{color:#dccba6}
 .atout-banner.pop{animation:atoutPop .55s ease}
 @media (max-width:560px){.atout-banner{min-height:50px;padding:.3rem .9rem;gap:.25rem .5rem}
   .atout-banner .atout-name{font-size:1.32rem}.atout-banner .mini-card{width:26px}}
+
+/* ---------- Fixes: calm cards, clean table, full bidding panel ---------- */
+#game{padding-top:.65rem}
+.contract{display:none} /* bid/trump info already lives in the atout banner */
+.atout-banner{min-height:46px;margin:.35rem auto 0;padding:.25rem 1rem}
+.atout-banner.pop{animation:none}
+.scoreboard{margin:.35rem 0 .15rem}
+.score{padding:.4rem .75rem;align-items:center}
+.score .big{font-size:1.35rem}
+.score .who{font-size:.92rem}
+.table-wrap{min-height:150px;margin:.15rem 0}
+#game.panel-on .table-wrap{min-height:112px}
+.msg{flex:none;min-height:2.15rem;display:flex;align-items:center;justify-content:center;font-size:.98rem;line-height:1.5}
+.msg .hl{padding:0 .2em}
+.atout-banner .atout-by b{padding:0 .15em}
+.seat{transition:none}
+.seat .avatar{width:46px;height:46px;border-radius:50%;font-size:1.25rem}
+.seat .pname{font-size:.8rem;padding:0 .55rem;margin-top:2px;line-height:1.5}
+.seat .pcount,.mini-backs{display:none}
+.seat-top{top:0}
+.seat-right{top:36%}
+.seat-left{top:36%}
+.seat-bottom{bottom:0}
+.trick .slot{transition:opacity .45s ease,transform .45s ease}
+.trick .slot .pcard{animation:none}
+@keyframes cardIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.trick .slot.new .pcard{animation:cardIn .22s ease-out}
+.panel{flex:none;padding:.6rem .65rem .6rem;margin:.2rem 0}
+.panel .panel-title{margin-bottom:.45rem;font-size:.98rem}
+.bid-signals{margin-bottom:.45rem}
+.bid-numbers{display:grid;grid-template-columns:repeat(6,1fr);gap:.4rem;max-width:560px;margin:0 auto;width:100%}
+.bid-btn.num{min-width:0;padding:.42rem .15rem;font-size:1.02rem}
+.bid-btn{min-height:2.55rem}
+.trump-btn{min-width:70px;padding:.4rem .7rem}
+.trump-btn .mini-card{width:36px}
+.hand-zone{flex:none;padding-top:.55rem}
+.hand{min-height:calc(min(72px,13.5vw)*1.531 + 8px)}
+.hand .pcard{width:min(72px,13.5vw);margin-left:calc(min(72px,13.5vw)*-0.40);transition:transform .14s ease}
+#game.panel-on .hand{min-height:calc(min(58px,11.5vw)*1.531 + 8px)}
+#game.panel-on .hand .pcard{width:min(58px,11.5vw);margin-left:calc(min(58px,11.5vw)*-0.40)}
+#game.panel-on .hand .pcard:first-child{margin-left:0}
+@media (max-width:560px){
+  .seat .avatar{width:42px;height:42px;font-size:1.12rem}
+  .atout-banner{min-height:44px}
+  .score .big{font-size:1.2rem}
+}
 </style>
 </head>
 <body class="page-bg">
@@ -611,8 +657,8 @@ footer{color:#dccba6}
   </div>
   <div class="atout-banner waiting" id="atoutBanner" aria-live="polite"><span class="atout-label">الأتو:</span><span class="atout-wait">مازال ما تختارش</span></div>
   <div class="scoreboard">
-    <div class="score us"><div><div class="who" data-fr="Nous">نحن</div><div class="small" id="usRound">نقاط الجولة: 0</div></div><div class="big" id="usScore">0</div></div>
-    <div class="score them"><div><div class="who" data-fr="Adversaires">الخصوم</div><div class="small" id="themRound">نقاط الجولة: 0</div></div><div class="big" id="themScore">0</div></div>
+    <div class="score us"><div><div class="who">أنت وعمر</div><div class="small" id="usRound">نقاط الجولة: 0</div></div><div class="big" id="usScore">0</div></div>
+    <div class="score them"><div><div class="who">يوسف وسارة</div><div class="small" id="themRound">نقاط الجولة: 0</div></div><div class="big" id="themScore">0</div></div>
   </div>
   <div class="contract" id="contract"></div>
 
@@ -669,7 +715,7 @@ var STRENGTH={1:10,3:9,12:8,11:7,10:6,7:5,6:4,5:3,4:2,2:1};
 var POINTS={1:11,3:10,12:4,11:3,10:2,7:0,6:0,5:0,4:0,2:0};
 var FACE_NAME={10:"صوطة",11:"حصان",12:"ملك"};
 var BIDS=[70,80,90,100,110,120,130,150,170,190,210,230];
-var NAMES=["أنت","يوسف","الشريك","سارة"];
+var NAMES=["أنت","يوسف","عمر","سارة"];
 var TARGET=600;
 
 /* ---- original old Spanish National / Moroccan card faces ----
@@ -726,7 +772,7 @@ function startRound(){
   S.roundPoints=[0,0];S.ghnaPoints=0;S.ghnaSuits={};S.busy=false;
   hideModal();
   renderAll();
-  setMsg("جولة جديدة — توزيع الورق… المزايدة تبدأ من <span class='hl'>"+NAMES[(S.dealer+1)%4]+"</span>");
+  setMsg("جولة جديدة — المزايدة تبدأ من <span class='hl'>"+NAMES[(S.dealer+1)%4]+"</span>");
   beep(520,.07);
   later(function(){bidTurn((S.dealer+1)%4);},900);
 }
@@ -933,26 +979,25 @@ function checkGhna(winner){
     }
   }
 }
+function teamNames(team){return NAMES[team]+" و"+NAMES[team+2];}
 function endRound(){
   S.phase="roundEnd";
   var bidderTeam=teamOf(S.bidder);
   var made=S.roundPoints[bidderTeam]>=S.highBid;
-  var scoringTeam=made?bidderTeam:1-bidderTeam;
-  S.scores[scoringTeam]+=S.highBid;
+  var winTeam=made?bidderTeam:1-bidderTeam;
+  var loseTeam=1-winTeam;
+  S.scores[winTeam]+=S.highBid;
   renderAll();
-  var usBidder=bidderTeam===0;
-  var title=made?(usBidder?"أحسنت! كملتو المزايدة 🎉":"الخصوم كملو مزايدتهم"):(usBidder?"ما كملتوش المزايدة 😖":"الخصوم طاحو في المزايدة! 🎉");
-  var lines="المزايدة: <b>"+S.highBid+"</b> من "+NAMES[S.bidder]+" · الأتو: <b>"+SUITS[S.trump].name+"</b><br>"
-    +"نقاط فريق المزايد: <b>"+S.roundPoints[bidderTeam]+"</b>"+(S.ghnaPoints?" (منها غنا "+S.ghnaPoints+")":"")+"<br>"
-    +"نقاط الفريق الآخر: <b>"+S.roundPoints[1-bidderTeam]+"</b><br>"
-    +(made?"الفريق المزايد ياخذ <b>"+S.highBid+"</b>":"الفريق المزايد فشل — الخصوم ياخذو <b>"+S.highBid+"</b>")+"<br>"
-    +"المجموع: نحن <b>"+S.scores[0]+"</b> — الخصوم <b>"+S.scores[1]+"</b> (الهدف "+TARGET+")";
-  if(S.scores[0]>=TARGET||S.scores[1]>=TARGET){
-    var won=S.scores[0]>=TARGET;
-    showModal(won?"🏆 ربحتو المباراة!":"الخصوم ربحو المباراة",lines+"<br><b>"+(won?"مبروك يا بطل التوتي!":"حظ أوفر في المباراة الجاية")+"</b>","مباراة جديدة",function(){newMatch();});
-    beep(won?1180:240,.3);
+  if(S.scores[winTeam]>=TARGET){
+    showModal("فريق "+teamNames(winTeam)+" ربح المباراة بـ"+S.scores[winTeam]+" نقطة",
+      "فريق "+teamNames(loseTeam)+" خسروا المباراة بـ"+S.scores[loseTeam]+" نقطة",
+      "مباراة جديدة",function(){newMatch();});
+    victorySound();
   }else{
-    showModal(title,lines,"الجولة الجاية",function(){S.dealer=(S.dealer+1)%4;startRound();});
+    showModal("فريق "+teamNames(winTeam)+" ربح الجولة بـ"+S.highBid+" نقطة",
+      "فريق "+teamNames(loseTeam)+" خسروا الجولة",
+      "الجولة الجاية",function(){S.dealer=(S.dealer+1)%4;startRound();});
+    applauseSound();
   }
 }
 
@@ -1008,16 +1053,94 @@ function toast(text){
   var t=$("toast");t.textContent=text;t.classList.add("on");
   clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("on");},2200);
 }
+var masterGain=null,bgTimer=null,bgStep=0;
+function ensureAudio(){
+  if(!audioCtx){
+    audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    masterGain=audioCtx.createGain();masterGain.gain.value=.9;
+    masterGain.connect(audioCtx.destination);
+  }
+  if(audioCtx.state==="suspended")audioCtx.resume();
+  return audioCtx;
+}
 function beep(freq,dur){
   if(!soundOn)return;
   try{
-    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
-    if(audioCtx.state==="suspended")audioCtx.resume();
-    var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    var ctx=ensureAudio();
+    var o=ctx.createOscillator(),g=ctx.createGain();
     o.frequency.value=freq;o.type="sine";
-    g.gain.setValueAtTime(.12,audioCtx.currentTime);
-    g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);
-    o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur);
+    g.gain.setValueAtTime(.1,ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+dur);
+    o.connect(g);g.connect(masterGain);o.start();o.stop(ctx.currentTime+dur);
+  }catch(e){}
+}
+/* soft oud-like plucked background loop (hijaz colours), very low volume */
+var BG_NOTES=[293.66,311.13,369.99,392,440,466.16,523.25,587.33];
+var BG_PATTERN=[0,-1,2,3,-1,4,3,2,1,-1,2,-1,0,-1,-1,4,3,2,1,2,0,-1,-1,-1];
+function pluck(freq,vol,when){
+  var ctx=audioCtx,t=when||ctx.currentTime;
+  var o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();
+  o.type="triangle";o.frequency.value=freq;
+  o2.type="sine";o2.frequency.value=freq*2;
+  f.type="lowpass";f.frequency.value=1800;
+  g.gain.setValueAtTime(.0001,t);
+  g.gain.exponentialRampToValueAtTime(vol,t+.015);
+  g.gain.exponentialRampToValueAtTime(.0001,t+1.5);
+  var g2=ctx.createGain();g2.gain.value=.25;
+  o.connect(f);o2.connect(g2);g2.connect(f);f.connect(g);g.connect(masterGain);
+  o.start(t);o2.start(t);o.stop(t+1.6);o2.stop(t+1.6);
+}
+function startBgMusic(){
+  if(!soundOn||bgTimer)return;
+  try{ensureAudio();}catch(e){return;}
+  bgTimer=setInterval(function(){
+    if(!soundOn||!$("game").classList.contains("on"))return;
+    var n=BG_PATTERN[bgStep%BG_PATTERN.length];
+    if(bgStep%8===0)pluck(146.83,.028); /* low D drone note */
+    if(n>=0)pluck(BG_NOTES[n],.032);
+    bgStep++;
+  },640);
+}
+function stopBgMusic(){if(bgTimer){clearInterval(bgTimer);bgTimer=null;}}
+/* applause: many short filtered noise claps */
+function applauseSound(long){
+  if(!soundOn)return;
+  try{
+    var ctx=ensureAudio(),dur=long?2.6:1.5,now=ctx.currentTime;
+    var len=ctx.sampleRate*.12,buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);
+    for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
+    var claps=long?70:38;
+    for(var c=0;c<claps;c++){
+      var src=ctx.createBufferSource();src.buffer=buf;
+      var bp=ctx.createBiquadFilter();bp.type="bandpass";
+      bp.frequency.value=900+Math.random()*1400;bp.Q.value=1.1;
+      var g=ctx.createGain(),t=now+Math.random()*dur;
+      var peak=.05+Math.random()*.11*(1-(t-now)/(dur*1.6));
+      g.gain.setValueAtTime(.0001,t);
+      g.gain.exponentialRampToValueAtTime(Math.max(peak,.01),t+.012);
+      g.gain.exponentialRampToValueAtTime(.0001,t+.11);
+      src.connect(bp);bp.connect(g);g.connect(masterGain);
+      src.start(t);src.stop(t+.13);
+    }
+  }catch(e){}
+}
+/* victory fanfare when a team reaches 600, with long applause */
+function victorySound(){
+  if(!soundOn)return;
+  try{
+    var ctx=ensureAudio(),now=ctx.currentTime;
+    var notes=[392,523.25,659.25,783.99,659.25,783.99,1046.5];
+    notes.forEach(function(freq,i){
+      var t=now+i*.17,last=i===notes.length-1;
+      var o=ctx.createOscillator(),g=ctx.createGain();
+      o.type="triangle";o.frequency.value=freq;
+      g.gain.setValueAtTime(.0001,t);
+      g.gain.exponentialRampToValueAtTime(.16,t+.03);
+      g.gain.exponentialRampToValueAtTime(.0001,t+(last?1.4:.34));
+      o.connect(g);g.connect(masterGain);o.start(t);o.stop(t+(last?1.5:.4));
+      pluck(freq/2,.05,t);
+    });
+    applauseSound(true);
   }catch(e){}
 }
 function renderScores(){
@@ -1045,38 +1168,52 @@ function renderAtout(){
   el.innerHTML=suitCardHtml(S.trump)
     +'<span class="atout-label">الأتو هو:</span>'
     +'<span class="atout-name">'+SUITS[S.trump].name+'</span>'
-    +(S.bidder>=0?'<span class="atout-by">'+NAMES[S.bidder]+' شرا بـ<b>'+S.highBid+'</b></span>':"");
+    +(S.bidder>=0?'<span class="atout-by">'+NAMES[S.bidder]+' شرا بـ<b>'+S.highBid+'</b></span>':"")
+    +(S.ghnaPoints?'<span class="atout-by">غنا +<b>'+S.ghnaPoints+'</b></span>':"");
 }
 var SEAT_CLASS=["seat-bottom","seat-right","seat-top","seat-left"];
-var AVATAR=["أ","ي","ش","س"];
+var seatsSig="";
 function renderSeats(forceTurn){
   var turn=(forceTurn!==undefined?forceTurn:S.turn);
+  var sig=turn+"|"+S.phase+"|"+S.highBid+"|"+S.highBidder+"|"+S.passed.join("")+"|"+(S.signals||[]).join(",");
+  if(sig===seatsSig)return; /* no re-render, no flicker */
+  seatsSig=sig;
   var html="";
   for(var p=0;p<4;p++){
-    var backs="";
-    if(p!==0){var n=Math.min(6,S.hands[p].length);backs='<div class="mini-backs">';for(var i=0;i<n;i++)backs+="<i></i>";backs+="</div>";}
     var tag="";
     if(S.signals&&S.signals[p]==="as")tag='<span class="bid-tag show">آس</span>';
     else if(S.phase==="bidding"&&S.passed[p])tag='<span class="bid-tag show">باس</span>';
     else if(S.highBidder===p&&S.highBid>0)tag='<span class="bid-tag show">'+S.highBid+'</span>';
     html+='<div class="seat '+SEAT_CLASS[p]+(teamOf(p)===1?" opp":"")+(turn===p?" turn":"")+'">'
-      +'<div class="avatar">'+AVATAR[p]+'</div>'
-      +'<div class="pname">'+NAMES[p]+(p===2?" (شريكك)":"")+'</div>'
-      +(p!==0?'<span class="pcount">'+S.hands[p].length+' ورقة</span>':"")
-      +backs+tag+'</div>';
+      +'<div class="avatar">'+NAMES[p].charAt(0)+'</div>'
+      +'<div class="pname">'+NAMES[p]+'</div>'
+      +tag+'</div>';
   }
   $("seats").innerHTML=html;
 }
+var trickDomCount=0;
 function renderTrick(){
-  var el=$("trick");el.className="trick";
-  el.innerHTML=S.trick.map(function(t){
-    return '<div class="slot slot-'+t.player+'">'+cardHtml(t.card)+'</div>';
-  }).join("");
+  var el=$("trick");
+  if(S.trick.length===0){el.innerHTML="";el.className="trick";trickDomCount=0;return;}
+  if(S.trick.length<trickDomCount){el.innerHTML="";trickDomCount=0;}
+  el.className="trick";
+  for(var i=trickDomCount;i<S.trick.length;i++){
+    var t=S.trick[i],slot=document.createElement("div");
+    slot.className="slot slot-"+t.player+" new";
+    slot.innerHTML=cardHtml(t.card);
+    el.appendChild(slot);
+  }
+  trickDomCount=S.trick.length;
 }
+var handSig="";
 function renderHand(){
   var hand=S.hands[0];
   var myTurn=S.phase==="play"&&S.turn===0&&!S.busy;
   var legal=myTurn?legalCards(hand,S.trick,S.trump):[];
+  var sig=hand.map(function(c){return c.suit+"-"+c.rank;}).join(",")+"|"+myTurn+"|"
+    +legal.map(function(c){return c.suit+"-"+c.rank;}).join(",")+"|"+S.phase;
+  if(sig===handSig)return; /* same hand, same state: leave the cards alone */
+  handSig=sig;
   $("hand").innerHTML=hand.map(function(c,i){
     var isLegal=legal.indexOf(c)>-1;
     var cls=myTurn?(isLegal?"playable":"dim"):"";
@@ -1092,7 +1229,7 @@ function renderHand(){
   });
 }
 function renderAll(){renderScores();renderSeats();renderTrick();renderHand();}
-function hidePanels(){$("bidPanel").classList.remove("on");$("trumpPanel").classList.remove("on");}
+function hidePanels(){$("bidPanel").classList.remove("on");$("trumpPanel").classList.remove("on");$("game").classList.remove("panel-on");}
 function showBidPanel(){
   hidePanels();
   var opts=nextBidOptions();
@@ -1105,7 +1242,7 @@ function showBidPanel(){
   opts.forEach(function(b){html+='<button class="bid-btn num" data-bid="'+b+'">'+b+'</button>';});
   html+='</div>';
   $("bidRow").innerHTML=html;
-  $("bidPanel").classList.add("on");
+  $("bidPanel").classList.add("on");$("game").classList.add("panel-on");
   Array.prototype.forEach.call($("bidRow").querySelectorAll("button"),function(btn){
     btn.addEventListener("click",function(){var v=btn.getAttribute("data-bid");
       if(v==="as")applyBid(0,0,"as");else applyBid(0,+v);});
@@ -1117,7 +1254,7 @@ function showTrumpPanel(){
     var count=S.hands[0].filter(function(c){return c.suit===i;}).length;
     return '<button class="trump-btn suit-'+s.id+'" data-suit="'+i+'">'+suitCardHtml(i)+s.name+'<small>عندك '+count+'</small></button>';
   }).join("");
-  $("trumpPanel").classList.add("on");
+  $("trumpPanel").classList.add("on");$("game").classList.add("panel-on");
   Array.prototype.forEach.call($("trumpRow").querySelectorAll("button"),function(btn){
     btn.addEventListener("click",function(){chooseTrump(+btn.getAttribute("data-suit"));});
   });
@@ -1132,7 +1269,7 @@ function hideModal(){$("modal").classList.remove("on");}
 $("modalBtn").addEventListener("click",function(){hideModal();if(modalAction)modalAction();});
 $("modalExit").addEventListener("click",exitToHome);
 function exitToHome(){
-  clearTimers();hideModal();
+  clearTimers();hideModal();stopBgMusic();
   $("game").classList.remove("on");$("home").style.display="";
   window.scrollTo(0,0);
 }
@@ -1140,6 +1277,7 @@ function startGame(){
   $("home").style.display="none";
   $("game").classList.add("on");
   window.scrollTo(0,0);
+  startBgMusic();
   newMatch();
 }
 $("playBtn").addEventListener("click",startGame);
@@ -1148,7 +1286,7 @@ $("exitBtn").addEventListener("click",exitToHome);
 $("newMatchBtn").addEventListener("click",function(){hideModal();newMatch();toast("مباراة جديدة");});
 $("soundBtn").addEventListener("click",function(){
   soundOn=!soundOn;$("soundBtn").textContent=soundOn?"🔊":"🔇";
-  if(soundOn)beep(700,.07);
+  if(soundOn){beep(700,.07);startBgMusic();}else stopBgMusic();
 });
 
 /* language toggle: rules AR/FR + main UI labels */
