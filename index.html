@@ -448,27 +448,6 @@ footer{color:#dccba6}
   .atout-banner{min-height:44px}
   .score .big{font-size:1.2rem}
 }
-/* Background music: small visible YouTube player (Moroccan oud) */
-.music-bar{display:flex;align-items:center;gap:.65rem;margin:.35rem 0 0;padding:.32rem .6rem;
-  background:linear-gradient(180deg,#113d31,#0c2f26);border:1px solid var(--line);
-  border-radius:14px;cursor:pointer}
-.yt-wrap{width:96px;height:54px;flex:none;overflow:hidden;border-radius:8px;direction:ltr;
-  border:1px solid rgba(198,161,91,.55);background:#000}
-.yt-wrap iframe{width:192px;height:108px;border:0;display:block;
-  transform:scale(.5);transform-origin:top left}
-.music-meta{min-width:0;line-height:1.45}
-.music-meta .music-title{font-weight:700;font-size:.92rem;color:var(--gold2)}
-.music-meta a{color:#eadfc6;font-size:.8rem;text-decoration:none;display:block;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.music-meta a:hover{text-decoration:underline}
-.music-hint{display:none;font-size:.8rem;color:#fff;font-weight:700}
-.music-bar.needs-tap{border-color:var(--gold2);box-shadow:0 0 0 2px rgba(231,201,135,.45)}
-.music-bar.needs-tap .music-hint{display:block}
-@media (max-width:560px){
-  .yt-wrap{width:80px;height:45px}
-  .yt-wrap iframe{transform:scale(.4167)}
-  .music-meta .music-title{font-size:.86rem}
-}
 </style>
 </head>
 <body class="page-bg">
@@ -675,14 +654,6 @@ footer{color:#dccba6}
     <div class="title" data-fr="Le Touti marocain">التوتي المغربي</div>
     <button class="icon-btn" id="soundBtn" aria-label="الصوت — عود مغربي هادئ" title="عود مغربي هادئ">🔊</button>
     <button class="icon-btn" id="newMatchBtn" data-fr="Nouvelle partie">مباراة جديدة</button>
-  </div>
-  <div class="music-bar" id="musicBar" title="الموسيقى الخلفية">
-    <div class="yt-wrap"><div id="ytMusic"></div></div>
-    <div class="music-meta">
-      <div class="music-title" data-fr="🎵 Oud marocain apaisant">🎵 عود مغربي هادئ</div>
-      <a href="https://youtu.be/_XIYlJf_iLg?is=mHIsL68Es-F0I9fz" target="_blank" rel="noopener">Atlantic Moroccan Oud — Riad Noir ↗</a>
-      <div class="music-hint" data-fr="Touchez ici pour lancer la musique">اضغط هنا لتشغيل الموسيقى</div>
-    </div>
   </div>
   <div class="atout-banner waiting" id="atoutBanner" aria-live="polite"><span class="atout-label">الأتو:</span><span class="atout-wait">مازال ما تختارش</span></div>
   <div class="scoreboard">
@@ -1103,11 +1074,11 @@ function beep(freq,dur){
     o.connect(g);g.connect(masterGain);o.start();o.stop(ctx.currentTime+dur);
   }catch(e){}
 }
-/* ---- Background music: the Moroccan oud track the player chose on
-   YouTube (Atlantic Moroccan Oud — Riad Noir), played through a small
-   visible YouTube player in the game bar, low volume, looping.
-   The composed Andalusian synth loop below stays only as a fallback
-   if YouTube cannot load or the embed errors. ---- */
+/* ---- Background music: calm Moroccan oud, played in the background
+   during the game. It starts by itself when the player taps Play
+   (that tap is the user gesture browsers require for sound) and
+   loops quietly under the game; the speaker button mutes it.
+   No external player and no link are shown. ---- */
 function pluck(freq,vol,when,dest,decay){
   var ctx=audioCtx,t=when||ctx.currentTime,dec=decay||1.5;
   var o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();
@@ -1120,6 +1091,33 @@ function pluck(freq,vol,when,dest,decay){
   var g2=ctx.createGain();g2.gain.value=.25;
   o.connect(f);o2.connect(g2);g2.connect(f);f.connect(g);g.connect(dest||masterGain);
   o.start(t);o2.start(t);o.stop(t+dec+.1);o2.stop(t+dec+.1);
+}
+/* Oud voice: Karplus-Strong plucked string, doubled course like a
+   real oud (two strings a hair apart), warm lowpass body. */
+var oudBufCache={};
+function oudBuffer(freq){
+  var key=Math.round(freq*2)/2;
+  if(oudBufCache[key])return oudBufCache[key];
+  var ctx=audioCtx,sr=ctx.sampleRate,len=Math.floor(sr*2.4);
+  var buf=ctx.createBuffer(1,len,sr),d=buf.getChannelData(0);
+  var N=Math.max(2,Math.round(sr/freq));
+  for(var i=0;i<N;i++)d[i]=(Math.random()*2-1)*(1-i/N*.35); /* pick burst */
+  var damp=Math.min(.9975,Math.max(.99,1-30/sr*(440/freq)));
+  for(var j=N;j<len;j++)d[j]=damp*(.75*d[j-N]+.25*d[j-N+1]);
+  oudBufCache[key]=buf;return buf;
+}
+function oudNote(freq,vol,when){
+  var ctx=audioCtx,t=when||ctx.currentTime;
+  var buf=oudBuffer(freq);
+  var lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=2900;lp.Q.value=.4;
+  var body=ctx.createBiquadFilter();body.type="peaking";body.frequency.value=320;body.Q.value=1.1;body.gain.value=3;
+  var g=ctx.createGain();g.gain.value=vol;
+  lp.connect(body);body.connect(g);g.connect(musicGain||masterGain);
+  [1,1.0016].forEach(function(rate,idx){
+    var src=ctx.createBufferSource();src.buffer=buf;src.playbackRate.value=rate;
+    var sg=ctx.createGain();sg.gain.value=idx?.55:.8;
+    src.connect(sg);sg.connect(lp);src.start(t);src.stop(t+2.45);
+  });
 }
 var musicGain=null,droneNodes=null,duckTimer=null,noiseBuf=null;
 var BG_STEP_DUR=.42,BG_TOTAL=96; /* 96 eighth-notes, about 40 seconds a loop */
@@ -1154,8 +1152,8 @@ function nayNote(pos,when,durSec){
   o2.type="sine";o2.frequency.value=freq*2;
   var g2=ctx.createGain();g2.gain.value=.16;
   g.gain.setValueAtTime(.0001,when);
-  g.gain.exponentialRampToValueAtTime(.052,when+.14);
-  g.gain.setValueAtTime(.052,Math.max(when+.14,end-.28));
+  g.gain.exponentialRampToValueAtTime(.018,when+.14);
+  g.gain.setValueAtTime(.018,Math.max(when+.14,end-.28));
   g.gain.exponentialRampToValueAtTime(.0001,end);
   /* gentle vibrato that blooms after the attack, like a nay player */
   var lfo=ctx.createOscillator(),lfoGain=ctx.createGain();
@@ -1199,19 +1197,19 @@ function scheduleBgStep(step,when){
   for(i=0;i<ANDALUS_MELODY.length;i++){
     n=ANDALUS_MELODY[i];
     if(n[0]!==step)continue;
-    nayNote(n[1],when,n[2]*BG_STEP_DUR);
-    if(n[2]>=3)pluck(posFreq(n[1]),.015,when,musicGain,1.25); /* oud in unison */
-    if(n[2]>=6)pluck(posFreq(n[1]),.009,when+3*BG_STEP_DUR,musicGain,1.25);
-    if(n[2]>=4){ /* qanun tremolo shimmer on long notes */
-      for(var k=1;k<n[2]*2;k++)
-        pluck(posFreq(n[1]),.006,when+k*BG_STEP_DUR/2,musicGain,.32);
+    oudNote(posFreq(n[1]),.13,when); /* the oud carries the melody */
+    nayNote(n[1],when,n[2]*BG_STEP_DUR); /* soft breath underneath */
+    if(n[2]>=6)oudNote(posFreq(n[1]),.055,when+3*BG_STEP_DUR); /* gentle echo stroke */
+    if(n[2]>=4){ /* light repeated oud strokes on long notes */
+      for(var k=2;k<n[2]*2;k+=2)
+        oudNote(posFreq(n[1]),.03,when+k*BG_STEP_DUR/2);
     }
   }
   for(i=0;i<ANDALUS_FILLS.length;i++)
     if(ANDALUS_FILLS[i][0]===step)
-      pluck(posFreq(ANDALUS_FILLS[i][1]),.017,when,musicGain,1.3);
-  if(step%24===0)pluck(posFreq(-7),.028,when,musicGain,2.2);       /* low D */
-  else if(step%24===12)pluck(posFreq(-3),.02,when,musicGain,2);     /* low A */
+      oudNote(posFreq(ANDALUS_FILLS[i][1]),.085,when);
+  if(step%24===0)oudNote(posFreq(-7),.1,when);       /* low D */
+  else if(step%24===12)oudNote(posFreq(-3),.075,when); /* low A */
   if(step%12===0)tarHit(when,true,.042);
   else if(step%12===6)tarHit(when,true,.026);
   else if(step%12===9)tarHit(when,false,.01);
@@ -1236,7 +1234,8 @@ function startSynthMusic(){
   });
   bgNextTime=ctx.currentTime+.12;
   bgTimer=setInterval(function(){
-    if(!soundOn||!$("game").classList.contains("on"))return;
+    if(!soundOn||!$('game').classList.contains('on'))return;
+    if(bgNextTime<audioCtx.currentTime-.1)bgNextTime=audioCtx.currentTime+.06;
     while(bgNextTime<audioCtx.currentTime+.75){
       scheduleBgStep(bgStep%BG_TOTAL,bgNextTime);
       bgStep++;bgNextTime+=BG_STEP_DUR;
@@ -1256,87 +1255,22 @@ function stopSynthMusic(){
     },800);
   }
 }
-/* ---- YouTube background player ---- */
-var YT_VIDEO_ID="_XIYlJf_iLg",YT_VOLUME=30;
-var ytPlayer=null,ytReady=false,ytFailed=false,ytLoading=false,wantBgMusic=false;
-function createYtPlayer(){
-  if(ytPlayer||!(window.YT&&YT.Player))return;
-  ytPlayer=new YT.Player("ytMusic",{
-    width:192,height:108,videoId:YT_VIDEO_ID,
-    playerVars:{autoplay:0,controls:0,disablekb:1,fs:0,iv_load_policy:3,
-      loop:1,playlist:YT_VIDEO_ID,modestbranding:1,playsinline:1,rel:0},
-    events:{
-      onReady:function(){
-        ytReady=true;
-        try{ytPlayer.setVolume(YT_VOLUME);}catch(e){}
-        if(wantBgMusic&&soundOn&&$("game").classList.contains("on"))playYtMusic();
-      },
-      onStateChange:function(e){
-        if(e.data===1)$("musicBar").classList.remove("needs-tap"); /* playing */
-        if(e.data===0&&wantBgMusic&&soundOn){ /* ended: loop it ourselves too */
-          try{ytPlayer.seekTo(0);ytPlayer.playVideo();}catch(err){}
-        }
-      },
-      onError:function(){
-        ytFailed=true;$("musicBar").classList.remove("needs-tap");
-        if(wantBgMusic&&soundOn&&$("game").classList.contains("on"))startSynthMusic();
-      }
-    }
-  });
-}
-function ensureYtPlayer(){
-  if(ytPlayer||ytFailed)return;
-  if(window.YT&&YT.Player){createYtPlayer();return;}
-  if(ytLoading)return;
-  ytLoading=true;
-  window.onYouTubeIframeAPIReady=createYtPlayer;
-  var tag=document.createElement("script");
-  tag.src="https://www.youtube.com/iframe_api";
-  tag.onerror=function(){
-    ytFailed=true;
-    if(wantBgMusic&&soundOn&&$("game").classList.contains("on"))startSynthMusic();
-  };
-  document.head.appendChild(tag);
-}
-function playYtMusic(){
-  if(!ytReady||!ytPlayer)return;
-  try{ytPlayer.setVolume(YT_VOLUME);ytPlayer.playVideo();}catch(e){}
-  /* if the browser blocked sound autoplay, invite one tap on the bar */
-  setTimeout(function(){
-    if(!wantBgMusic||!ytReady)return;
-    var st=-1;try{st=ytPlayer.getPlayerState();}catch(e){}
-    if(st!==1&&st!==3)$("musicBar").classList.add("needs-tap");
-  },1800);
-}
-function startBgMusic(){
+var wantBgMusic=false;
+function startBgMusic(){ /* starts inside the Play tap, so sound is allowed */
   if(!soundOn)return;
   wantBgMusic=true;
-  if(ytFailed){startSynthMusic();return;}
-  ensureYtPlayer();
-  playYtMusic(); /* no-op until ready; onReady plays if still wanted */
+  startSynthMusic();
 }
 function stopBgMusic(){
   wantBgMusic=false;
-  $("musicBar").classList.remove("needs-tap");
-  if(ytReady&&ytPlayer){try{ytPlayer.pauseVideo();}catch(e){}}
   stopSynthMusic();
 }
-$("musicBar").addEventListener("click",function(e){
-  if(e.target.closest&&e.target.closest("a"))return;
-  if(!soundOn)return;
-  wantBgMusic=true;
-  if(ytFailed){startSynthMusic();return;}
-  ensureYtPlayer();playYtMusic();
-});
-ensureYtPlayer(); /* cue the player early so Play can start it in the tap */
-function duckMusic(seconds){ /* let applause / victory speak over the music */
+function duckMusic(seconds){ /* let applause / victory speak over the oud */
   clearTimeout(duckTimer);
-  if(ytReady&&ytPlayer&&wantBgMusic){try{ytPlayer.setVolume(8);}catch(e){}}
   if(bgTimer&&musicGain&&audioCtx)
     musicGain.gain.setTargetAtTime(.3,audioCtx.currentTime,.15);
   duckTimer=setTimeout(function(){
-    if(ytReady&&ytPlayer&&wantBgMusic){try{ytPlayer.setVolume(YT_VOLUME);}catch(e){}}
-    if(bgTimer&&musicGain&&audioCtx)
+    if(bgTimer&&musicGain&&audioCtx&&wantBgMusic)
       musicGain.gain.setTargetAtTime(.9,audioCtx.currentTime,.7);
   },seconds*1000);
 }
