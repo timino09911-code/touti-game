@@ -267,6 +267,12 @@ footer{text-align:center;padding:1.4rem 1rem 1.2rem;color:#c3b184;font-size:.92r
 .bid-btn.num{min-width:62px;font-size:1.1rem;padding:.55rem .85rem}
 .bid-btn.as{background:linear-gradient(180deg,#efd49c,var(--gold));color:#2b1f08;border-color:var(--gold-dark);
   padding-inline:1.3rem;font-size:1.05rem}
+.bid-support{flex-basis:100%;display:flex;justify-content:center;margin-bottom:.55rem}
+.bid-btn.support{background:linear-gradient(180deg,#efd49c,var(--gold));color:#2b1f08;
+  border:2px solid var(--gold-dark);border-radius:999px;font-size:1.18rem;font-weight:800;
+  padding:.5rem 1.9rem;line-height:1.35;
+  box-shadow:0 6px 16px rgba(198,161,91,.35),inset 0 1px 0 #fff9}
+.bid-btn.support small{display:block;font-size:.8rem;font-weight:700}
 .bid-btn:disabled{opacity:.42;cursor:not-allowed}
 .trump-btn{display:flex;flex-direction:column;align-items:center;gap:2px;
   background:linear-gradient(180deg,#fffaf0,var(--plaster));border:2px solid var(--gold);
@@ -581,6 +587,7 @@ footer{color:#dccba6}
       <div class="rule-item">
         <h4>2. الشرا (المزايدة)</h4>
         <p>الشرا كيبدا من 70 نقطة. كل لاعب يقدر يزيد على آخر شرا برقم أكبر، أو يقول Pass (باس)، أو يعلن «آس» باش يعلم شريكو بلي عندو آس — وكتتحسب بحال باس. اللي ربح الشرا هو اللي كيختار الأتو.</p>
+        <p><strong>+20:</strong> إلا كان شريكك هو الشاري وعندك كونط (الري والحصان من نفس اللون)، تقدر تضغط زر <strong>+20</strong> وتزيد 20 على الشرا ديالو بلا ما تاخد بلاصتو — هو يبقى الشاري ويختار الأتو. وحتى إلا كنتي قلتي باس قبل ما يشري شريكك، غادي يرجع ليك الدور في الأخير غير باش تقرر واش تزيد +20 أو تخلي الشرا كما هو.</p>
       </div>
       <div class="rule-item">
         <h4>3. الأتو</h4>
@@ -599,11 +606,16 @@ footer{color:#dccba6}
       </div>
       <div class="rule-item">
         <h4>5. الغنا (Ghna)</h4>
-        <p>إلا كان عندك الري والكابال من نفس اللون، تقدر تعلن الغنا بشروطه:</p>
+        <p>إلا كان عندك أو عند شريكك كونط (الري والحصان من نفس اللون)، الغنا كيتفعّل <strong>مباشرة ملي يتختار الأتو</strong> — بلا ما تتسنى تربح دورة أو يجي دورك. الشروط حسب الشرا:</p>
         <ul class="pts-chips">
           <li>غنا عادي: 20 نقطة</li>
           <li>غنا الأتو: 40 نقطة</li>
+          <li>شرا أقل من 80: بلا غنا</li>
+          <li>شرا 80: غنا عادي واحد (20)</li>
+          <li>شرا 90: حتى 40</li>
+          <li>شرا 100 أو أكثر: كل الغنا</li>
         </ul>
+        <p>هنا كيبان دور زر +20: إلا شرا شريكك بـ70 وعندك كونط، زدتي +20 ولات 90 والغنا ديالك كيتحسب.</p>
       </div>
       <div class="rule-item">
         <h4>6. حساب النقاط</h4>
@@ -638,6 +650,7 @@ footer{color:#dccba6}
       <div class="rule-item">
         <h4>2. Les enchères (Chra)</h4>
         <p>Les enchères commencent à 70 points. Chaque joueur peut surenchérir avec un nombre plus grand, dire « Pass », ou annoncer « As » pour signaler à son partenaire qu'il a un as — cela compte comme un pass. Celui qui remporte les enchères choisit l'atout.</p>
+        <p><strong>+20 :</strong> si votre partenaire est l'acheteur et que vous avez un « count » (Roi + Cavalier de la même couleur), le bouton <strong>+20</strong> ajoute 20 à son enchère sans prendre sa place — il reste l'acheteur et choisit l'atout. Même si vous aviez passé avant son enchère, vous aurez un dernier tour pour décider du +20.</p>
       </div>
       <div class="rule-item">
         <h4>3. L'atout</h4>
@@ -656,11 +669,16 @@ footer{color:#dccba6}
       </div>
       <div class="rule-item">
         <h4>5. La Ghna</h4>
-        <p>Si vous avez le Roi (Rey) et le Cavalier (Caballo) de la même couleur, vous pouvez annoncer la Ghna selon ses conditions :</p>
+        <p>Si vous ou votre partenaire avez un « count » (Roi + Cavalier de la même couleur), la Ghna s'active <strong>dès que l'atout est choisi</strong> — sans attendre de remporter un pli. Conditions selon l'enchère :</p>
         <ul class="pts-chips">
           <li>Ghna ordinaire : 20 points</li>
           <li>Ghna d'atout : 40 points</li>
+          <li>Enchère sous 80 : pas de Ghna</li>
+          <li>Enchère 80 : une Ghna ordinaire (20)</li>
+          <li>Enchère 90 : jusqu'à 40</li>
+          <li>Enchère 100 ou plus : toutes les Ghna</li>
         </ul>
+        <p>C'est là que le +20 sert : votre partenaire achète à 70, vous avez un count, vous ajoutez +20 → 90, et votre Ghna compte.</p>
       </div>
       <div class="rule-item">
         <h4>6. Calcul des points</h4>
@@ -751,7 +769,7 @@ footer{color:#dccba6}
       <button id="joinRoomBtn" type="button">دخول</button>
     </div>
     <div class="lobby-status" id="lobbyStatus" aria-live="polite"></div>
-    <p class="lobby-note">الاتصال كيكون مباشرة بين الأجهزة بلا سيرفر ديالنا: إلا خرج المضيف أو تقطع الاتصال، الطبلة تقدر توقف — عاود دخل وغادي تلقى طبلة جديدة.</p>
+    <p class="lobby-note">الاتصال كيكون مباشرة بين الأجهزة بلا سيرفر ديالنا. إلا خرج المضيف، الطبلة ما كتسداش: واحد من اللاعبين اللي باقيين كيولي هو المضيف، بلاصة المضيف اللي خرج كتولي Bot فقط حتى يدخل حد آخر مكانه، واللعب كيكمل من نفس النقطة. إلا خرجو المضيف والخليفة ديالو في نفس الوقت، الطبلة تبقى مفتوحة ولكن تبدا مباراة جديدة. غير إلا تقطع الاتصال على الجميع أو ما بقى حتى لاعب حقيقي، الطبلة تقدر توقف.</p>
     <button class="lobby-close" id="lobbyClose" type="button">إغلاق</button>
   </div>
 </div>
@@ -805,6 +823,12 @@ var FACE_NAME={10:"صوطة",11:"حصان",12:"ملك"};
 var BIDS=[70,80,90,100,110,120,130,150,170,190,210,230];
 var NAMES=["أنت","يوسف","عمر","مهدي"];
 var BOT_NAMES=["أنت","يوسف","عمر","مهدي"];
+/* Online, an empty seat reads "Bot" only — never the name of the
+   player who left it — until another player takes that seat. */
+var BOT_LABEL="Bot";
+function dispName(p){
+  return (MODE!=="bots"&&S&&S.humans&&!S.humans[p])?BOT_LABEL:NAMES[p];
+}
 var TARGET=600;
 /* Online: MODE "bots" (local), "host" (this device is the table
    authority), "guest" (sends intents, renders host snapshots).
@@ -813,8 +837,7 @@ var MODE="bots",LOCAL_SEAT=0,pendingSetup=null;
 function isBotSeat(p){return !(S&&S.humans&&S.humans[p]);}
 function dispSeat(p){return (p-LOCAL_SEAT+4)%4;} /* actual seat -> screen seat */
 function teamLabel(team){
-  var a=NAMES[team],b=NAMES[team+2];
-  return a+" و"+b;
+  return dispName(team)+" و"+dispName(team+2);
 }
 
 /* ---- original old Spanish National / Moroccan card faces ----
@@ -847,6 +870,36 @@ function teamOf(p){return p%2;} /* 0,2 = us ; 1,3 = them */
 var S=null, soundOn=true, audioCtx=null, timers=[];
 function later(fn,ms){var t=setTimeout(fn,ms);timers.push(t);return t;}
 function clearTimers(){timers.forEach(clearTimeout);timers=[];}
+/* Every delayed game step records how to resume it in S.resume, so if
+   the host leaves mid-step, the player who takes over the table can
+   continue from exactly this point instead of restarting the round. */
+function driveLater(resume,ms,fn){
+  if(S)S.resume=resume;
+  var t=later(function(){
+    if(S&&S.resume===resume)S.resume=null;
+    fn();
+  },ms);
+  if(MODE==="host"&&typeof broadcastState==="function")broadcastState();
+  return t;
+}
+function executeResume(){
+  if(!S||!S.resume)return false;
+  var r=S.resume;S.resume=null;
+  if(r.kind==="bidTurn"&&S.phase==="bidding")bidTurn(r.p);
+  else if(r.kind==="finishBidding"&&S.phase==="bidding")finishBidding();
+  else if(r.kind==="redeal")startRound();
+  else if(r.kind==="botTrump"&&S.phase==="trump"&&isBotSeat(S.bidder))
+    chooseTrump(bestTrumpSuit(S.hands[S.bidder]));
+  else if(r.kind==="playTurn"&&S.phase==="play")playTurn();
+  else if(r.kind==="resolveTrick"&&S.phase==="play"&&S.trick.length===4){
+    /* A snapshot taken mid-resolve already counted the points. */
+    if(S.busyStage==="collect")clearTrickAndContinue();else resolveTrick();
+  }
+  else if(r.kind==="clearTrick"&&S.phase==="play")clearTrickAndContinue();
+  else if(r.kind==="endRound"&&S.phase==="play")endRound();
+  else return false;
+  return true;
+}
 function newMatch(){
   clearTimers();
   var humans,names;
@@ -872,47 +925,105 @@ function startRound(){
   for(var i=0;i<40;i++)S.hands[i%4].push(deck[i]);
   S.hands.forEach(sortHand);
   S.phase="bidding";S.highBid=0;S.highBidder=-1;S.passed=[false,false,false,false];S.signals=[null,null,null,null];
+  S.supported=[false,false,false,false];S.hadSupportChance=[false,false,false,false];S.supportTurn=-1;
+  S.resume=null;S.busyStage=null;S.migrationHold=false;
   S.trump=-1;S.bidder=-1;S.trick=[];S.leader=-1;S.turn=-1;S.tricksPlayed=0;
   S.roundPoints=[0,0];S.ghnaPoints=0;S.ghnaSuits={};S.busy=false;S.collectWinner=-1;
   S.played=[];S.voids=[[false,false,false,false],[false,false,false,false],[false,false,false,false],[false,false,false,false]];
   hideModal();
   renderAll();
-  setMsg("جولة جديدة — المزايدة تبدأ من <span class='hl'>"+NAMES[(S.dealer+1)%4]+"</span>");
+  setMsg("جولة جديدة — المزايدة تبدأ من <span class='hl'>"+dispName((S.dealer+1)%4)+"</span>");
   beep(520,.07);
-  if(MODE!=="guest")later(function(){bidTurn((S.dealer+1)%4);},900);
+  if(MODE!=="guest")driveLater({kind:"bidTurn",p:(S.dealer+1)%4},900,function(){bidTurn((S.dealer+1)%4);});
 }
 
 /* ---------- bidding ---------- */
 function nextBidOptions(){return BIDS.filter(function(b){return b>S.highBid;});}
+/* A "count" (كونط) is the Ghna pair: Rey + Cabal of the same suit. */
+function hasCount(hand){return ghnaPairs(hand).length>0;}
+/* +20 support: your partner is the buyer and you hold a count, so you
+   raise his contract by 20 without taking his place — he stays the
+   buyer and still chooses the trump. Once per player per round. */
+function canSupport(p){
+  return S.phase==="bidding"&&S.highBid>0&&S.highBidder===(p+2)%4
+    &&!S.supported[p]&&S.highBid+20<=230&&hasCount(S.hands[p]);
+}
 function bidTurn(p){
   if(S.phase!=="bidding")return;
-  S.turn=p;renderAll();
+  S.turn=p;
+  if(S.highBidder===(p+2)%4)S.hadSupportChance[p]=true;
+  renderAll();
   if(p===LOCAL_SEAT){
     showBidPanel();
-    setMsg(S.highBid?("أعلى مزايدة <span class='hl'>"+S.highBid+"</span> من "+NAMES[S.highBidder]+" — زايد أو باس"):"دورك: افتح المزايدة من 70 أو قل باس");
+    if(S.supportTurn===p)
+      setMsg("شريكك <span class='hl'>"+dispName(S.highBidder)+"</span> شرا بـ<span class='hl'>"+S.highBid+"</span> وعندك كونط — تزيد <span class='hl'>+20</span>؟");
+    else if(S.highBid&&S.highBidder===(p+2)%4)
+      setMsg("شريكك شرا بـ<span class='hl'>"+S.highBid+"</span>"+(canSupport(p)?" — عندك كونط، تقدر تزيد <span class='hl'>+20</span>":" — زايد أو باس"));
+    else
+      setMsg(S.highBid?("أعلى مزايدة <span class='hl'>"+S.highBid+"</span> من "+dispName(S.highBidder)+" — زايد أو باس"):"دورك: افتح المزايدة من 70 أو قل باس");
   }else{
     hidePanels();
-    setMsg("دور <span class='hl'>"+NAMES[p]+"</span> في المزايدة…");
-    if(isBotSeat(p))later(function(){botBid(p);},750+Math.random()*650);
+    setMsg(S.supportTurn===p
+      ?"دور <span class='hl'>"+dispName(p)+"</span> يقرر في +20 (كونط)…"
+      :"دور <span class='hl'>"+dispName(p)+"</span> في المزايدة…");
+    if(isBotSeat(p))driveLater({kind:"bidTurn",p:p},750+Math.random()*650,function(){botBid(p);});
   }
 }
 function applyBid(p,amount,signal){ /* amount 0 = pass; signal "as" = announce an ace, counts as pass */
+  S.supportTurn=-1;
   if(amount===0&&signal==="as"){S.passed[p]=true;S.signals[p]="as";
-    setMsg("<span class='hl'>"+NAMES[p]+"</span> علن: <span class='hl'>آس</span> — عندو آس (كيتحسب باس)");beep(880,.09);}
-  else if(amount===0){S.passed[p]=true;setMsg("<span class='hl'>"+NAMES[p]+"</span> قال: باس (Pass)");beep(300,.06);}
-  else{S.highBid=amount;S.highBidder=p;setMsg("<span class='hl'>"+NAMES[p]+"</span> زايد: <span class='hl'>"+amount+"</span>");beep(660,.07);}
+    setMsg("<span class='hl'>"+dispName(p)+"</span> علن: <span class='hl'>آس</span> — عندو آس (كيتحسب باس)");beep(880,.09);}
+  else if(amount===0){S.passed[p]=true;setMsg("<span class='hl'>"+dispName(p)+"</span> قال: باس (Pass)");beep(300,.06);}
+  else{S.highBid=amount;S.highBidder=p;setMsg("<span class='hl'>"+dispName(p)+"</span> زايد: <span class='hl'>"+amount+"</span>");beep(660,.07);}
   hidePanels();renderAll();
+  advanceAuction(p);
+}
+/* +20 on your partner's contract: he stays the buyer. You stay in
+   the auction, so if an opponent then outbids him you can still act. */
+function applySupport(p){
+  if(S.turn!==p||!canSupport(p))return false;
+  S.highBid+=20;S.supported[p]=true;S.hadSupportChance[p]=true;
+  S.supportTurn=-1;S.passed[p]=false;S.signals[p]="count";
+  setMsg("<span class='hl'>"+dispName(p)+"</span> عندو كونط — زاد <span class='hl'>+20</span> على شريكو <span class='hl'>"+dispName(S.highBidder)+"</span>، ولات الشرا <span class='hl'>"+S.highBid+"</span>");
+  beep(920,.1);hidePanels();renderAll();
+  advanceAuction(p);
+  return true;
+}
+function declineSupport(p){
+  if(S.turn!==p||S.supportTurn!==p)return false;
+  S.hadSupportChance[p]=true;S.supportTurn=-1;
+  setMsg("<span class='hl'>"+dispName(p)+"</span> خلا الشرا كما هو بـ<span class='hl'>"+S.highBid+"</span>");
+  beep(340,.06);hidePanels();renderAll();
+  advanceAuction(p);
+  return true;
+}
+function advanceAuction(lastActor){
   var active=[0,1,2,3].filter(function(x){return !S.passed[x];});
-  if(S.highBid>0&&active.length===1){later(finishBidding,800);return;}
   if(S.highBid===0&&active.length===0){
     setMsg("الكل قال باس — إعادة توزيع الورق");
     toast("الكل باس! إعادة التوزيع");
     S.dealer=(S.dealer+1)%4;S.round--;
-    later(startRound,1600);return;
+    driveLater({kind:"redeal"},1600,startRound);return;
   }
-  var nxt=p;
+  if(S.highBid>0){
+    var buyer=S.highBidder,partner=(buyer+2)%4;
+    var opponentsPassed=S.passed[(buyer+1)%4]&&S.passed[(buyer+3)%4];
+    if(opponentsPassed){
+      /* The auction is won by the buyer's team, but his partner must
+         first get his chance: a normal turn if he is still in, or a
+         +20-only turn if he passed before his partner bought and he
+         holds a count. */
+      if(!S.hadSupportChance[partner]&&(!S.passed[partner]||canSupport(partner))){
+        if(S.passed[partner])S.supportTurn=partner;
+        driveLater({kind:"bidTurn",p:partner},650,function(){bidTurn(partner);});
+        return;
+      }
+      driveLater({kind:"finishBidding"},800,finishBidding);return;
+    }
+  }
+  var nxt=lastActor;
   do{nxt=(nxt+1)%4;}while(S.passed[nxt]||nxt===S.highBidder);
-  later(function(){bidTurn(nxt);},650);
+  driveLater({kind:"bidTurn",p:nxt},650,function(){bidTurn(nxt);});
 }
 function finishBidding(){
   S.bidder=S.highBidder;S.phase="trump";S.turn=S.bidder;
@@ -922,20 +1033,28 @@ function finishBidding(){
     setMsg("ربحت المزايدة بـ<span class='hl'>"+S.highBid+"</span> — اختر الأتو");
   }else{
     hidePanels();
-    setMsg("<span class='hl'>"+NAMES[S.bidder]+"</span> ربح المزايدة بـ<span class='hl'>"+S.highBid+"</span> ويختار الأتو…");
-    if(isBotSeat(S.bidder))later(function(){
+    setMsg("<span class='hl'>"+dispName(S.bidder)+"</span> ربح المزايدة بـ<span class='hl'>"+S.highBid+"</span> ويختار الأتو…");
+    if(isBotSeat(S.bidder))driveLater({kind:"botTrump"},1100,function(){
       if(S.phase==="trump"&&isBotSeat(S.bidder))chooseTrump(bestTrumpSuit(S.hands[S.bidder]));
-    },1100);
+    });
   }
 }
 function chooseTrump(suit){
   S.trump=suit;S.phase="play";S.leader=S.bidder;S.turn=S.bidder;
+  /* Ghna activates right now, as soon as the trump is known, if the
+     buyer or his partner holds a count — no waiting to win a trick
+     or for your turn to announce it. */
+  var ghnas=activateGhnaAtStart();
   hidePanels();renderAll();
   var mine=MODE==="bots"&&S.bidder===0;
-  toast((mine?"شريت":NAMES[S.bidder]+" شرا")+" بـ"+S.highBid+" — الأتو هو "+SUITS[suit].name);
-  setMsg(mine?("شريت بـ<span class='hl'>"+S.highBid+"</span> — الأتو هو <span class='hl'>"+SUITS[suit].name+"</span>، ونتا تبدا اللعب"):("<span class='hl'>"+NAMES[S.bidder]+"</span> شرا بـ<span class='hl'>"+S.highBid+"</span> — الأتو هو <span class='hl'>"+SUITS[suit].name+"</span>، وهو يبدأ اللعب"));
-  beep(780,.09);
-  if(MODE!=="guest")later(function(){playTurn();},900);
+  var ghnaText=ghnas.length
+    ?" · غنا "+ghnas.map(function(g){return SUITS[g.suit].name+" +"+g.value+" ("+dispName(g.player)+")";}).join("، ")
+    :"";
+  toast((mine?"شريت":dispName(S.bidder)+" شرا")+" بـ"+S.highBid+" — الأتو هو "+SUITS[suit].name+ghnaText);
+  setMsg((mine?("شريت بـ<span class='hl'>"+S.highBid+"</span> — الأتو هو <span class='hl'>"+SUITS[suit].name+"</span>، ونتا تبدا اللعب"):("<span class='hl'>"+dispName(S.bidder)+"</span> شرا بـ<span class='hl'>"+S.highBid+"</span> — الأتو هو <span class='hl'>"+SUITS[suit].name+"</span>، وهو يبدأ اللعب"))
+    +(ghnas.length?" — الغنا تفعّل مباشرة: <span class='hl'>"+ghnaText.replace(" · غنا ","غنا ")+"</span>":""));
+  beep(ghnas.length?990:780,.12);
+  if(MODE!=="guest")driveLater({kind:"playTurn"},900,playTurn);
 }
 
 /* ---------- bot brain: bidding (expert) ----------
@@ -953,15 +1072,16 @@ function ghnaPairs(hand){
   return out;
 }
 /* Ghna credit depends on the contract level: nothing under 80, only a
-   side Ghna (20) at 80, up to 40 at 90, everything from 100. */
+   side Ghna (20) at 80, up to 40 at 90, everything from 100. It is
+   near-guaranteed now: the Ghna activates as soon as trump is chosen. */
 function ghnaCredit(hand,trump,bid){
   if(bid&&bid<80)return 0;
-  var credit=0;
-  ghnaPairs(hand).forEach(function(s){
-    if(s===trump){if(!bid||bid>=90)credit+=24;} /* 40, discounted: must win a trick first */
-    else credit+=13;                              /* 20, discounted the same way */
-  });
-  return credit;
+  var cap=bid===80?20:(bid===90?40:(!bid?40:999));
+  var values=ghnaPairs(hand).map(function(s){return s===trump?40:20;})
+    .sort(function(a,b){return b-a;});
+  var total=0;
+  values.forEach(function(v){if(total+v<=cap)total+=v;});
+  return total*(bid?.92:.72); /* unknown final bid: discount the cap risk */
 }
 function handValue(hand,trump,bid){
   var trumps=suitCards(hand,trump);
@@ -1032,14 +1152,22 @@ function botBid(p){
     var useful=!S.passed[partner]||S.highBidder===partner;
     applyBid(p,0,hasAce&&useful&&Math.random()<.9?"as":null);
   }
-  /* partner is buying: never fight him. Only a monster hand raises,
-     to lift the contract (and unlock the Ghna) — then he still
-     learns about your ace if you simply pass with the signal. */
+  /* +20-only turn (passed before partner bought): support with the
+     count, unless the current contract already wins the match. */
+  if(S.supportTurn===p){
+    if(canSupport(p)&&S.scores[team]+S.highBid<TARGET)applySupport(p);
+    else declineSupport(p);
+    return;
+  }
+  /* partner is buying: never fight him. With a count, add +20 on his
+     contract (the Ghna, worth at least 20, now activates at once).
+     Only a monster hand raises over him to choose its own trump. */
   if(S.highBidder===partner){
     if(value>=S.highBid+30){
       var raiseOpts=nextBidOptions().filter(function(b){return b<=value-14&&b<=S.highBid+30;});
       if(raiseOpts.length){applyBid(p,raiseOpts[raiseOpts.length-1]);return;}
     }
+    if(canSupport(p)&&S.scores[team]+S.highBid<TARGET){applySupport(p);return;}
     pass();return;
   }
   /* ceiling: bid below expectation, keeping a safety margin that
@@ -1110,11 +1238,11 @@ function playTurn(){
   if(S.turn===LOCAL_SEAT){
     setMsg(S.trick.length===0?"دورك — العب ورقة":"دورك — اختر ورقة (المضاءة مسموحة)");
   }else{
-    setMsg("دور <span class='hl'>"+NAMES[S.turn]+"</span>…");
+    setMsg("دور <span class='hl'>"+dispName(S.turn)+"</span>…");
     var p=S.turn;
-    if(isBotSeat(p))later(function(){
+    if(isBotSeat(p))driveLater({kind:"playTurn"},720+Math.random()*550,function(){
       if(S.phase==="play"&&S.turn===p&&isBotSeat(p)&&!S.busy)playCard(p,botChooseCard(p));
-    },720+Math.random()*550);
+    });
   }
 }
 function playCard(p,card){
@@ -1125,10 +1253,14 @@ function playCard(p,card){
   S.played.push({player:p,card:card});
   S.trick.push({player:p,card:card});
   beep(p===LOCAL_SEAT?600:440,.05);
-  if(S.trick.length===4){S.busy=true;renderAll();if(MODE!=="guest")later(resolveTrick,1150);return;}
+  if(S.trick.length===4){
+    S.busy=true;S.busyStage="resolve";renderAll();
+    if(MODE!=="guest")driveLater({kind:"resolveTrick"},1150,resolveTrick);
+    return;
+  }
   S.turn=(p+1)%4;
   renderAll();
-  if(MODE!=="guest")later(playTurn,260);
+  if(MODE!=="guest")driveLater({kind:"playTurn"},260,playTurn);
 }
 function resolveTrick(){
   var winner=trickWinner(S.trick,S.trump);
@@ -1137,48 +1269,47 @@ function resolveTrick(){
   var last=S.tricksPlayed===10;
   if(last)pts+=10;
   S.roundPoints[teamOf(winner)]+=pts;
-  S.collectWinner=winner;
+  S.collectWinner=winner;S.busyStage="collect";
   var trickEl=document.getElementById("trick");
   trickEl.className="trick collect to-"+dispSeat(winner);
-  setMsg(MODE==="bots"&&winner===0?("ربحت الدورة (+"+pts+(last?" مع القاعة":"")+")"):("<span class='hl'>"+NAMES[winner]+"</span> ربح الدورة (+"+pts+(last?" مع القاعة":"")+")"));
+  setMsg(MODE==="bots"&&winner===0?("ربحت الدورة (+"+pts+(last?" مع القاعة":"")+")"):("<span class='hl'>"+dispName(winner)+"</span> ربح الدورة (+"+pts+(last?" مع القاعة":"")+")"));
   beep(teamOf(winner)===0?880:330,.1);
   renderScores();renderSeats(winner);
-  later(function(){
-    S.trick=[];S.busy=false;S.collectWinner=-1;
-    checkGhna(winner);
-    if(S.tricksPlayed===10){later(endRound,700);return;}
-    S.leader=winner;S.turn=winner;
-    playTurn();
-  },750);
+  if(MODE==="host"&&typeof broadcastState==="function")broadcastState();
+  driveLater({kind:"clearTrick"},750,clearTrickAndContinue);
 }
-function checkGhna(winner){
-  if(teamOf(winner)!==teamOf(S.bidder))return;
-  if(S.highBid<80)return;
-  var hand=S.hands[winner],candidates=[];
-  for(var s=0;s<4;s++){
-    if(S.ghnaSuits[s])continue;
-    var hasK=hand.some(function(c){return c.suit===s&&c.rank===12;});
-    var hasH=hand.some(function(c){return c.suit===s&&c.rank===11;});
-    if(hasK&&hasH)candidates.push({suit:s,value:s===S.trump?40:20});
-  }
+function clearTrickAndContinue(){
+  var winner=S.collectWinner>=0?S.collectWinner:S.leader;
+  S.trick=[];S.busy=false;S.busyStage=null;S.collectWinner=-1;
+  if(S.tricksPlayed===10){renderAll();driveLater({kind:"endRound"},700,endRound);return;}
+  S.leader=winner;S.turn=winner;
+  playTurn();
+}
+/* Ghna activates immediately when trump is chosen: every count held
+   by the buyer or his partner counts at once, within the contract
+   cap (under 80 none, 80 one side Ghna of 20, 90 up to 40, 100+ all).
+   No waiting to win a trick or for a turn to announce it. */
+function activateGhnaAtStart(){
+  if(S.highBid<80)return [];
+  var cap=S.highBid===80?20:(S.highBid===90?40:999);
+  var candidates=[];
+  [S.bidder,(S.bidder+2)%4].forEach(function(player){
+    ghnaPairs(S.hands[player]).forEach(function(s){
+      if(!S.ghnaSuits[s])
+        candidates.push({player:player,suit:s,value:s===S.trump?40:20});
+    });
+  });
   candidates.sort(function(a,b){return b.value-a.value;});
-  for(var i=0;i<candidates.length;i++){
-    var g=candidates[i];
-    var allowed=false;
-    if(S.highBid===80)allowed=(g.value===20&&S.ghnaPoints===0);
-    else if(S.highBid===90)allowed=(S.ghnaPoints+g.value<=40);
-    else if(S.highBid>=100)allowed=true;
-    if(allowed){
-      S.ghnaSuits[g.suit]=true;S.ghnaPoints+=g.value;
-      S.roundPoints[teamOf(S.bidder)]+=g.value;
-      toast("غنا "+SUITS[g.suit].name+"! +"+g.value+" — "+NAMES[winner]);
-      setMsg("<span class='hl'>غنا "+SUITS[g.suit].name+"</span> من "+NAMES[winner]+" (+"+g.value+")");
-      beep(990,.14);renderScores();
-      return; /* one ghna per trick */
-    }
-  }
+  var activated=[];
+  candidates.forEach(function(g){
+    if(S.ghnaPoints+g.value>cap)return;
+    S.ghnaSuits[g.suit]=true;S.ghnaPoints+=g.value;
+    S.roundPoints[teamOf(S.bidder)]+=g.value;
+    activated.push(g);
+  });
+  return activated;
 }
-function teamNames(team){return NAMES[team]+" و"+NAMES[team+2];}
+function teamNames(team){return dispName(team)+" و"+dispName(team+2);}
 function endRound(){
   S.phase="roundEnd";
   var bidderTeam=teamOf(S.bidder);
@@ -1239,14 +1370,9 @@ function botChooseCard(p){
   function isMaster(c){return higherUnseen(c)===0;}
   function oppVoidIn(s){return isVoid((p+1)%4,s)||isVoid((p+3)%4,s);}
   function partnerHasTrump(){return !isVoid(partner,trump)&&unseenTrump>0;}
-  /* a Ghna still to announce: the pair must stay in hand until a
-     trick is won, so those two cards are precious */
-  var ghnaPending=buying&&S.highBid>=80&&tricksLeft>1&&ghnaPairs(hand).some(function(s){
-    if(S.ghnaSuits[s])return false;
-    if(S.highBid===80)return s!==trump&&S.ghnaPoints===0;
-    if(S.highBid===90)return S.ghnaPoints+(s===trump?40:20)<=40;
-    return true;
-  });
+  /* Ghna already activated at trump choice, so a count pair no
+     longer needs protecting until a trick is won. */
+  var ghnaPending=false;
   function breaksGhna(c){
     if(!ghnaPending||(c.rank!==12&&c.rank!==11))return false;
     return hasCard(hand,c.suit,c.rank===12?11:12)&&!S.ghnaSuits[c.suit];
@@ -1398,6 +1524,19 @@ function botChooseCard(p){
 /* ================= UI ================= */
 var $=function(id){return document.getElementById(id);};
 var lastMsgHtml="",toastState={text:"",seq:0},modalState=null;
+function scrubDepartedName(oldName){
+  if(!oldName||oldName===BOT_LABEL)return;
+  function rep(t){return String(t||"").split(oldName).join(BOT_LABEL);}
+  lastMsgHtml=rep(lastMsgHtml);
+  var msgEl=$("msg");if(msgEl)msgEl.innerHTML=lastMsgHtml;
+  if(toastState)toastState.text=rep(toastState.text);
+  if(modalState){
+    modalState.title=rep(modalState.title);
+    modalState.lines=rep(modalState.lines);
+    $("modalTitle").textContent=modalState.title;
+    $("modalLines").textContent=modalState.lines;
+  }
+}
 function setMsg(html){
   lastMsgHtml=html;$("msg").innerHTML=html;
   if(MODE==="host"&&typeof broadcastState==="function")broadcastState();
@@ -1542,8 +1681,8 @@ function renderScores(){
   $("usRound").textContent="نقاط الجولة: "+S.roundPoints[us];
   $("themRound").textContent="نقاط الجولة: "+S.roundPoints[1-us];
   var c="";
-  if(S.phase==="bidding")c=S.highBid?("المزايدة: <b>"+S.highBid+"</b> — "+NAMES[S.highBidder]):"المزايدة جارية…";
-  else if(S.bidder>=0)c=(S.trump<0?"المزايدة <b>"+S.highBid+"</b> ("+NAMES[S.bidder]+") · يختار الأتو…":"")+(S.ghnaPoints?(S.trump<0?" · ":"")+"غنا +"+S.ghnaPoints:"");
+  if(S.phase==="bidding")c=S.highBid?("المزايدة: <b>"+S.highBid+"</b> — "+dispName(S.highBidder)):"المزايدة جارية…";
+  else if(S.bidder>=0)c=(S.trump<0?"المزايدة <b>"+S.highBid+"</b> ("+dispName(S.bidder)+") · يختار الأتو…":"")+(S.ghnaPoints?(S.trump<0?" · ":"")+"غنا +"+S.ghnaPoints:"");
   $("contract").innerHTML=c;
   renderAtout();
 }
@@ -1562,7 +1701,7 @@ function renderAtout(){
   el.innerHTML=suitCardHtml(S.trump)
     +'<span class="atout-label">الأتو هو:</span>'
     +'<span class="atout-name">'+SUITS[S.trump].name+'</span>'
-    +(S.bidder>=0?'<span class="atout-by">'+(MODE==="bots"&&S.bidder===0?"شريت":NAMES[S.bidder]+" شرا")+' بـ<b>'+S.highBid+'</b></span>':"")
+    +(S.bidder>=0?'<span class="atout-by">'+(MODE==="bots"&&S.bidder===0?"شريت":dispName(S.bidder)+" شرا")+' بـ<b>'+S.highBid+'</b></span>':"")
     +(S.ghnaPoints?'<span class="atout-by">غنا +<b>'+S.ghnaPoints+'</b></span>':"");
 }
 var SEAT_CLASS=["seat-bottom","seat-right","seat-top","seat-left"];
@@ -1576,12 +1715,13 @@ function renderSeats(forceTurn){
   var html="";
   for(var p=0;p<4;p++){
     var tag="";
-    if(S.signals&&S.signals[p]==="as")tag='<span class="bid-tag show">آس</span>';
+    if(S.signals&&S.signals[p]==="count")tag='<span class="bid-tag show">+20 كونط</span>';
+    else if(S.signals&&S.signals[p]==="as")tag='<span class="bid-tag show">آس</span>';
     else if(S.phase==="bidding"&&S.passed[p])tag='<span class="bid-tag show">باس</span>';
     else if(S.highBidder===p&&S.highBid>0)tag='<span class="bid-tag show">'+S.highBid+'</span>';
     html+='<div class="seat '+SEAT_CLASS[dispSeat(p)]+(teamOf(p)!==teamOf(LOCAL_SEAT)?" opp":"")+(turn===p?" turn":"")+'">'
-      +'<div class="avatar">'+NAMES[p].charAt(0)+'</div>'
-      +'<div class="pname">'+NAMES[p]+(MODE!=="bots"&&!S.humans[p]?" · بوت":"")+'</div>'
+      +'<div class="avatar">'+dispName(p).charAt(0)+'</div>'
+      +'<div class="pname">'+dispName(p)+'</div>'
       +tag+'</div>';
   }
   $("seats").innerHTML=html;
@@ -1603,7 +1743,7 @@ function renderTrick(){
 var handSig="";
 function renderHand(){
   var hand=S.hands[LOCAL_SEAT];
-  var myTurn=S.phase==="play"&&S.turn===LOCAL_SEAT&&!S.busy;
+  var myTurn=S.phase==="play"&&S.turn===LOCAL_SEAT&&!S.busy&&!S.migrationHold;
   var legal=myTurn?legalCards(hand,S.trick,S.trump):[];
   var sig=LOCAL_SEAT+"|"+hand.map(function(c){return c.suit+"-"+c.rank;}).join(",")+"|"+myTurn+"|"
     +legal.map(function(c){return c.suit+"-"+c.rank;}).join(",")+"|"+S.phase;
@@ -1636,14 +1776,39 @@ function hidePanels(){$("bidPanel").classList.remove("on");$("trumpPanel").class
 function showBidPanel(){
   hidePanels();
   var opts=nextBidOptions();
-  $("bidTitle").textContent=S.highBid?("أعلى مزايدة "+S.highBid+" — دورك في الشرا"):"دورك في الشرا — زايد برقم، أو باس، أو علن آس";
+  var partnerBuyer=S.highBid>0&&S.highBidder===(LOCAL_SEAT+2)%4;
+  var supportOnly=S.supportTurn===LOCAL_SEAT;
+  $("bidTitle").textContent=supportOnly
+    ?("شريكك "+dispName(S.highBidder)+" شرا بـ"+S.highBid+" وعندك كونط — تزيد +20؟")
+    :partnerBuyer
+      ?("شريكك "+dispName(S.highBidder)+" شرا بـ"+S.highBid+" — دورك في الشرا")
+      :S.highBid?("أعلى مزايدة "+S.highBid+" — دورك في الشرا"):"دورك في الشرا — زايد برقم، أو باس، أو علن آس";
   var hasAce=S.hands[LOCAL_SEAT].some(function(c){return c.rank===1;});
-  var html='<div class="bid-signals">'
-    +'<button class="bid-btn pass" data-bid="0">باس (Pass)</button>'
-    +'<button class="bid-btn as" data-bid="as"'+(hasAce?"":' disabled title="ما عندكش آس"')+'>آس (As)</button>'
-    +'</div><div class="bid-numbers">';
-  opts.forEach(function(b){html+='<button class="bid-btn num" data-bid="'+b+'">'+b+'</button>';});
-  html+='</div>';
+  var html="";
+  if(supportOnly){
+    html='<div class="bid-support"><button class="bid-btn support" data-bid="support">+20'
+      +'<small>عندي كونط — نزيد على شريكي وهو يبقى الشاري</small></button></div>'
+      +'<div class="bid-signals"><button class="bid-btn pass" data-bid="decline">خليه كما هو</button></div>';
+  }else{
+    html='<div class="bid-signals">'
+      +'<button class="bid-btn pass" data-bid="0">باس (Pass)</button>'
+      +'<button class="bid-btn as" data-bid="as"'+(hasAce?"":' disabled title="ما عندكش آس"')+'>آس (As)</button>'
+      +'</div>';
+    if(partnerBuyer){
+      var count=hasCount(S.hands[LOCAL_SEAT]);
+      var already=S.supported&&S.supported[LOCAL_SEAT];
+      var capped=S.highBid+20>230;
+      html+='<div class="bid-support"><button class="bid-btn support" data-bid="support"'
+        +(count&&!already&&!capped?"":" disabled")+'>+20<small>'
+        +(already?"زدتي +20 من قبل":capped?"الشرا وصلات للحد الأقصى"
+          :count?"عندي كونط — نزيد على شريكي وهو يبقى الشاري"
+          :"خاصك كونط: ري + حصان من نفس اللون")
+        +'</small></button></div>';
+    }
+    html+='<div class="bid-numbers">';
+    opts.forEach(function(b){html+='<button class="bid-btn num" data-bid="'+b+'">'+b+'</button>';});
+    html+='</div>';
+  }
   $("bidRow").innerHTML=html;
   $("bidPanel").classList.add("on");$("game").classList.add("panel-on");
   Array.prototype.forEach.call($("bidRow").querySelectorAll("button"),function(btn){
@@ -1651,8 +1816,12 @@ function showBidPanel(){
       var v=btn.getAttribute("data-bid");
       if(MODE==="guest"){
         hidePanels();
-        sendIntent(v==="as"?{type:"bid",amount:0,signal:"as"}:{type:"bid",amount:+v});
-      }else if(v==="as")applyBid(LOCAL_SEAT,0,"as");
+        if(v==="support")sendIntent({type:"support"});
+        else if(v==="decline")sendIntent({type:"supportDecline"});
+        else sendIntent(v==="as"?{type:"bid",amount:0,signal:"as"}:{type:"bid",amount:+v});
+      }else if(v==="support")applySupport(LOCAL_SEAT);
+      else if(v==="decline")declineSupport(LOCAL_SEAT);
+      else if(v==="as")applyBid(LOCAL_SEAT,0,"as");
       else applyBid(LOCAL_SEAT,+v);
     });
   });
@@ -1701,6 +1870,8 @@ function exitToHome(){
   window.scrollTo(0,0);
 }
 function startGame(){
+  if(MODE!=="bots"&&typeof leaveRoom==="function")leaveRoom();
+  leavingIntentionally=false;
   MODE="bots";LOCAL_SEAT=0;NAMES=BOT_NAMES.slice();
   $("roomBar").classList.remove("on");
   $("home").style.display="none";
@@ -1783,20 +1954,185 @@ window.__touti={get state(){return S;},legalCards:legalCards,trickWinner:trickWi
 /* ================= Online rooms (PeerJS, host-authoritative) =================
    No server of ours: PeerJS's public broker only introduces the
    devices, then play is peer-to-peer. The host device runs the
-   engine and is the authority; guests send intents (bid / trump /
-   play / next) which the host validates, and receive snapshots
-   containing only their own hand. Public tables have well-known
-   peer ids (touti-ma-public-1, -2, ...): whoever claims the id is
-   that table's host and starts at once against bots, newcomers
-   take over bot seats mid-game, and if a table already has four
-   humans the newcomer is sent to claim/join the next table, so
-   nobody waits. Private rooms use a random code the same way. */
+   engine and is the authority; guests send intents (bid / support /
+   trump / play / next) which the host validates, and receive
+   snapshots showing only their own hand. Public tables have
+   well-known peer ids (touti-ma-public-1, -2, ...): whoever claims
+   the id is that table's host and starts at once against bots,
+   newcomers take over bot seats mid-game, and if a table already
+   has four humans the newcomer is sent to claim/join the next
+   table, so nobody waits. Private rooms use a random code.
+
+   Host migration: if the host/table opener leaves or drops, the
+   table does not close. The host designates one successor among
+   the guests and sends only that player an encrypted migration
+   pack (full table state + how to resume the pending step),
+   encrypted to a key pair the successor generated in their own
+   browser (ECDH + AES-GCM); no other guest receives the pack or
+   anyone else's hand. The successor claims the same table peer
+   id once the broker releases it, the others reconnect and
+   reclaim their seats, the departed host's seat becomes a bot
+   seat open to a newcomer, and play resumes from the same point.
+   If the designated successor drops at the same time as the host,
+   the next player claims the table and redeals a fresh match at
+   the same table rather than revealing hidden hands. Honest
+   limits of a static PeerJS page: this needs at least one
+   remaining human whose browser stays open, and the broker must
+   release the old host id (retried for ~75s); if everyone drops
+   at once, the table ends. */
 var peer=null,hostConn=null,guestConns={},roomInfo=null,roomStarted=false;
 var roomSeats=null,seatOwners=[null,null,null,null],myName="",welcomed=false;
-var lastToastSeq=0,connectTimer=null;
+var lastToastSeq=0,connectTimer=null,stateSeq=0,lastStateSeq=-1,currentHostSeat=0;
+var lastHostSeen=0,lastPingSent=0,hostHeartbeat=null,guestWatchdog=null;
+var lastMigPack=null,lastTableMeta=null,migrating=false;
+var migrationToken=0,migrationTimers=[];
+var myMigKeyPair=null,myMigPublicJwk=null,guestMigKeys={};
+var designatedSeat=-1,cachedMigPack=null,cachedMigFor=-1,migRefreshSeq=0;
+var migrationDeadline=0,expectedSeats=[],reconnectedSeats={};
+var migrationHoldHost=false,resumeMigrationTimer=null;
+var leavingIntentionally=false,suppressHostLeaving=false;
 function publicId(n){return "touti-ma-public-"+n+"-v1";}
 function roomPeerId(code){return "touti-ma-room-"+code.toLowerCase()+"-v1";}
 function cleanName(n){return String(n||"").replace(/[<>&"']/g,"").trim().slice(0,18);}
+function sanitizeRoom(room){
+  if(!room||typeof room!=="object")return null;
+  return {kind:room.kind==="private"?"private":"public",
+    table:Math.min(20,Math.max(1,+room.table||1)),
+    code:String(room.code||"").replace(/[^A-Za-z0-9]/g,"").slice(0,6).toUpperCase(),
+    hostSeat:(room.hostSeat>=0&&room.hostSeat<4)?room.hostSeat:0};
+}
+function tablePeerIdFor(info){
+  if(!info)return null;
+  return info.kind==="private"?roomPeerId(info.code):publicId(info.table);
+}
+/* Migration pack: encrypted only for the designated successor,
+   to a key pair generated in that player's own browser. Other
+   guests never receive the pack or anyone else's hand. */
+function b64FromBytes(bytes){
+  var s="";bytes.forEach(function(b){s+=String.fromCharCode(b);});
+  return btoa(s);
+}
+function bytesFromB64(str){
+  var s=atob(String(str||"")),out=new Uint8Array(s.length);
+  for(var i=0;i<s.length;i++)out[i]=s.charCodeAt(i);
+  return out;
+}
+function ensureMigKeys(){
+  if(myMigPublicJwk||!(window.crypto&&crypto.subtle))return Promise.resolve();
+  return crypto.subtle.generateKey({name:"ECDH",namedCurve:"P-256"},false,["deriveKey"])
+    .then(function(pair){
+      myMigKeyPair=pair;
+      return crypto.subtle.exportKey("jwk",pair.publicKey);
+    }).then(function(jwk){myMigPublicJwk=jwk;})
+    .catch(function(){myMigKeyPair=null;myMigPublicJwk=null;});
+}
+function sanitizeMigKey(jwk){
+  if(!jwk||typeof jwk!=="object"||jwk.kty!=="EC"||jwk.crv!=="P-256")return null;
+  if(typeof jwk.x!=="string"||typeof jwk.y!=="string"
+      ||jwk.x.length>100||jwk.y.length>100)return null;
+  return {kty:"EC",crv:"P-256",x:jwk.x,y:jwk.y};
+}
+function fullStateForMig(){
+  if(!S)return null;
+  return JSON.parse(JSON.stringify({
+    scores:S.scores,dealer:S.dealer,round:S.round,phase:S.phase,
+    highBid:S.highBid,highBidder:S.highBidder,passed:S.passed,signals:S.signals,
+    supported:S.supported,hadSupportChance:S.hadSupportChance,supportTurn:S.supportTurn,
+    trump:S.trump,bidder:S.bidder,trick:S.trick,leader:S.leader,turn:S.turn,
+    tricksPlayed:S.tricksPlayed,roundPoints:S.roundPoints,
+    ghnaPoints:S.ghnaPoints,ghnaSuits:S.ghnaSuits,busy:S.busy,busyStage:S.busyStage,
+    collectWinner:S.collectWinner,played:S.played,voids:S.voids,
+    resume:S.resume,migrationHold:!!S.migrationHold,hands:S.hands}));
+}
+function migObject(){
+  return {v:1,started:!!roomStarted,room:roomInfo,hostSeat:LOCAL_SEAT,
+    names:NAMES.slice(),
+    humans:roomStarted&&S?S.humans.slice()
+      :(roomSeats?roomSeats.map(function(x){return !!x.human;}):[true,false,false,false]),
+    seatOwners:seatOwners.slice(),
+    seats:roomSeats?JSON.parse(JSON.stringify(roomSeats)):null,
+    msg:lastMsgHtml,toast:toastState,modal:modalState,seq:stateSeq,
+    state:roomStarted?fullStateForMig():null};
+}
+function encryptMigForSeat(seat){
+  var jwk=guestMigKeys[seat];
+  if(!jwk||!(window.crypto&&crypto.subtle))return Promise.resolve(null);
+  var eph=null;
+  return crypto.subtle.importKey("jwk",jwk,{name:"ECDH",namedCurve:"P-256"},true,[])
+    .then(function(pub){
+      return crypto.subtle.generateKey({name:"ECDH",namedCurve:"P-256"},true,["deriveKey"])
+        .then(function(pair){
+          eph=pair;
+          return crypto.subtle.deriveKey({name:"ECDH",public:pub},pair.privateKey,
+            {name:"AES-GCM",length:256},false,["encrypt"]);
+        });
+    }).then(function(key){
+      var iv=crypto.getRandomValues(new Uint8Array(12));
+      var data=new TextEncoder().encode(JSON.stringify(migObject()));
+      return crypto.subtle.encrypt({name:"AES-GCM",iv:iv},key,data)
+        .then(function(cipher){
+          return crypto.subtle.exportKey("jwk",eph.publicKey)
+            .then(function(epk){
+              return {v:2,epk:epk,iv:b64FromBytes(iv),
+                data:b64FromBytes(new Uint8Array(cipher))};
+            });
+        });
+    }).catch(function(){return null;});
+}
+function decryptMigPack(pack){
+  if(!pack||pack.v!==2||!myMigKeyPair||!(window.crypto&&crypto.subtle))
+    return Promise.resolve(null);
+  return crypto.subtle.importKey("jwk",pack.epk,{name:"ECDH",namedCurve:"P-256"},true,[])
+    .then(function(pub){
+      return crypto.subtle.deriveKey({name:"ECDH",public:pub},myMigKeyPair.privateKey,
+        {name:"AES-GCM",length:256},false,["decrypt"]);
+    }).then(function(key){
+      return crypto.subtle.decrypt({name:"AES-GCM",iv:bytesFromB64(pack.iv)},
+        key,bytesFromB64(pack.data));
+    }).then(function(plain){
+      var obj=JSON.parse(new TextDecoder().decode(plain));
+      return (obj&&obj.v===1&&obj.room)?obj:null;
+    }).catch(function(){return null;});
+}
+function designatedSuccessorSeat(){
+  if(MODE!=="host")return -1;
+  if(designatedSeat>=0&&designatedSeat!==LOCAL_SEAT
+      &&humanAt(designatedSeat)&&guestConns[designatedSeat]
+      &&guestMigKeys[designatedSeat])return designatedSeat;
+  designatedSeat=-1;cachedMigPack=null;cachedMigFor=-1;
+  var order=[(LOCAL_SEAT+2)%4,(LOCAL_SEAT+1)%4,(LOCAL_SEAT+3)%4];
+  for(var i=0;i<3;i++){
+    var seat=order[i];
+    if(humanAt(seat)&&guestConns[seat]&&guestMigKeys[seat]){
+      designatedSeat=seat;break;
+    }
+  }
+  return designatedSeat;
+}
+function refreshMigPack(){
+  if(MODE!=="host")return;
+  var seat=designatedSuccessorSeat();
+  if(seat<0)return;
+  var seq=++migRefreshSeq;
+  encryptMigForSeat(seat).then(function(pack){
+    if(!pack||seq!==migRefreshSeq||MODE!=="host"||designatedSeat!==seat)return;
+    cachedMigPack=pack;cachedMigFor=seat;
+    /* Deliver the fresh pack to the successor only. */
+    if(roomStarted&&S)sendSnapshot(seat);
+    else if(guestConns[seat])try{guestConns[seat].send(
+      {type:"lobby",seats:roomSeats,room:roomInfo,started:roomStarted,
+       successorSeat:seat,mig:pack});}catch(e){}
+  });
+}
+function rememberTableMeta(room,hostSeat,humans,names,started,successorSeat,seats){
+  lastTableMeta={room:sanitizeRoom(room),hostSeat:(hostSeat>=0&&hostSeat<4)?hostSeat:0,
+    humans:Array.isArray(humans)?humans.slice(0,4).map(Boolean):null,
+    names:Array.isArray(names)?names.slice(0,4).map(function(n){
+      return cleanName(n)||"لاعب";}):null,
+    started:!!started,
+    successorSeat:(successorSeat>=-1&&successorSeat<4)?successorSeat:-1,
+    seats:Array.isArray(seats)?seats:null};
+}
 function lobbyStatus(t){$("lobbyStatus").textContent=t||"";}
 function roomStatus(t){$("roomStatus").textContent=t||"";}
 function getName(){
@@ -1828,10 +2164,16 @@ var roomBarSig="";
 function updateRoomBar(){
   var bar=$("roomBar");
   if(!roomInfo||MODE==="bots"){bar.classList.remove("on");return;}
-  var text=roomInfo.kind==="public"
-    ?"الطبلة العامة "+roomInfo.table+" · "+humanCount()+" لاعبين حقيقيين"
-    :"غرفة خاصة · الكود "+roomInfo.code+" · "+humanCount()+" لاعبين حقيقيين";
-  var sig=text+"|"+roomInfo.kind;
+  var hostName=(MODE!=="host"&&NAMES[currentHostSeat]
+    &&(!roomStarted||!S||!S.humans||S.humans[currentHostSeat]))
+    ?NAMES[currentHostSeat]:"";
+  var text=(roomInfo.kind==="public"
+    ?"الطبلة العامة "+roomInfo.table
+    :"غرفة خاصة · الكود "+roomInfo.code)
+    +" · "+humanCount()+" لاعبين حقيقيين"
+    +(MODE==="host"?" · نتا المضيف"
+      :(hostName?" · المضيف "+hostName:""));
+  var sig=text+"|"+roomInfo.kind+"|"+MODE+"|"+currentHostSeat;
   if(sig!==roomBarSig){
     roomBarSig=sig;
     $("roomBarText").textContent=text;
@@ -1846,18 +2188,20 @@ function showGameScreen(){
   if(soundOn)startBgMusic();
 }
 function renderRoomSeats(seats){
-  var labels=["المضيف","خصم","شريك المضيف","خصم"];
   $("roomSeats").innerHTML=seats.map(function(x,i){
-    return "<li><span>"+escHtml(x.name)+"</span><span class='seat-kind'>"+labels[i]
-      +(x.human?"":" · بوت")+"</span></li>";
+    var label=!x.human?"بلاصة خاوية"
+      :i===currentHostSeat?"المضيف"
+      :i===(currentHostSeat+2)%4?"شريك المضيف":"خصم";
+    return "<li><span>"+escHtml(x.human?x.name:BOT_LABEL)
+      +"</span><span class='seat-kind'>"+label+"</span></li>";
   }).join("");
 }
 function showRoomModal(isHost){
   $("roomTitle").textContent="الغرفة الخاصة";
   $("roomCodeText").textContent=roomInfo&&roomInfo.code?roomInfo.code:"";
   $("roomSub").textContent=isHost
-    ?"شارك الكود أو الرابط مع صحابك، وابدأ ملي تكون واجد — البوتات تكمل البلايص الخاوية، واللي دخل من بعد ياخد بلاصة بوت."
-    :"كنتسناو المضيف يبدا اللعب — البوتات غادي تكمل البلايص الخاوية.";
+    ?"شارك الكود أو الرابط مع صحابك، وابدأ ملي تكون واجد — البوتات تكمل البلايص الخاوية، واللي دخل من بعد ياخد بلاصة Bot. إلا خرجتي، واحد من اللاعبين غادي يولي مضيف والطبلة تكمل."
+    :"كنتسناو المضيف يبدا اللعب — البوتات غادي تكمل البلايص الخاوية. إلا خرج المضيف، واحد منكم غادي يولي مضيف والغرفة ما تسداش.";
   $("startRoomBtn").style.display=isHost?"":"none";
   var link=shareLink();
   $("whatsBtn").href="https://wa.me/?text="+encodeURIComponent(
@@ -1866,12 +2210,48 @@ function showRoomModal(isHost){
 }
 
 /* ---------- host side ---------- */
+function startHostHeartbeat(){
+  clearInterval(hostHeartbeat);
+  hostHeartbeat=setInterval(function(){
+    if(MODE!=="host"||leavingIntentionally)return;
+    if(roomStarted&&S)broadcastState();else broadcastLobby();
+  },5000);
+}
+function stopNetTimers(){
+  clearInterval(hostHeartbeat);hostHeartbeat=null;
+  clearInterval(guestWatchdog);guestWatchdog=null;
+}
+function attachHostPeerEvents(peerObj){
+  peerObj.on("connection",handleGuestConn);
+  peerObj.on("disconnected",function(){
+    if(MODE!=="host"||peer!==peerObj||leavingIntentionally)return;
+    try{peerObj.reconnect();}catch(e){}
+  });
+  peerObj.on("error",function(err){
+    if(MODE!=="host"||peer!==peerObj||leavingIntentionally)return;
+    if(err&&err.type==="unavailable-id"){
+      /* The table id now belongs to a successor host: step down
+         quietly instead of running a second copy of the table. */
+      suppressHostLeaving=true;
+      toast("الطبلة تنقلات لمضيف آخر — اللعب كيكمل عند اللاعبين اللي باقيين");
+      exitToHome();
+    }
+  });
+}
 function hostSetup(info){
-  MODE="host";LOCAL_SEAT=0;roomInfo=info;roomStarted=false;welcomed=true;
-  guestConns={};seatOwners=[myName,null,null,null];
+  MODE="host";LOCAL_SEAT=0;currentHostSeat=0;
+  info=sanitizeRoom(info)||{kind:"public",table:1,code:"",hostSeat:0};
+  info.hostSeat=0;roomInfo=info;roomStarted=false;welcomed=true;
+  migrating=false;expectedSeats=[];reconnectedSeats={};migrationHoldHost=false;
+  leavingIntentionally=false;suppressHostLeaving=false;
+  guestConns={};guestMigKeys={};designatedSeat=-1;cachedMigPack=null;cachedMigFor=-1;
+  seatOwners=[myName,null,null,null];
+  ensureMigKeys();
   roomSeats=[{name:myName,human:true},
-    {name:BOT_NAMES[1],human:false},{name:BOT_NAMES[2],human:false},{name:BOT_NAMES[3],human:false}];
-  peer.on("connection",handleGuestConn);
+    {name:BOT_LABEL,human:false},{name:BOT_LABEL,human:false},{name:BOT_LABEL,human:false}];
+  NAMES=roomSeats.map(function(x){return x.name;});
+  attachHostPeerEvents(peer);
+  startHostHeartbeat();
 }
 function startHostGame(){
   NAMES=roomSeats.map(function(x){return x.name;});
@@ -1888,7 +2268,10 @@ function humanAt(seat){
   return roomStarted?(S&&S.humans[seat]):(roomSeats&&roomSeats[seat].human);
 }
 function assignSeat(name){
-  var order=[2,1,3],i,seat;
+  /* Partner seat first, then the opponents. After a migration this
+     includes the departed host's seat: it is a bot seat, open to a
+     newcomer (or to the departed player reclaiming it by name). */
+  var order=[(LOCAL_SEAT+2)%4,(LOCAL_SEAT+1)%4,(LOCAL_SEAT+3)%4],i,seat;
   for(i=0;i<3;i++){seat=order[i];
     if(seatOwners[seat]===name&&!humanAt(seat))return seat;} /* reconnect: reclaim */
   for(i=0;i<3;i++){seat=order[i];
@@ -1909,21 +2292,33 @@ function handleGuestConn(conn){
         return;
       }
       guestConns[seat]=conn;seatOwners[seat]=name;
-      try{conn.send({type:"welcome",seat:seat,room:roomInfo,started:roomStarted});}catch(e){}
+      var migKey=sanitizeMigKey(msg.migKey);
+      if(migKey)guestMigKeys[seat]=migKey;else delete guestMigKeys[seat];
+      var expected=migrationHoldHost&&expectedSeats.indexOf(seat)>-1;
+      try{conn.send({type:"welcome",seat:seat,room:roomInfo,started:roomStarted,
+        successorSeat:designatedSuccessorSeat()});}catch(e){}
       if(roomStarted){
         S.humans[seat]=true;NAMES[seat]=name;
-        toast(name+" دخل للطبلة");
+        if(roomSeats)roomSeats[seat]={name:name,human:true};
+        toast(expected?(name+" رجع للطبلة"):(name+" دخل للطبلة"));
         renderAll();updateRoomBar();
         sendSnapshot(seat);
-        if(S.turn===seat&&(S.phase==="bidding"||S.phase==="play"))
-          setMsg("دور <span class='hl'>"+name+"</span>…");
-        if(S.phase==="trump"&&S.bidder===seat)
-          setMsg("<span class='hl'>"+name+"</span> يختار الأتو…");
+        if(expected){
+          reconnectedSeats[seat]=true;
+          checkMigrationResumeSoon();
+        }else if(!migrationHoldHost){
+          if(S.turn===seat&&(S.phase==="bidding"||S.phase==="play"))
+            setMsg("دور <span class='hl'>"+name+"</span>…");
+          if(S.phase==="trump"&&S.bidder===seat)
+            setMsg("<span class='hl'>"+name+"</span> يختار الأتو…");
+        }
       }else{
         roomSeats[seat]={name:name,human:true};
+        NAMES[seat]=name;
         renderRoomSeats(roomSeats);broadcastLobby();
         roomStatus(name+" دخل للغرفة");
       }
+      refreshMigPack();
       return;
     }
     if(seat>=0)handleIntent(seat,msg);
@@ -1934,25 +2329,45 @@ function handleGuestConn(conn){
 }
 function guestLeft(seat,conn){
   if(guestConns[seat]!==conn)return;
-  delete guestConns[seat];
+  delete guestConns[seat];delete guestMigKeys[seat];
+  if(designatedSeat===seat){designatedSeat=-1;cachedMigPack=null;cachedMigFor=-1;}
   if(!roomStarted){
     seatOwners[seat]=null;
-    roomSeats[seat]={name:BOT_NAMES[seat],human:false};
+    roomSeats[seat]={name:BOT_LABEL,human:false};
+    NAMES[seat]=BOT_LABEL;
     renderRoomSeats(roomSeats);broadcastLobby();
     return;
   }
   if(S&&S.humans[seat]){
+    var leavingName=NAMES[seat];
     S.humans[seat]=false;
-    toast(NAMES[seat]+" خرج — البوت يكمل بلاصتو");
+    NAMES[seat]=BOT_LABEL;
+    if(roomSeats)roomSeats[seat]={name:BOT_LABEL,human:false};
+    scrubDepartedName(leavingName);
+    toast(leavingName+" خرج — بلاصتو ولات Bot فقط حتى يدخل حد آخر مكانه");
     renderAll();updateRoomBar();
+    if(S.phase==="bidding"&&S.turn===LOCAL_SEAT
+        &&$("bidPanel").classList.contains("on"))showBidPanel();
+    if(migrationHoldHost||S.resume)return; /* pending step drives itself */
     if(S.phase==="bidding"&&S.turn===seat)bidTurn(seat);
     else if(S.phase==="trump"&&S.bidder===seat)finishBidding();
     else if(S.phase==="play"&&S.turn===seat&&!S.busy)playTurn();
   }
 }
 function handleIntent(seat,msg){
-  if(!S||!roomStarted)return;
-  if(msg.type==="bid"&&S.phase==="bidding"&&S.turn===seat){
+  if(msg.type==="ping"){
+    if(roomStarted&&S)sendSnapshot(seat);else broadcastLobby();
+    return;
+  }
+  if(!S||!roomStarted||migrationHoldHost){
+    if(msg.type==="leave"&&guestConns[seat])guestLeft(seat,guestConns[seat]);
+    return;
+  }
+  if(msg.type==="support"&&S.phase==="bidding"&&S.turn===seat){
+    applySupport(seat); /* validates count / partner buyer / cap */
+  }else if(msg.type==="supportDecline"&&S.phase==="bidding"&&S.turn===seat){
+    declineSupport(seat);
+  }else if(msg.type==="bid"&&S.phase==="bidding"&&S.turn===seat&&S.supportTurn!==seat){
     if(msg.amount===0){
       var sig=msg.signal==="as"&&S.hands[seat].some(function(c){return c.rank===1;})?"as":null;
       applyBid(seat,0,sig);
@@ -1975,14 +2390,20 @@ function handleIntent(seat,msg){
   }
 }
 function snapshotFor(seat){
-  return {type:"state",seat:seat,room:roomInfo,names:NAMES.slice(),
+  var succ=designatedSuccessorSeat();
+  return {type:"state",seat:seat,room:roomInfo,
+    names:NAMES.map(function(n,i){return S.humans[i]?n:BOT_LABEL;}),
     humans:S.humans.slice(),msg:lastMsgHtml,toast:toastState,modal:modalState,
+    seq:stateSeq,successorSeat:succ,
+    mig:(seat===succ&&cachedMigFor===seat)?cachedMigPack:null,
     state:{scores:S.scores,dealer:S.dealer,round:S.round,phase:S.phase,
       highBid:S.highBid,highBidder:S.highBidder,passed:S.passed,signals:S.signals,
+      supported:S.supported,hadSupportChance:S.hadSupportChance,supportTurn:S.supportTurn,
       trump:S.trump,bidder:S.bidder,trick:S.trick,leader:S.leader,turn:S.turn,
       tricksPlayed:S.tricksPlayed,roundPoints:S.roundPoints,
-      ghnaPoints:S.ghnaPoints,ghnaSuits:S.ghnaSuits,busy:S.busy,
+      ghnaPoints:S.ghnaPoints,ghnaSuits:S.ghnaSuits,busy:S.busy,busyStage:S.busyStage,
       collectWinner:S.collectWinner,played:S.played,voids:S.voids,
+      migrationHold:!!S.migrationHold,
       hands:S.hands.map(function(h,i){return i===seat?h:[];})}};
 }
 function sendSnapshot(seat){
@@ -1991,75 +2412,483 @@ function sendSnapshot(seat){
 }
 function broadcastState(){
   if(MODE!=="host"||!roomStarted||!S)return;
+  stateSeq++;
   Object.keys(guestConns).forEach(function(seat){sendSnapshot(+seat);});
   updateRoomBar();
+  refreshMigPack();
 }
 function broadcastLobby(){
   if(MODE!=="host")return;
+  var succ=designatedSuccessorSeat();
   Object.keys(guestConns).forEach(function(seat){
     try{guestConns[seat].send({type:"lobby",seats:roomSeats,room:roomInfo,
-      started:roomStarted});}catch(e){}
+      started:roomStarted,successorSeat:succ,
+      mig:(+seat===succ&&cachedMigFor===+seat)?cachedMigPack:null});}catch(e){}
   });
+  refreshMigPack();
 }
 
 /* ---------- guest side ---------- */
 function sendIntent(msg){
   if(hostConn)try{hostConn.send(msg);}catch(e){}
 }
+function destroyPeerObjects(p,hc,gcs){
+  if(hc){try{hc.close();}catch(e){}}
+  Object.keys(gcs||{}).forEach(function(k){try{gcs[k].close();}catch(e){}});
+  if(p){try{p.destroy();}catch(e){}}
+}
 function cleanupPeer(){
   clearTimeout(connectTimer);
-  if(hostConn){try{hostConn.close();}catch(e){}hostConn=null;}
-  Object.keys(guestConns).forEach(function(k){try{guestConns[k].close();}catch(e){}});
-  guestConns={};
-  if(peer){try{peer.destroy();}catch(e){}peer=null;}
+  destroyPeerObjects(peer,hostConn,guestConns);
+  peer=null;hostConn=null;guestConns={};
+}
+function clearMigrationTimers(){
+  migrationTimers.forEach(clearTimeout);migrationTimers=[];
+  clearTimeout(resumeMigrationTimer);resumeMigrationTimer=null;
+}
+function migrationLater(fn,ms){
+  var t=setTimeout(fn,ms);migrationTimers.push(t);return t;
 }
 function leaveRoom(){
-  if(MODE==="guest")sendIntent({type:"leave"});
-  cleanupPeer();
+  leavingIntentionally=true;
+  migrating=false;migrationToken++;
+  clearMigrationTimers();stopNetTimers();
+  clearTimeout(connectTimer);
+  if(MODE==="host"){
+    /* Tell the table first so a successor can take over at once,
+       then release the table id. Only the designated successor
+       receives a fresh encrypted migration pack; everyone else
+       gets just the table meta they need to reconnect. Delivery
+       uses captured objects, so starting another table meanwhile
+       is safe. */
+    var p=peer,gcs=guestConns,succ=designatedSuccessorSeat();
+    var meta={room:roomInfo,hostSeat:LOCAL_SEAT,
+      humans:roomStarted&&S?S.humans.slice()
+        :(roomSeats?roomSeats.map(function(x){return !!x.human;}):null),
+      names:NAMES.slice(),started:!!roomStarted,successorSeat:succ,
+      seats:roomSeats};
+    var sent=false;
+    function sendLeaving(pack){
+      if(sent)return;sent=true;
+      if(!suppressHostLeaving){
+        Object.keys(gcs).forEach(function(seat){
+          try{gcs[seat].send({type:"hostLeaving",
+            mig:+seat===succ?pack:null,room:meta.room,
+            hostSeat:meta.hostSeat,humans:meta.humans,names:meta.names,
+            started:meta.started,successorSeat:succ,seats:meta.seats});}catch(e){}
+        });
+      }
+      setTimeout(function(){destroyPeerObjects(p,null,gcs);},350);
+    }
+    if(succ>=0&&!suppressHostLeaving){
+      encryptMigForSeat(succ).then(sendLeaving,function(){sendLeaving(cachedMigPack);});
+      setTimeout(function(){sendLeaving(cachedMigPack);},700);
+    }else sendLeaving(null);
+    peer=null;hostConn=null;guestConns={};
+  }else{
+    if(MODE==="guest")sendIntent({type:"leave"});
+    cleanupPeer();
+  }
   MODE="bots";LOCAL_SEAT=0;roomInfo=null;roomStarted=false;welcomed=false;
-  roomBarSig="";
+  currentHostSeat=0;lastMigPack=null;lastTableMeta=null;lastStateSeq=-1;
+  expectedSeats=[];reconnectedSeats={};
+  migrationHoldHost=false;suppressHostLeaving=false;roomBarSig="";
 }
-function hostGone(){
-  toast("المضيف خرج — الطبلة تسدات، عاود دخل لطبلة جديدة");
-  exitToHome();
+function startGuestWatchdog(){
+  clearInterval(guestWatchdog);
+  lastHostSeen=Date.now();lastPingSent=0;
+  guestWatchdog=setInterval(function(){
+    if(MODE!=="guest"||!welcomed||migrating||leavingIntentionally)return;
+    var silent=Date.now()-lastHostSeen;
+    if(silent>9000&&Date.now()-lastPingSent>6000){
+      lastPingSent=Date.now();sendIntent({type:"ping"});
+    }
+    if(silent>20000)startMigration();
+  },2000);
 }
-function joinAsGuest(hostPeerId,info,onFull,onFail){
-  MODE="guest";welcomed=false;roomStarted=false;
-  var settled=false;
+function joinAsGuest(hostPeerId,info,onFull,onFail,opts){
+  opts=opts||{};
+  MODE="guest";welcomed=false;
+  if(!opts.migrationReconnect){roomStarted=false;lastStateSeq=-1;}
+  leavingIntentionally=false;
+  var settled=false,token=opts.token;
+  function stale(){return token!==undefined&&token!==migrationToken;}
   peer=new Peer();
+  var myPeer=peer;
   connectTimer=setTimeout(function(){
-    if(settled)return;settled=true;cleanupPeer();
+    if(settled||stale())return;settled=true;cleanupPeer();
     onFail("الاتصال طول بزاف — عاود المحاولة");
   },10000);
   peer.on("open",function(){
-    var conn=peer.connect(hostPeerId,{reliable:true});
+    if(stale())return;
+    var conn=myPeer.connect(hostPeerId,{reliable:true});
     hostConn=conn;
     conn.on("open",function(){
-      try{conn.send({type:"hello",name:myName});}catch(e){}
+      ensureMigKeys().then(function(){
+        try{conn.send({type:"hello",name:myName,migKey:myMigPublicJwk});}catch(e){}
+      });
     });
     conn.on("data",function(msg){
-      if(!msg||typeof msg!=="object")return;
+      if(stale()||!msg||typeof msg!=="object")return;
+      lastHostSeen=Date.now();
       if(msg.type==="full"){
-        if(settled)return;settled=true;cleanupPeer();onFull();return;
+        if(settled)return;settled=true;clearTimeout(connectTimer);
+        cleanupPeer();onFull();return;
       }
+      var first=!settled;
       settled=true;clearTimeout(connectTimer);
       handleGuestData(msg);
+      if(first&&opts.onSettled)opts.onSettled(msg);
     });
     conn.on("close",function(){
-      if(welcomed&&roomStarted)hostGone();
-      else if(!settled){settled=true;cleanupPeer();onFail("الاتصال تقطع — عاود المحاولة");}
+      if(stale()||leavingIntentionally)return;
+      if(settled&&(welcomed||roomStarted))startMigration();
+      else if(!settled){settled=true;clearTimeout(connectTimer);cleanupPeer();
+        onFail("الاتصال تقطع — عاود المحاولة");}
     });
     conn.on("error",function(){
-      if(!settled){settled=true;cleanupPeer();onFail("الاتصال تقطع — عاود المحاولة");}
+      if(stale()||leavingIntentionally)return;
+      if(!settled){settled=true;clearTimeout(connectTimer);cleanupPeer();
+        onFail("الاتصال تقطع — عاود المحاولة");}
     });
   });
   peer.on("error",function(err){
-    if(settled)return;settled=true;cleanupPeer();
+    if(stale()||leavingIntentionally)return;
+    if(settled&&(welcomed||roomStarted)){startMigration();return;}
+    if(settled)return;settled=true;clearTimeout(connectTimer);cleanupPeer();
     if(err&&err.type==="peer-unavailable")
       onFail("ما لقيناش هاد الغرفة — تأكد من الكود أو المضيف خرج");
     else onFail("مشكل في الاتصال — تأكد من الإنترنت وعاود");
   });
 }
+
+/* ---------- host migration ---------- */
+function migrationFailed(){
+  migrating=false;migrationToken++;clearMigrationTimers();stopNetTimers();
+  toast("ما قدرناش ننقلو الطبلة — الاتصال تقطع على الجميع، عاود دخل لطبلة جديدة");
+  exitToHome();
+}
+function startMigration(){
+  if(MODE!=="guest"||migrating||leavingIntentionally)return;
+  var meta=lastTableMeta;
+  if(!meta||!tablePeerIdFor(meta.room)){
+    toast("المضيف خرج وما عندناش معلومات الطبلة — عاود دخل لطبلة جديدة");
+    exitToHome();return;
+  }
+  migrating=true;migrationToken++;
+  clearMigrationTimers();stopNetTimers();clearTimers();
+  hidePanels();
+  var note="المضيف خرج — الطبلة ما تسداتش، كننقلو الاستضافة لواحد من اللاعبين…";
+  toast(note);
+  if(roomStarted)setMsg(note);else roomStatus(note);
+  var oldHost=meta.hostSeat;
+  if(oldHost!==LOCAL_SEAT){
+    var departedHostName=NAMES[oldHost];
+    NAMES[oldHost]=BOT_LABEL;
+    if(S&&S.humans){S.humans[oldHost]=false;S.migrationHold=true;}
+    if(roomSeats)roomSeats[oldHost]={name:BOT_LABEL,human:false};
+    scrubDepartedName(departedHostName);
+    if(roomStarted&&S)renderAll();
+    else if(roomSeats)renderRoomSeats(roomSeats);
+    updateRoomBar();
+  }
+  var humans=Array.isArray(meta.humans)?meta.humans:[];
+  /* Election order: the designated successor (the only player with
+     the encrypted pack) first, then the other remaining humans. */
+  var order=[];
+  if(meta.successorSeat>=0&&meta.successorSeat!==oldHost)order.push(meta.successorSeat);
+  [(oldHost+2)%4,(oldHost+1)%4,(oldHost+3)%4].forEach(function(s){
+    if(humans[s]&&s!==oldHost&&order.indexOf(s)<0)order.push(s);
+  });
+  var rank=order.indexOf(LOCAL_SEAT);
+  if(rank<0)rank=order.length; /* reconnect only, last */
+  migrationDeadline=Date.now()+75000;
+  /* Drop the dead host connection before claiming / reconnecting. */
+  destroyPeerObjects(peer,hostConn,{});
+  peer=null;hostConn=null;guestConns={};
+  function fallback(){
+    if(!migrating)return;
+    if(!meta.started){
+      /* Lobby has no hidden hands: any successor can host it. */
+      var lobbyMig={v:1,started:false,room:meta.room,hostSeat:oldHost,
+        names:meta.names,humans:humans,
+        seatOwners:(meta.names||[]).map(function(n,i){return humans[i]?n:null;}),
+        seats:meta.seats,msg:"",toast:null,modal:null,seq:0,state:null};
+      if(rank===0)migrationLater(function(){migrationClaim(lobbyMig,0,meta);},700);
+      else{
+        migrationLater(function(){migrationReconnectLoop(meta);},1800);
+        migrationLater(function(){
+          if(!migrating)return;
+          migrationToken++;destroyPeerObjects(peer,hostConn,{});
+          peer=null;hostConn=null;
+          migrationClaim(lobbyMig,0,meta);
+        },rank*9000);
+      }
+      return;
+    }
+    /* No pack for me: reconnect to the successor. If the successor
+       also dropped, claim the table in turn and redeal a fresh
+       match there instead of revealing hidden hands. */
+    if(rank===0){
+      migrationLater(function(){migrationClaim(null,0,meta);},700);
+    }else{
+      migrationLater(function(){migrationReconnectLoop(meta);},1800);
+      migrationLater(function(){
+        if(!migrating)return;
+        migrationToken++;destroyPeerObjects(peer,hostConn,{});
+        peer=null;hostConn=null;
+        migrationClaim(null,0,meta);
+      },rank*9000);
+    }
+  }
+  if(lastMigPack&&meta.successorSeat===LOCAL_SEAT){
+    decryptMigPack(lastMigPack).then(function(mig){
+      if(!migrating)return;
+      if(mig&&tablePeerIdFor(mig.room))
+        migrationLater(function(){migrationClaim(mig,0,meta);},700);
+      else fallback();
+    });
+  }else fallback();
+}
+function migrationReconnectLoop(meta){
+  if(!migrating)return;
+  if(Date.now()>migrationDeadline){migrationFailed();return;}
+  var token=++migrationToken;
+  joinAsGuest(tablePeerIdFor(meta.room),meta.room,
+    function(){ /* full: my seat was taken; honest exit */
+      if(token!==migrationToken)return;
+      migrating=false;
+      toast("الطبلة كملات ولكن بلاصتك تخدات — دخل لطبلة أخرى");
+      exitToHome();
+    },
+    function(){
+      if(token!==migrationToken||!migrating)return;
+      migrationLater(function(){migrationReconnectLoop(meta);},3000);
+    },
+    {migrationReconnect:true,token:token,onSettled:function(){
+      if(token!==migrationToken)return;
+      migrating=false;migrationToken++;clearMigrationTimers();
+      toast("رجعتي للطبلة — الاستضافة تنقلات واللعب كيكمل");
+    }});
+}
+function migrationClaim(mig,attempt,meta){
+  if(!migrating)return;
+  if(Date.now()>migrationDeadline){migrationFailed();return;}
+  var token=++migrationToken,opened=false;
+  peer=new Peer(tablePeerIdFor(meta.room));
+  var myPeer=peer;
+  var claimTimer=setTimeout(function(){
+    if(opened||token!==migrationToken||!migrating)return;
+    migrationToken++;
+    destroyPeerObjects(myPeer,null,{});
+    if(peer===myPeer)peer=null;
+    migrationLater(function(){migrationClaim(mig,attempt+1,meta);},1500);
+  },7000);
+  migrationTimers.push(claimTimer);
+  myPeer.on("open",function(){
+    if(token!==migrationToken||!migrating)return;
+    opened=true;clearTimeout(claimTimer);
+    if(mig)becomeHost(mig,myPeer);else becomeHostRedeal(meta,myPeer);
+  });
+  myPeer.on("error",function(err){
+    if(opened||token!==migrationToken||!migrating)return;
+    clearTimeout(claimTimer);migrationToken++;
+    destroyPeerObjects(myPeer,null,{});
+    if(peer===myPeer)peer=null;
+    /* unavailable-id: the broker still holds the old host, or a
+       successor already claimed the table. Every few attempts, try
+       joining whoever owns the id now; otherwise keep claiming. */
+    if(err&&err.type==="unavailable-id"&&(attempt+1)%3===0){
+      var rtoken=++migrationToken;
+      joinAsGuest(tablePeerIdFor(meta.room),meta.room,
+        function(){
+          if(rtoken!==migrationToken)return;
+          migrating=false;
+          toast("الطبلة كملات ولكن بلاصتك تخدات — دخل لطبلة أخرى");
+          exitToHome();
+        },
+        function(){
+          if(rtoken!==migrationToken||!migrating)return;
+          migrationLater(function(){migrationClaim(mig,attempt+1,meta);},1500);
+        },
+        {migrationReconnect:true,token:rtoken,onSettled:function(){
+          if(rtoken!==migrationToken)return;
+          migrating=false;migrationToken++;clearMigrationTimers();
+          toast("رجعتي للطبلة — الاستضافة تنقلات واللعب كيكمل");
+        }});
+    }else{
+      migrationLater(function(){migrationClaim(mig,attempt+1,meta);},2200);
+    }
+  });
+}
+/* The host and the designated successor both dropped: keep the
+   same table open with a fresh match instead of revealing hands.
+   Remaining players reconnect and reclaim their seats; the
+   departed seats are bot seats open to newcomers. */
+function becomeHostRedeal(meta,claimedPeer){
+  var mySeat=LOCAL_SEAT,oldHost=meta.hostSeat;
+  migrating=false;migrationToken++;clearMigrationTimers();stopNetTimers();
+  clearTimers();
+  MODE="host";LOCAL_SEAT=mySeat;currentHostSeat=mySeat;
+  roomInfo=sanitizeRoom(meta.room)||{kind:"public",table:1,code:"",hostSeat:mySeat};
+  roomInfo.hostSeat=mySeat;
+  peer=claimedPeer;hostConn=null;guestConns={};welcomed=true;
+  guestMigKeys={};designatedSeat=-1;cachedMigPack=null;cachedMigFor=-1;
+  leavingIntentionally=false;suppressHostLeaving=false;
+  NAMES=(Array.isArray(meta.names)?meta.names:[]).slice(0,4)
+    .map(function(n){return cleanName(n)||"لاعب";});
+  while(NAMES.length<4)NAMES.push(BOT_NAMES[NAMES.length]);
+  var humans=(Array.isArray(meta.humans)?meta.humans:[]).slice(0,4).map(Boolean);
+  while(humans.length<4)humans.push(false);
+  seatOwners=NAMES.map(function(n,i){return humans[i]?n:null;});
+  seatOwners[mySeat]=myName;
+  NAMES=NAMES.map(function(n,i){return i===mySeat?myName:BOT_LABEL;});
+  expectedSeats=[0,1,2,3].filter(function(s){
+    return humans[s]&&s!==oldHost&&s!==mySeat;});
+  reconnectedSeats={};
+  roomSeats=NAMES.map(function(name,i){
+    return {name:i===mySeat?myName:BOT_LABEL,human:i===mySeat};});
+  attachHostPeerEvents(peer);startHostHeartbeat();
+  toast("المضيف والخليفة بجوج خرجو — الطبلة بقات مفتوحة وبدينا مباراة جديدة");
+  startHostGame();
+  clearTimers(); /* hold the first bid until players reconnect */
+  S.migrationHold=true;migrationHoldHost=true;
+  S.resume={kind:"bidTurn",p:(S.dealer+1)%4};
+  hidePanels();renderAll();updateRoomBar();
+  setMsg("الطبلة بقات مفتوحة بمضيف جديد — كنتسناو اللاعبين يرجعو لبلايصهم، والبلايص الخاوية Bot فقط…");
+  if(expectedSeats.length===0)
+    resumeMigrationTimer=setTimeout(resumeMigration,700);
+  else
+    resumeMigrationTimer=setTimeout(resumeMigration,8000);
+}
+function becomeHost(mig,claimedPeer){
+  var mySeat=LOCAL_SEAT;
+  var oldHost=(mig.hostSeat>=0&&mig.hostSeat<4)?mig.hostSeat:currentHostSeat;
+  migrating=false;migrationToken++;clearMigrationTimers();stopNetTimers();
+  clearTimers();
+  stateSeq=Math.max(stateSeq,+mig.seq||0)+1; /* keep snapshot seq monotonic */
+  MODE="host";LOCAL_SEAT=mySeat;currentHostSeat=mySeat;
+  roomInfo=sanitizeRoom(mig.room)||{kind:"public",table:1,code:"",hostSeat:mySeat};
+  roomInfo.hostSeat=mySeat;
+  peer=claimedPeer;hostConn=null;guestConns={};welcomed=true;
+  guestMigKeys={};designatedSeat=-1;cachedMigPack=null;cachedMigFor=-1;
+  leavingIntentionally=false;suppressHostLeaving=false;
+  NAMES=(Array.isArray(mig.names)?mig.names:[]).slice(0,4)
+    .map(function(n){return cleanName(n)||"لاعب";});
+  while(NAMES.length<4)NAMES.push(BOT_NAMES[NAMES.length]);
+  seatOwners=(Array.isArray(mig.seatOwners)?mig.seatOwners:[]).slice(0,4)
+    .map(function(n){return n?cleanName(n):null;});
+  while(seatOwners.length<4)seatOwners.push(null);
+  seatOwners[mySeat]=myName;
+  var humans=(Array.isArray(mig.humans)?mig.humans:[]).slice(0,4).map(Boolean);
+  while(humans.length<4)humans.push(false);
+  expectedSeats=[0,1,2,3].filter(function(s){
+    return humans[s]&&s!==oldHost&&s!==mySeat;});
+  reconnectedSeats={};
+  var namesBeforeMigration=NAMES.slice();
+  NAMES=NAMES.map(function(n,i){return i===mySeat?myName:BOT_LABEL;});
+  lastMsgHtml=sanitizeMsg(mig.msg||"");
+  toastState=(mig.toast&&typeof mig.toast==="object")
+    ?{text:String(mig.toast.text||"").slice(0,120),seq:+mig.toast.seq||0}
+    :{text:"",seq:0};
+  lastToastSeq=Math.max(lastToastSeq,toastState.seq);
+  modalState=(mig.modal&&typeof mig.modal==="object")
+    ?{title:String(mig.modal.title||"").slice(0,160),
+      lines:String(mig.modal.lines||"").slice(0,300),
+      btn:String(mig.modal.btn||"").slice(0,60)}:null;
+  namesBeforeMigration.forEach(function(n,i){
+    if(i!==mySeat)scrubDepartedName(n);
+  });
+
+  if(mig.started&&mig.state){
+    var check={names:NAMES.slice(),humans:humans.slice(),seat:mySeat,
+      room:roomInfo,msg:lastMsgHtml,toast:toastState,modal:modalState,
+      state:mig.state};
+    if(!sanitizeSnapshot(check)){
+      /* Corrupt pack: keep the table id and start a fresh match
+         rather than closing the table on everyone. */
+      roomSeats=NAMES.map(function(name,i){
+        return {name:name,human:i===mySeat||expectedSeats.indexOf(i)>-1};});
+      roomSeats[oldHost].human=false;
+      attachHostPeerEvents(peer);startHostHeartbeat();
+      toast("المضيف خرج ووليتي نتا المضيف — بدينا مباراة جديدة في نفس الطبلة");
+      startHostGame();return;
+    }
+    S=mig.state;
+    S.humans=humans.slice();
+    S.humans[oldHost]=false; /* departed host: bot seat, open to a newcomer */
+    expectedSeats.forEach(function(s){S.humans[s]=false;}); /* until they reconnect */
+    S.humans[mySeat]=true;
+    S.migrationHold=true;migrationHoldHost=true;
+    roomStarted=true;
+    roomSeats=NAMES.map(function(name,i){return {name:name,human:!!S.humans[i]};});
+    modalAction=null;
+    if(modalState&&S.phase==="roundEnd"){
+      modalAction=(Math.max(S.scores[0],S.scores[1])>=TARGET)
+        ?function(){newMatch();}
+        :function(){S.dealer=(S.dealer+1)%4;startRound();};
+      $("modalTitle").textContent=modalState.title;
+      $("modalLines").textContent=modalState.lines;
+      $("modalBtn").textContent=modalState.btn;
+      $("modal").classList.add("on");
+    }else{
+      modalState=null;$("modal").classList.remove("on");
+    }
+    attachHostPeerEvents(peer);startHostHeartbeat();
+    showGameScreen();updateRoomBar();hidePanels();renderAll();
+    setMsg("المضيف خرج — وليتي نتا المضيف، بلاصتو ولات Bot فقط حتى يدخل حد آخر مكانه، واللعب غادي يكمل من نفس النقطة…");
+    toast("وليتي نتا المضيف — الطبلة ما تسداتش");
+    if(expectedSeats.length===0)
+      resumeMigrationTimer=setTimeout(resumeMigration,700);
+    else
+      resumeMigrationTimer=setTimeout(resumeMigration,8000);
+  }else{
+    /* Lobby migration: same room, new host, departed seat open. */
+    roomStarted=false;migrationHoldHost=false;S=null;modalState=null;
+    roomSeats=(Array.isArray(mig.seats)?mig.seats:[]).slice(0,4).map(function(x){
+      return {name:cleanName(x&&x.name)||"لاعب",human:!!(x&&x.human)};});
+    while(roomSeats.length<4)
+      roomSeats.push({name:BOT_NAMES[roomSeats.length],human:false});
+    roomSeats[oldHost]={name:BOT_LABEL,human:false};
+    expectedSeats.forEach(function(s){
+      roomSeats[s]={name:BOT_LABEL,human:false};});
+    roomSeats[mySeat]={name:myName,human:true};
+    roomSeats.forEach(function(x){if(!x.human)x.name=BOT_LABEL;});
+    NAMES=roomSeats.map(function(x){return x.name;});
+    attachHostPeerEvents(peer);startHostHeartbeat();
+    $("lobbyModal").classList.remove("on");
+    showRoomModal(true);renderRoomSeats(roomSeats);
+    roomStatus("المضيف خرج — وليتي نتا المضيف، بلاصتو Bot فقط حتى يدخل حد آخر مكانه. ابدأ ملي تكون واجد، واللي رجع ياخد بلاصتو.");
+    toast("وليتي نتا المضيف — الغرفة ما تسداتش");
+    broadcastLobby();
+  }
+}
+function checkMigrationResumeSoon(){
+  if(!migrationHoldHost)return;
+  var allBack=expectedSeats.every(function(s){return reconnectedSeats[s];});
+  if(allBack){
+    clearTimeout(resumeMigrationTimer);
+    resumeMigrationTimer=setTimeout(resumeMigration,700);
+  }
+}
+function resumeMigration(){
+  if(MODE!=="host"||!migrationHoldHost)return;
+  migrationHoldHost=false;
+  if(S)S.migrationHold=false;
+  clearTimeout(resumeMigrationTimer);resumeMigrationTimer=null;
+  toast("اللعب كيكمل — بلاصة المضيف اللي خرج ولات Bot فقط حتى يدخل حد آخر مكانه");
+  if(modalState&&S&&S.phase==="roundEnd"){renderAll();return;}
+  if(executeResume())return;
+  if(!S)return;
+  if(S.phase==="bidding")bidTurn(S.turn);
+  else if(S.phase==="trump")finishBidding();
+  else if(S.phase==="play"){
+    if(S.busy&&S.busyStage==="collect")clearTrickAndContinue();
+    else if(S.busy&&S.trick.length===4)resolveTrick();
+    else playTurn();
+  }
+}
+
 /* A host is just another player's browser: never trust its data.
    Names are stripped of markup, messages keep only the game's own
    <span class='hl'>/<b> emphasis, and the state is range-checked. */
@@ -2087,7 +2916,8 @@ function sanitizeSnapshot(msg){
   if(!(msg.seat>=0&&msg.seat<4))return false;
   if(!Array.isArray(st.hands)||st.hands.length!==4)return false;
   for(var i=0;i<4;i++){
-    if(!Array.isArray(st.hands[i])||!st.hands[i].every(validCard))return false;
+    if(!Array.isArray(st.hands[i])||st.hands[i].length>10
+      ||!st.hands[i].every(validCard))return false;
   }
   if(!Array.isArray(st.trick)||st.trick.length>4)return false;
   if(!st.trick.every(function(t){
@@ -2095,27 +2925,47 @@ function sanitizeSnapshot(msg){
   ["scores","roundPoints"].forEach(function(k){
     st[k]=Array.isArray(st[k])?st[k].slice(0,2).map(function(v){return +v||0;}):[0,0];
   });
-  st.highBid=+st.highBid||0;st.ghnaPoints=+st.ghnaPoints||0;
+  st.highBid=Math.min(230,Math.max(0,+st.highBid||0));
+  st.ghnaPoints=Math.max(0,+st.ghnaPoints||0);
+  st.dealer=(st.dealer>=0&&st.dealer<4)?st.dealer:0;
+  st.round=Math.max(0,+st.round||0);
+  st.tricksPlayed=Math.min(10,Math.max(0,+st.tricksPlayed||0));
+  st.leader=(st.leader>=-1&&st.leader<4)?st.leader:-1;
   st.trump=(st.trump>=-1&&st.trump<4)?st.trump:-1;
   st.bidder=(st.bidder>=-1&&st.bidder<4)?st.bidder:-1;
   st.highBidder=(st.highBidder>=-1&&st.highBidder<4)?st.highBidder:-1;
   st.turn=(st.turn>=-1&&st.turn<4)?st.turn:-1;
   st.passed=Array.isArray(st.passed)?st.passed.slice(0,4).map(Boolean)
     :[false,false,false,false];
+  st.supported=Array.isArray(st.supported)?st.supported.slice(0,4).map(Boolean)
+    :[false,false,false,false];
+  st.hadSupportChance=Array.isArray(st.hadSupportChance)
+    ?st.hadSupportChance.slice(0,4).map(Boolean):[false,false,false,false];
+  st.supportTurn=(st.supportTurn>=-1&&st.supportTurn<4)?st.supportTurn:-1;
   st.signals=Array.isArray(st.signals)?st.signals.slice(0,4).map(function(x){
-    return x==="as"?"as":null;}):[null,null,null,null];
+    return (x==="as"||x==="count")?x:null;}):[null,null,null,null];
   st.ghnaSuits=(st.ghnaSuits&&typeof st.ghnaSuits==="object")?st.ghnaSuits:{};
   st.played=Array.isArray(st.played)?st.played.filter(function(t){
     return t&&t.player>=0&&t.player<4&&validCard(t.card);}):[];
-  st.voids=[[false,false,false,false],[false,false,false,false],
-    [false,false,false,false],[false,false,false,false]];
+  st.voids=(Array.isArray(st.voids)&&st.voids.length===4)
+    ?st.voids.map(function(row){
+      return Array.isArray(row)?row.slice(0,4).map(Boolean)
+        :[false,false,false,false];})
+    :[[false,false,false,false],[false,false,false,false],
+      [false,false,false,false],[false,false,false,false]];
   st.busy=!!st.busy;
+  st.busyStage=(st.busyStage==="resolve"||st.busyStage==="collect")
+    ?st.busyStage:null;
+  st.migrationHold=!!st.migrationHold;
+  if(st.resume&&typeof st.resume==="object"
+      &&["bidTurn","finishBidding","redeal","botTrump","playTurn",
+         "resolveTrick","clearTrick","endRound"].indexOf(st.resume.kind)>-1){
+    st.resume={kind:st.resume.kind,
+      p:(st.resume.p>=0&&st.resume.p<4)?st.resume.p:-1};
+    if(st.resume.kind==="bidTurn"&&st.resume.p<0)st.resume=null;
+  }else st.resume=null;
   st.collectWinner=(st.collectWinner>=-1&&st.collectWinner<4)?st.collectWinner:-1;
-  if(msg.room&&typeof msg.room==="object"){
-    msg.room={kind:msg.room.kind==="private"?"private":"public",
-      table:Math.min(20,Math.max(1,+msg.room.table||1)),
-      code:String(msg.room.code||"").replace(/[^A-Za-z0-9]/g,"").slice(0,6).toUpperCase()};
-  }else msg.room=null;
+  msg.room=sanitizeRoom(msg.room);
   msg.msg=sanitizeMsg(msg.msg||"");
   if(msg.toast)msg.toast={text:String(msg.toast.text||"").slice(0,120),
     seq:+msg.toast.seq||0};
@@ -2125,14 +2975,22 @@ function sanitizeSnapshot(msg){
   return true;
 }
 function handleGuestData(msg){
-  if(msg.type==="welcome"){
+  lastHostSeen=Date.now();
+  if(msg.type==="hostLeaving"){
+    rememberTableMeta(msg.room,msg.hostSeat,msg.humans,msg.names,
+      msg.started,msg.successorSeat,msg.seats);
+    if(msg.mig&&msg.successorSeat===LOCAL_SEAT)lastMigPack=msg.mig;
+    else if(msg.successorSeat!==LOCAL_SEAT)lastMigPack=null;
+    startMigration();
+  }else if(msg.type==="welcome"){
     if(!(msg.seat>=0&&msg.seat<4))return;
     welcomed=true;LOCAL_SEAT=msg.seat;
-    roomInfo=(msg.room&&typeof msg.room==="object")
-      ?{kind:msg.room.kind==="private"?"private":"public",
-        table:Math.min(20,Math.max(1,+msg.room.table||1)),
-        code:String(msg.room.code||"").replace(/[^A-Za-z0-9]/g,"").slice(0,6).toUpperCase()}
-      :null;
+    roomInfo=sanitizeRoom(msg.room);
+    currentHostSeat=roomInfo?roomInfo.hostSeat:0;
+    rememberTableMeta(msg.room,currentHostSeat,
+      lastTableMeta&&lastTableMeta.humans,lastTableMeta&&lastTableMeta.names,
+      msg.started,msg.successorSeat,lastTableMeta&&lastTableMeta.seats);
+    startGuestWatchdog();
     if(!msg.started){
       $("lobbyModal").classList.remove("on");
       showRoomModal(false);
@@ -2140,20 +2998,56 @@ function handleGuestData(msg){
     }
   }else if(msg.type==="lobby"){
     if(!Array.isArray(msg.seats)||msg.seats.length!==4)return;
+    roomInfo=sanitizeRoom(msg.room)||roomInfo;
+    currentHostSeat=roomInfo?roomInfo.hostSeat:currentHostSeat;
     var seats=msg.seats.map(function(x){
-      return {name:cleanName(x&&x.name)||"لاعب",human:!!(x&&x.human)};});
+      var human=!!(x&&x.human);
+      return {name:human?(cleanName(x&&x.name)||"لاعب"):BOT_LABEL,human:human};});
+    roomSeats=seats;
+    NAMES=seats.map(function(x){return x.name;});
+    rememberTableMeta(msg.room,currentHostSeat,
+      seats.map(function(x){return x.human;}),NAMES,
+      msg.started,msg.successorSeat,seats);
+    if(msg.mig&&msg.successorSeat===LOCAL_SEAT)lastMigPack=msg.mig;
+    else if(msg.successorSeat!==LOCAL_SEAT)lastMigPack=null;
     if(!roomStarted&&!msg.started){
       renderRoomSeats(seats);
       if(!$("roomModal").classList.contains("on"))showRoomModal(false);
     }
   }else if(msg.type==="state"){
+    /* Only the designated successor ever receives a mig pack. */
+    if(msg.mig&&msg.successorSeat===LOCAL_SEAT)lastMigPack=msg.mig;
+    else if(msg.successorSeat!==LOCAL_SEAT)lastMigPack=null;
+    rememberTableMeta(msg.room,msg.room&&msg.room.hostSeat,msg.humans,
+      msg.names,true,msg.successorSeat,null);
+    /* Heartbeat / ping snapshots with no new state: keep the mig
+       pack fresh without rebuilding panels under the player's finger. */
+    if(typeof msg.seq==="number"){
+      if(roomStarted&&msg.seq<=lastStateSeq)return;
+      lastStateSeq=msg.seq;
+    }
     if(sanitizeSnapshot(msg))applySnapshot(msg);
   }
 }
 function applySnapshot(msg){
   MODE="guest";LOCAL_SEAT=msg.seat;roomInfo=msg.room;roomStarted=true;welcomed=true;
+  currentHostSeat=roomInfo?roomInfo.hostSeat:0;
   NAMES=msg.names.slice();
   S=msg.state;S.humans=msg.humans.slice();
+  var departedNames=[];
+  NAMES.forEach(function(n,i){
+    if(!S.humans[i]){
+      if(n&&n!==BOT_LABEL)departedNames.push(n);
+      NAMES[i]=BOT_LABEL;
+    }
+  });
+  departedNames.forEach(function(n){
+    if(msg.msg)msg.msg=msg.msg.split(n).join(BOT_LABEL);
+    if(msg.modal){
+      msg.modal.title=String(msg.modal.title||"").split(n).join(BOT_LABEL);
+      msg.modal.lines=String(msg.modal.lines||"").split(n).join(BOT_LABEL);
+    }
+  });
   $("lobbyModal").classList.remove("on");
   $("roomModal").classList.remove("on");
   if(!$("game").classList.contains("on"))showGameScreen();
@@ -2162,9 +3056,17 @@ function applySnapshot(msg){
   if(S.collectWinner>=0&&S.trick.length===4)
     $("trick").className="trick collect to-"+dispSeat(S.collectWinner);
   /* panels + prompt are derived locally for this seat */
-  if(S.phase==="bidding"&&S.turn===LOCAL_SEAT){
+  if(S.migrationHold){
+    hidePanels();
+    setMsg("المضيف خرج — الاستضافة تنقلات، كنتسناو اللاعبين يرجعو واللعب غادي يكمل…");
+  }else if(S.phase==="bidding"&&S.turn===LOCAL_SEAT){
     showBidPanel();
-    setMsg(S.highBid?("أعلى مزايدة <span class='hl'>"+S.highBid+"</span> من "+NAMES[S.highBidder]+" — زايد أو باس"):"دورك: افتح المزايدة من 70 أو قل باس");
+    if(S.supportTurn===LOCAL_SEAT)
+      setMsg("شريكك <span class='hl'>"+dispName(S.highBidder)+"</span> شرا بـ<span class='hl'>"+S.highBid+"</span> وعندك كونط — تزيد <span class='hl'>+20</span>؟");
+    else if(S.highBid&&S.highBidder===(LOCAL_SEAT+2)%4)
+      setMsg("شريكك شرا بـ<span class='hl'>"+S.highBid+"</span>"+(canSupport(LOCAL_SEAT)?" — عندك كونط، تقدر تزيد <span class='hl'>+20</span>":" — زايد أو باس"));
+    else
+      setMsg(S.highBid?("أعلى مزايدة <span class='hl'>"+S.highBid+"</span> من "+dispName(S.highBidder)+" — زايد أو باس"):"دورك: افتح المزايدة من 70 أو قل باس");
   }else if(S.phase==="trump"&&S.bidder===LOCAL_SEAT){
     showTrumpPanel();
     setMsg("ربحت المزايدة بـ<span class='hl'>"+S.highBid+"</span> — اختر الأتو");
@@ -2202,7 +3104,7 @@ function joinPublic(n){
     claimed=true;
     hostSetup({kind:"public",table:n});
     startHostGame();
-    toast("الطبلة العامة "+n+" — اللي دخل ياخد بلاصة بوت");
+    toast("الطبلة العامة "+n+" — اللي دخل ياخد بلاصة Bot");
   });
   peer.on("error",function(err){
     if(claimed)return;
@@ -2267,6 +3169,7 @@ function joinPrivate(code){
 
 /* ---------- lobby wiring ---------- */
 function openLobby(){
+  leavingIntentionally=false;ensureMigKeys();
   if(myName)$("playerName").value=myName;
   lobbyStatus("");
   $("lobbyModal").classList.add("on");
