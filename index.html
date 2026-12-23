@@ -652,7 +652,7 @@ footer{color:#dccba6}
   <div class="topbar">
     <button class="icon-btn" id="exitBtn" data-fr="✕ Quitter">✕ خروج</button>
     <div class="title" data-fr="Le Touti marocain">التوتي المغربي</div>
-    <button class="icon-btn" id="soundBtn" aria-label="الصوت">🔊</button>
+    <button class="icon-btn" id="soundBtn" aria-label="الصوت — طرب أندلسي هادئ" title="طرب أندلسي هادئ">🔊</button>
     <button class="icon-btn" id="newMatchBtn" data-fr="Nouvelle partie">مباراة جديدة</button>
   </div>
   <div class="atout-banner waiting" id="atoutBanner" aria-live="polite"><span class="atout-label">الأتو:</span><span class="atout-wait">مازال ما تختارش</span></div>
@@ -1074,39 +1074,173 @@ function beep(freq,dur){
     o.connect(g);g.connect(masterGain);o.start();o.stop(ctx.currentTime+dur);
   }catch(e){}
 }
-/* soft oud-like plucked background loop (hijaz colours), very low volume */
-var BG_NOTES=[293.66,311.13,369.99,392,440,466.16,523.25,587.33];
-var BG_PATTERN=[0,-1,2,3,-1,4,3,2,1,-1,2,-1,0,-1,-1,4,3,2,1,2,0,-1,-1,-1];
-function pluck(freq,vol,when){
-  var ctx=audioCtx,t=when||ctx.currentTime;
+/* ---- Calm Andalusian tarab (ala) background, composed for the table ----
+   Slow nay melody in maqam rasd (rast colours, quarter tones included),
+   doubled softly by oud the way an ala orchestra plays in unison, with a
+   faint qanun tremolo on long notes, a whisper of tar frame drum and a
+   low rebab-like drone. Original loop, kept well under the game sounds. */
+function pluck(freq,vol,when,dest,decay){
+  var ctx=audioCtx,t=when||ctx.currentTime,dec=decay||1.5;
   var o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();
   o.type="triangle";o.frequency.value=freq;
   o2.type="sine";o2.frequency.value=freq*2;
   f.type="lowpass";f.frequency.value=1800;
   g.gain.setValueAtTime(.0001,t);
   g.gain.exponentialRampToValueAtTime(vol,t+.015);
-  g.gain.exponentialRampToValueAtTime(.0001,t+1.5);
+  g.gain.exponentialRampToValueAtTime(.0001,t+dec);
   var g2=ctx.createGain();g2.gain.value=.25;
-  o.connect(f);o2.connect(g2);g2.connect(f);f.connect(g);g.connect(masterGain);
-  o.start(t);o2.start(t);o.stop(t+1.6);o2.stop(t+1.6);
+  o.connect(f);o2.connect(g2);g2.connect(f);f.connect(g);g.connect(dest||masterGain);
+  o.start(t);o2.start(t);o.stop(t+dec+.1);o2.stop(t+dec+.1);
 }
+var musicGain=null,droneNodes=null,duckTimer=null,noiseBuf=null;
+var BG_STEP_DUR=.42,BG_TOTAL=96; /* 96 eighth-notes, about 40 seconds a loop */
+/* scale positions from D: 0=D 1=E 2=F half-sharp 3=G 4=A 5=B 6=C half-sharp 7=D' */
+function posFreq(pos){
+  var scale=[0,200,350,500,700,900,1050];
+  var oct=Math.floor(pos/7),idx=pos-oct*7;
+  return 293.66*Math.pow(2,(oct*1200+scale[idx])/1200);
+}
+/* nay melody: [startStep, scalePosition, lengthInSteps] */
+var ANDALUS_MELODY=[
+  [0,4,4],[4,3,2],[6,2,3],[9,3,3],
+  [12,4,4],[16,5,2],[18,4,2],[20,3,4],
+  [24,4,3],[27,3,3],[30,2,2],[32,1,2],[34,2,2],[36,0,6],
+  [48,7,4],[52,6,2],[54,5,3],[57,4,3],[60,5,2],[62,6,2],[64,7,4],[68,5,4],
+  [72,4,3],[75,3,2],[77,2,3],[80,1,2],[82,2,2],[84,0,8]
+];
+/* oud answers in the two breathing spaces: [startStep, scalePosition] */
+var ANDALUS_FILLS=[[42,-3],[43,0],[44,2],[45,4],[46,2],[47,0],[92,0],[93,-3],[94,-7]];
+function getNoiseBuf(ctx){
+  if(!noiseBuf){
+    noiseBuf=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate);
+    var d=noiseBuf.getChannelData(0);
+    for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  }
+  return noiseBuf;
+}
+function nayNote(pos,when,durSec){
+  var ctx=audioCtx,freq=posFreq(pos),end=when+durSec;
+  var o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain();
+  o.type="sine";o.frequency.value=freq;
+  o2.type="sine";o2.frequency.value=freq*2;
+  var g2=ctx.createGain();g2.gain.value=.16;
+  g.gain.setValueAtTime(.0001,when);
+  g.gain.exponentialRampToValueAtTime(.052,when+.14);
+  g.gain.setValueAtTime(.052,Math.max(when+.14,end-.28));
+  g.gain.exponentialRampToValueAtTime(.0001,end);
+  /* gentle vibrato that blooms after the attack, like a nay player */
+  var lfo=ctx.createOscillator(),lfoGain=ctx.createGain();
+  lfo.frequency.value=4.8;lfoGain.gain.setValueAtTime(0,when);
+  lfoGain.gain.linearRampToValueAtTime(freq*.004,when+.75);
+  lfo.connect(lfoGain);lfoGain.connect(o.frequency);lfoGain.connect(o2.frequency);
+  /* breath noise around the note */
+  var src=ctx.createBufferSource();src.buffer=getNoiseBuf(ctx);src.loop=true;
+  var bp=ctx.createBiquadFilter();bp.type="bandpass";bp.frequency.value=freq*2;bp.Q.value=6;
+  var ng=ctx.createGain();ng.gain.setValueAtTime(.0001,when);
+  ng.gain.exponentialRampToValueAtTime(.011,when+.18);
+  ng.gain.exponentialRampToValueAtTime(.0001,end);
+  o.connect(g);o2.connect(g2);g2.connect(g);src.connect(bp);bp.connect(ng);ng.connect(musicGain);
+  g.connect(musicGain);
+  o.start(when);o2.start(when);lfo.start(when);src.start(when);
+  o.stop(end+.05);o2.stop(end+.05);lfo.stop(end+.05);src.stop(end+.05);
+}
+function tarHit(when,deep,vol){
+  var ctx=audioCtx;
+  if(deep){ /* dum: soft membrane */
+    var o=ctx.createOscillator(),g=ctx.createGain();
+    o.type="sine";o.frequency.setValueAtTime(128,when);
+    o.frequency.exponentialRampToValueAtTime(72,when+.22);
+    g.gain.setValueAtTime(.0001,when);
+    g.gain.exponentialRampToValueAtTime(vol,when+.012);
+    g.gain.exponentialRampToValueAtTime(.0001,when+.34);
+    o.connect(g);g.connect(musicGain);o.start(when);o.stop(when+.4);
+  }else{ /* tak: faint rim */
+    var src=ctx.createBufferSource();src.buffer=getNoiseBuf(ctx);
+    var bp=ctx.createBiquadFilter();bp.type="bandpass";bp.frequency.value=2400;bp.Q.value=2.2;
+    var g2=ctx.createGain();
+    g2.gain.setValueAtTime(.0001,when);
+    g2.gain.exponentialRampToValueAtTime(vol,when+.008);
+    g2.gain.exponentialRampToValueAtTime(.0001,when+.09);
+    src.connect(bp);bp.connect(g2);g2.connect(musicGain);
+    src.start(when);src.stop(when+.12);
+  }
+}
+function scheduleBgStep(step,when){
+  var i,n;
+  for(i=0;i<ANDALUS_MELODY.length;i++){
+    n=ANDALUS_MELODY[i];
+    if(n[0]!==step)continue;
+    nayNote(n[1],when,n[2]*BG_STEP_DUR);
+    if(n[2]>=3)pluck(posFreq(n[1]),.015,when,musicGain,1.25); /* oud in unison */
+    if(n[2]>=6)pluck(posFreq(n[1]),.009,when+3*BG_STEP_DUR,musicGain,1.25);
+    if(n[2]>=4){ /* qanun tremolo shimmer on long notes */
+      for(var k=1;k<n[2]*2;k++)
+        pluck(posFreq(n[1]),.006,when+k*BG_STEP_DUR/2,musicGain,.32);
+    }
+  }
+  for(i=0;i<ANDALUS_FILLS.length;i++)
+    if(ANDALUS_FILLS[i][0]===step)
+      pluck(posFreq(ANDALUS_FILLS[i][1]),.017,when,musicGain,1.3);
+  if(step%24===0)pluck(posFreq(-7),.028,when,musicGain,2.2);       /* low D */
+  else if(step%24===12)pluck(posFreq(-3),.02,when,musicGain,2);     /* low A */
+  if(step%12===0)tarHit(when,true,.042);
+  else if(step%12===6)tarHit(when,true,.026);
+  else if(step%12===9)tarHit(when,false,.01);
+}
+var bgNextTime=0;
 function startBgMusic(){
   if(!soundOn||bgTimer)return;
   try{ensureAudio();}catch(e){return;}
+  var ctx=audioCtx;
+  if(!musicGain){musicGain=ctx.createGain();musicGain.gain.value=0;musicGain.connect(masterGain);}
+  clearTimeout(duckTimer);
+  musicGain.gain.setTargetAtTime(.9,ctx.currentTime,.9); /* slow fade in */
+  /* rebab-like drone on D and A, barely there */
+  var dg=ctx.createGain();dg.gain.value=0;dg.connect(musicGain);
+  dg.gain.setTargetAtTime(1,ctx.currentTime,1.4);
+  var lp=ctx.createBiquadFilter();lp.type="lowpass";lp.frequency.value=520;lp.connect(dg);
+  droneNodes=[dg];
+  [-7,-3].forEach(function(pos){
+    var o=ctx.createOscillator(),g=ctx.createGain();
+    o.type="triangle";o.frequency.value=posFreq(pos);g.gain.value=pos===-7?.009:.006;
+    o.connect(g);g.connect(lp);o.start();droneNodes.push(o);
+  });
+  bgNextTime=ctx.currentTime+.12;
   bgTimer=setInterval(function(){
     if(!soundOn||!$("game").classList.contains("on"))return;
-    var n=BG_PATTERN[bgStep%BG_PATTERN.length];
-    if(bgStep%8===0)pluck(146.83,.028); /* low D drone note */
-    if(n>=0)pluck(BG_NOTES[n],.032);
-    bgStep++;
-  },640);
+    while(bgNextTime<audioCtx.currentTime+.75){
+      scheduleBgStep(bgStep%BG_TOTAL,bgNextTime);
+      bgStep++;bgNextTime+=BG_STEP_DUR;
+    }
+  },200);
 }
-function stopBgMusic(){if(bgTimer){clearInterval(bgTimer);bgTimer=null;}}
+function stopBgMusic(){
+  if(bgTimer){clearInterval(bgTimer);bgTimer=null;}
+  clearTimeout(duckTimer);
+  if(!audioCtx||!musicGain)return;
+  musicGain.gain.setTargetAtTime(0,audioCtx.currentTime,.18); /* soft fade out */
+  if(droneNodes){
+    var nodes=droneNodes;droneNodes=null;
+    nodes[0].gain.setTargetAtTime(0,audioCtx.currentTime,.18);
+    setTimeout(function(){
+      for(var i=1;i<nodes.length;i++){try{nodes[i].stop();}catch(e){}}
+    },800);
+  }
+}
+function duckMusic(seconds){ /* let applause / victory speak over the tarab */
+  if(!bgTimer||!musicGain||!audioCtx)return;
+  musicGain.gain.setTargetAtTime(.3,audioCtx.currentTime,.15);
+  clearTimeout(duckTimer);
+  duckTimer=setTimeout(function(){
+    if(bgTimer&&musicGain)musicGain.gain.setTargetAtTime(.9,audioCtx.currentTime,.7);
+  },seconds*1000);
+}
 /* applause: many short filtered noise claps */
 function applauseSound(long){
   if(!soundOn)return;
   try{
     var ctx=ensureAudio(),dur=long?2.6:1.5,now=ctx.currentTime;
+    duckMusic(long?2.9:1.9);
     var len=ctx.sampleRate*.12,buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);
     for(var i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);
     var claps=long?70:38;
