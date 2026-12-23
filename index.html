@@ -447,6 +447,43 @@ footer{color:#dccba6}
 #game.panel-on .hand{min-height:calc(min(58px,11.5vw)*1.531 + 8px)}
 #game.panel-on .hand .pcard{width:min(58px,11.5vw);margin-left:calc(min(58px,11.5vw)*-0.40)}
 #game.panel-on .hand .pcard:first-child{margin-left:0}
+/* ---------- Online lobby / rooms ---------- */
+.lobby-card{border-radius:26px;max-width:560px;text-align:right}
+.lobby-card h2{text-align:center}
+.lobby-card .lobby-sub{text-align:center;color:#eadfc6;margin:.1rem 0 1rem;line-height:1.8}
+.lobby-label{display:block;font-weight:700;color:var(--gold2);margin:.85rem 0 .35rem}
+.lobby-input{width:100%;font-family:inherit;font-size:1.05rem;color:var(--ink);
+  background:#fffaf0;border:2px solid var(--gold);border-radius:12px;padding:.6rem .85rem}
+.lobby-input:focus{outline:2px solid var(--turq);outline-offset:1px}
+.table-grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.table-btn{background:linear-gradient(180deg,#21805f,var(--green2));color:#fff;border:1px solid var(--gold);
+  border-radius:16px;font-weight:800;font-size:1.08rem;padding:.8rem .5rem;line-height:1.5;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 6px 14px rgba(0,0,0,.35)}
+.table-btn small{display:block;font-weight:600;font-size:.82rem;color:#d9ecd9}
+.lobby-note{font-size:.86rem;color:#dccba6;line-height:1.8;margin:.45rem 0 0}
+.join-row{display:flex;gap:.5rem}
+.join-row .lobby-input{flex:1;text-transform:uppercase;letter-spacing:.14em;text-align:center;font-weight:800}
+.join-row button,.lobby-wide{background:linear-gradient(180deg,#efd49c,var(--gold));color:#2b1f08;
+  border:1px solid var(--gold-dark);border-radius:12px;font-weight:800;font-size:1rem;padding:.6rem 1.2rem}
+.lobby-wide{width:100%;margin-top:.55rem}
+.lobby-status{min-height:1.6rem;text-align:center;font-weight:700;color:var(--gold2);margin-top:.8rem;line-height:1.7}
+.lobby-close{display:block;margin:.4rem auto 0;background:transparent;border:1px solid rgba(198,161,91,.5);
+  color:#eadfc6;border-radius:999px;padding:.4rem 1.6rem;font-weight:700}
+.seat-list{list-style:none;margin:.6rem 0;padding:0;display:grid;gap:.45rem}
+.seat-list li{display:flex;justify-content:space-between;gap:.6rem;background:rgba(7,30,24,.72);
+  border:1px solid rgba(198,161,91,.4);border-radius:12px;padding:.5rem .85rem;font-weight:700}
+.seat-list .seat-kind{color:#dccba6;font-weight:600;font-size:.88rem}
+.room-code{font-size:1.7rem;font-weight:800;letter-spacing:.3em;color:var(--gold2);text-align:center;direction:ltr}
+.room-actions{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-top:.7rem}
+.room-actions button,.room-actions a{background:#0e352a;border:1px solid var(--line);color:var(--ivory);
+  border-radius:999px;padding:.5rem 1.15rem;font-weight:700;font-size:.95rem;text-decoration:none;
+  display:inline-flex;align-items:center;min-height:2.4rem}
+.room-bar{display:none;align-items:center;justify-content:center;gap:.55rem;flex-wrap:wrap;
+  margin:.35rem auto 0;font-size:.9rem;font-weight:700;color:#eadfc6;text-align:center}
+.room-bar.on{display:flex}
+.room-bar .room-bar-code{color:var(--gold2);letter-spacing:.18em;direction:ltr}
+.room-bar button{background:#0e352a;border:1px solid var(--line);color:var(--ivory);
+  border-radius:999px;padding:.25rem .9rem;font-weight:700;font-size:.85rem;min-height:2rem}
 @media (max-width:560px){
   .seat .avatar{width:42px;height:42px;font-size:1.12rem}
   .atout-banner{min-height:44px}
@@ -502,17 +539,17 @@ footer{color:#dccba6}
         <p data-fr="Jouez immédiatement : vous et votre partenaire contre deux adversaires, avec enchères, Ghna et règles authentiques.">العب مباشرة: أنت وشريكك ضد خصمين، بالمزايدة والغنا والقوانين الأصلية.</p>
         <button id="playBtn2" data-fr="Commencer">ابدأ اللعب</button>
       </div>
-      <div class="mode soon">
+      <div class="mode">
         <div class="ic"><svg viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 60 V33 Q15 13 36 13 Q57 13 57 33 V60"/><circle cx="28" cy="36" r="5.5"/><circle cx="45" cy="36" r="5.5"/><path d="M19 54 Q28 45 37 54 M36 54 Q45 45 54 54"/></svg></div><h3 data-fr="Avec des amis">مع الأصدقاء</h3>
-        <p data-fr="Salons privés avec un lien à partager sur WhatsApp, quatre vrais joueurs.">غرف خاصة برابط تشاركه في واتساب، أربعة لاعبين حقيقيين.</p>
-        <span class="badge" data-fr="Bientôt — version 2">قريباً — النسخة الثانية</span><br><br>
-        <button disabled data-fr="Bientôt">قريباً</button>
+        <p data-fr="Créez un salon privé et partagez le code ou le lien sur WhatsApp. Les robots complètent les places vides.">أنشئ غرفة خاصة وشارك الكود أو الرابط في واتساب. البوتات تكمل البلايص الخاوية.</p>
+        <span class="badge" data-fr="Nouveau">جديد</span><br><br>
+        <button id="privateBtn" data-fr="Créer / rejoindre">إنشاء / دخول بالكود</button>
       </div>
-      <div class="mode soon">
+      <div class="mode">
         <div class="ic"><svg viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="36" cy="36" r="23"/><ellipse cx="36" cy="36" rx="10.5" ry="23"/><path d="M13.5 36 H58.5"/><path d="M36 29 l2.2 4.8 4.8 2.2 -4.8 2.2 -2.2 4.8 -2.2 -4.8 -4.8 -2.2 4.8 -2.2 Z" fill="currentColor" stroke="none"/></svg></div><h3 data-fr="En ligne avec des joueurs">أونلاين مع لاعبين</h3>
-        <p data-fr="Tables publiques et classement de joueurs du Maroc et du monde entier.">طاولات عامة وتصنيف للاعبين من المغرب والعالم.</p>
-        <span class="badge" data-fr="Bientôt — version 2">قريباً — النسخة الثانية</span><br><br>
-        <button disabled data-fr="Bientôt">قريباً</button>
+        <p data-fr="Deux tables publiques pour commencer : si une table est pleine, une nouvelle s'ouvre automatiquement, sans attente.">جوج طبلات عامة في البداية: إلا عمرات طبلة، كتفتح طبلة جديدة بوحدها، بلا ما تتسنى.</p>
+        <span class="badge" data-fr="Nouveau">جديد</span><br><br>
+        <button id="publicBtn" data-fr="Jouer en ligne">العب أونلاين دابا</button>
       </div>
       <div class="mode soon">
         <div class="ic"><svg viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="36" cy="29" r="16"/><path d="M36 19.5 l3 6.5 6.5 3 -6.5 3 -3 6.5 -3 -6.5 -6.5 -3 6.5 -3 Z" fill="currentColor" stroke="none"/><path d="M27 42 L21 61 L31 55 L36 63 L41 55 L51 61 L45 42"/></svg></div><h3 data-fr="Classement et succès">التصنيف والإنجازات</h3>
@@ -649,7 +686,7 @@ footer{color:#dccba6}
   </section>
   <div class="frieze-divider" aria-hidden="true"><svg><use href="#moroccan-star"/></svg></div>
 
-  <footer data-fr-html="Le Touti marocain — le jeu de cartes authentique, esprit marocain<br>Version 1 : jeu contre les robots · les salons en ligne arrivent dans la version 2">التوتي المغربي — لعبة الورق الأصيلة بروح مغربية<br>النسخة الأولى: اللعب ضد الروبوتات · الغرف الأونلاين جاية في النسخة الثانية</footer>
+  <footer data-fr-html="Le Touti marocain — le jeu de cartes authentique, esprit marocain<br>Contre les robots, en salon privé avec vos amis, ou aux tables publiques en ligne">التوتي المغربي — لعبة الورق الأصيلة بروح مغربية<br>ضد الروبوتات، في غرفة خاصة مع صحابك، أو في الطبلات العامة أونلاين</footer>
 </div>
 
 <!-- ============ GAME ============ -->
@@ -660,10 +697,11 @@ footer{color:#dccba6}
     <button class="icon-btn" id="soundBtn" aria-label="الصوت — موسيقى هادئة للتركيز" title="موسيقى هادئة للتركيز">🔊</button>
     <button class="icon-btn" id="newMatchBtn" data-fr="Nouvelle partie">مباراة جديدة</button>
   </div>
+  <div class="room-bar" id="roomBar"><span id="roomBarText"></span><button id="roomBarCopy" type="button">نسخ رابط الغرفة</button></div>
   <div class="atout-banner waiting" id="atoutBanner" aria-live="polite"><span class="atout-label">الأتو:</span><span class="atout-wait">مازال ما تختارش</span></div>
   <div class="scoreboard">
-    <div class="score us"><div><div class="who">أنت وعمر</div><div class="small" id="usRound">نقاط الجولة: 0</div></div><div class="big" id="usScore">0</div></div>
-    <div class="score them"><div><div class="who">يوسف ومهدي</div><div class="small" id="themRound">نقاط الجولة: 0</div></div><div class="big" id="themScore">0</div></div>
+    <div class="score us"><div><div class="who" id="usWho">أنت وعمر</div><div class="small" id="usRound">نقاط الجولة: 0</div></div><div class="big" id="usScore">0</div></div>
+    <div class="score them"><div><div class="who" id="themWho">يوسف ومهدي</div><div class="small" id="themRound">نقاط الجولة: 0</div></div><div class="big" id="themScore">0</div></div>
   </div>
   <div class="contract" id="contract"></div>
 
@@ -692,6 +730,50 @@ footer{color:#dccba6}
   </div>
 </div>
 
+<div class="modal" id="lobbyModal" role="dialog" aria-label="اللعب أونلاين">
+  <div class="modal-card lobby-card">
+    <svg class="modal-star" aria-hidden="true"><use href="#moroccan-star"/></svg>
+    <h2>اللعب أونلاين</h2>
+    <p class="lobby-sub">بلا تسجيل، غير الاسم ديالك. الشريك ديالك مقابل ليك، والبوتات تكمل البلايص الخاوية باش تبدا بلا ما تتسنى.</p>
+    <label class="lobby-label" for="playerName">اسمك</label>
+    <input class="lobby-input" id="playerName" maxlength="18" placeholder="مثال: عثمان" autocomplete="off">
+    <span class="lobby-label">الطبلات العامة</span>
+    <div class="table-grid">
+      <button class="table-btn" id="table1Btn" type="button">الطبلة 1<small>دخل والعب دابا</small></button>
+      <button class="table-btn" id="table2Btn" type="button">الطبلة 2<small>دخل والعب دابا</small></button>
+    </div>
+    <p class="lobby-note">إلا لقيتي طبلة عامرة بـ4 لاعبين، كتفتح ليك طبلة جديدة بوحدها (3، 4…) — ما كاين حتى انتظار.</p>
+    <span class="lobby-label">غرفة خاصة مع صحابك</span>
+    <button class="lobby-wide" id="createRoomBtn" type="button">إنشاء غرفة خاصة</button>
+    <label class="lobby-label" for="joinCode">عندك كود؟ دخل بيه</label>
+    <div class="join-row">
+      <input class="lobby-input" id="joinCode" maxlength="6" placeholder="ABC123" autocomplete="off" dir="ltr">
+      <button id="joinRoomBtn" type="button">دخول</button>
+    </div>
+    <div class="lobby-status" id="lobbyStatus" aria-live="polite"></div>
+    <p class="lobby-note">الاتصال كيكون مباشرة بين الأجهزة بلا سيرفر ديالنا: إلا خرج المضيف أو تقطع الاتصال، الطبلة تقدر توقف — عاود دخل وغادي تلقى طبلة جديدة.</p>
+    <button class="lobby-close" id="lobbyClose" type="button">إغلاق</button>
+  </div>
+</div>
+
+<div class="modal" id="roomModal" role="dialog" aria-label="الغرفة الخاصة">
+  <div class="modal-card lobby-card">
+    <svg class="modal-star" aria-hidden="true"><use href="#moroccan-star"/></svg>
+    <h2 id="roomTitle">الغرفة الخاصة</h2>
+    <div class="room-code" id="roomCodeText"></div>
+    <p class="lobby-sub" id="roomSub">شارك الكود أو الرابط مع صحابك، وابدأ ملي تكون واجد — البوتات تكمل البلايص الخاوية.</p>
+    <ul class="seat-list" id="roomSeats"></ul>
+    <div class="room-actions">
+      <button id="copyLinkBtn" type="button">نسخ الرابط</button>
+      <button id="copyCodeBtn" type="button">نسخ الكود</button>
+      <a id="whatsBtn" href="#" target="_blank" rel="noopener">واتساب</a>
+    </div>
+    <button class="cta" id="startRoomBtn" type="button" style="font-size:1.12rem;padding:.7rem 2.2rem;margin-top:1rem">ابدأ اللعب</button>
+    <div class="lobby-status" id="roomStatus" aria-live="polite"></div>
+    <button class="lobby-close" id="roomLeaveBtn" type="button">خروج من الغرفة</button>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <div class="modal" id="modal">
@@ -706,6 +788,7 @@ footer{color:#dccba6}
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
 <script>
 "use strict";
 /* ================= Touti engine ================= */
@@ -721,7 +804,18 @@ var POINTS={1:11,3:10,12:4,11:3,10:2,7:0,6:0,5:0,4:0,2:0};
 var FACE_NAME={10:"صوطة",11:"حصان",12:"ملك"};
 var BIDS=[70,80,90,100,110,120,130,150,170,190,210,230];
 var NAMES=["أنت","يوسف","عمر","مهدي"];
+var BOT_NAMES=["أنت","يوسف","عمر","مهدي"];
 var TARGET=600;
+/* Online: MODE "bots" (local), "host" (this device is the table
+   authority), "guest" (sends intents, renders host snapshots).
+   LOCAL_SEAT is this player's seat; the partner sits opposite. */
+var MODE="bots",LOCAL_SEAT=0,pendingSetup=null;
+function isBotSeat(p){return !(S&&S.humans&&S.humans[p]);}
+function dispSeat(p){return (p-LOCAL_SEAT+4)%4;} /* actual seat -> screen seat */
+function teamLabel(team){
+  var a=NAMES[team],b=NAMES[team+2];
+  return a+" و"+b;
+}
 
 /* ---- original old Spanish National / Moroccan card faces ----
    assets/cards.jpg: sprite built from the original Maroc Cartes
@@ -755,7 +849,12 @@ function later(fn,ms){var t=setTimeout(fn,ms);timers.push(t);return t;}
 function clearTimers(){timers.forEach(clearTimeout);timers=[];}
 function newMatch(){
   clearTimers();
-  S={scores:[0,0],dealer:Math.floor(Math.random()*4),round:0};
+  var humans,names;
+  if(pendingSetup){humans=pendingSetup.humans.slice();names=pendingSetup.names.slice();pendingSetup=null;}
+  else if(MODE==="host"&&S&&S.humans){humans=S.humans.slice();names=NAMES.slice();}
+  else{humans=[true,false,false,false];names=BOT_NAMES.slice();}
+  NAMES=names;
+  S={scores:[0,0],dealer:Math.floor(Math.random()*4),round:0,humans:humans};
   startRound();
 }
 function buildDeck(){
@@ -774,13 +873,13 @@ function startRound(){
   S.hands.forEach(sortHand);
   S.phase="bidding";S.highBid=0;S.highBidder=-1;S.passed=[false,false,false,false];S.signals=[null,null,null,null];
   S.trump=-1;S.bidder=-1;S.trick=[];S.leader=-1;S.turn=-1;S.tricksPlayed=0;
-  S.roundPoints=[0,0];S.ghnaPoints=0;S.ghnaSuits={};S.busy=false;
+  S.roundPoints=[0,0];S.ghnaPoints=0;S.ghnaSuits={};S.busy=false;S.collectWinner=-1;
   S.played=[];S.voids=[[false,false,false,false],[false,false,false,false],[false,false,false,false],[false,false,false,false]];
   hideModal();
   renderAll();
   setMsg("جولة جديدة — المزايدة تبدأ من <span class='hl'>"+NAMES[(S.dealer+1)%4]+"</span>");
   beep(520,.07);
-  later(function(){bidTurn((S.dealer+1)%4);},900);
+  if(MODE!=="guest")later(function(){bidTurn((S.dealer+1)%4);},900);
 }
 
 /* ---------- bidding ---------- */
@@ -788,13 +887,13 @@ function nextBidOptions(){return BIDS.filter(function(b){return b>S.highBid;});}
 function bidTurn(p){
   if(S.phase!=="bidding")return;
   S.turn=p;renderAll();
-  if(p===0){
+  if(p===LOCAL_SEAT){
     showBidPanel();
     setMsg(S.highBid?("أعلى مزايدة <span class='hl'>"+S.highBid+"</span> من "+NAMES[S.highBidder]+" — زايد أو باس"):"دورك: افتح المزايدة من 70 أو قل باس");
   }else{
     hidePanels();
     setMsg("دور <span class='hl'>"+NAMES[p]+"</span> في المزايدة…");
-    later(function(){botBid(p);},750+Math.random()*650);
+    if(isBotSeat(p))later(function(){botBid(p);},750+Math.random()*650);
   }
 }
 function applyBid(p,amount,signal){ /* amount 0 = pass; signal "as" = announce an ace, counts as pass */
@@ -818,21 +917,25 @@ function applyBid(p,amount,signal){ /* amount 0 = pass; signal "as" = announce a
 function finishBidding(){
   S.bidder=S.highBidder;S.phase="trump";S.turn=S.bidder;
   renderAll();
-  if(S.bidder===0){
+  if(S.bidder===LOCAL_SEAT){
     showTrumpPanel();
     setMsg("ربحت المزايدة بـ<span class='hl'>"+S.highBid+"</span> — اختر الأتو");
   }else{
+    hidePanels();
     setMsg("<span class='hl'>"+NAMES[S.bidder]+"</span> ربح المزايدة بـ<span class='hl'>"+S.highBid+"</span> ويختار الأتو…");
-    later(function(){chooseTrump(bestTrumpSuit(S.hands[S.bidder]));},1100);
+    if(isBotSeat(S.bidder))later(function(){
+      if(S.phase==="trump"&&isBotSeat(S.bidder))chooseTrump(bestTrumpSuit(S.hands[S.bidder]));
+    },1100);
   }
 }
 function chooseTrump(suit){
   S.trump=suit;S.phase="play";S.leader=S.bidder;S.turn=S.bidder;
   hidePanels();renderAll();
-  toast((S.bidder===0?"شريت":NAMES[S.bidder]+" شرا")+" بـ"+S.highBid+" — الأتو هو "+SUITS[suit].name);
-  setMsg(S.bidder===0?("شريت بـ<span class='hl'>"+S.highBid+"</span> — الأتو هو <span class='hl'>"+SUITS[suit].name+"</span>، ونتا تبدا اللعب"):("<span class='hl'>"+NAMES[S.bidder]+"</span> شرا بـ<span class='hl'>"+S.highBid+"</span> — الأتو هو <span class='hl'>"+SUITS[suit].name+"</span>، وهو يبدأ اللعب"));
+  var mine=MODE==="bots"&&S.bidder===0;
+  toast((mine?"شريت":NAMES[S.bidder]+" شرا")+" بـ"+S.highBid+" — الأتو هو "+SUITS[suit].name);
+  setMsg(mine?("شريت بـ<span class='hl'>"+S.highBid+"</span> — الأتو هو <span class='hl'>"+SUITS[suit].name+"</span>، ونتا تبدا اللعب"):("<span class='hl'>"+NAMES[S.bidder]+"</span> شرا بـ<span class='hl'>"+S.highBid+"</span> — الأتو هو <span class='hl'>"+SUITS[suit].name+"</span>، وهو يبدأ اللعب"));
   beep(780,.09);
-  later(function(){playTurn();},900);
+  if(MODE!=="guest")later(function(){playTurn();},900);
 }
 
 /* ---------- bot brain: bidding (expert) ----------
@@ -906,7 +1009,7 @@ function handEstimate(hand,bid){
 }
 function bestTrumpSuit(hand){return handEstimate(hand,S.highBid).suit;}
 function botBid(p){
-  if(S.phase!=="bidding"||S.turn!==p)return;
+  if(S.phase!=="bidding"||S.turn!==p||!isBotSeat(p))return;
   var hand=S.hands[p],partner=(p+2)%4,team=teamOf(p);
   var est=handEstimate(hand);
   var value=est.value;
@@ -1004,12 +1107,14 @@ function trickWinner(trick,trump){
 function playTurn(){
   if(S.phase!=="play")return;
   renderAll();
-  if(S.turn===0){
+  if(S.turn===LOCAL_SEAT){
     setMsg(S.trick.length===0?"دورك — العب ورقة":"دورك — اختر ورقة (المضاءة مسموحة)");
   }else{
     setMsg("دور <span class='hl'>"+NAMES[S.turn]+"</span>…");
     var p=S.turn;
-    later(function(){if(S.phase==="play"&&S.turn===p)playCard(p,botChooseCard(p));},720+Math.random()*550);
+    if(isBotSeat(p))later(function(){
+      if(S.phase==="play"&&S.turn===p&&isBotSeat(p)&&!S.busy)playCard(p,botChooseCard(p));
+    },720+Math.random()*550);
   }
 }
 function playCard(p,card){
@@ -1019,11 +1124,11 @@ function playCard(p,card){
   if(S.trick.length&&card.suit!==S.trick[0].card.suit)S.voids[p][S.trick[0].card.suit]=true;
   S.played.push({player:p,card:card});
   S.trick.push({player:p,card:card});
-  beep(p===0?600:440,.05);
-  if(S.trick.length===4){S.busy=true;renderAll();later(resolveTrick,1150);return;}
+  beep(p===LOCAL_SEAT?600:440,.05);
+  if(S.trick.length===4){S.busy=true;renderAll();if(MODE!=="guest")later(resolveTrick,1150);return;}
   S.turn=(p+1)%4;
   renderAll();
-  later(playTurn,260);
+  if(MODE!=="guest")later(playTurn,260);
 }
 function resolveTrick(){
   var winner=trickWinner(S.trick,S.trump);
@@ -1032,13 +1137,14 @@ function resolveTrick(){
   var last=S.tricksPlayed===10;
   if(last)pts+=10;
   S.roundPoints[teamOf(winner)]+=pts;
+  S.collectWinner=winner;
   var trickEl=document.getElementById("trick");
-  trickEl.className="trick collect to-"+winner;
-  setMsg(winner===0?("ربحت الدورة (+"+pts+(last?" مع القاعة":"")+")"):("<span class='hl'>"+NAMES[winner]+"</span> ربح الدورة (+"+pts+(last?" مع القاعة":"")+")"));
+  trickEl.className="trick collect to-"+dispSeat(winner);
+  setMsg(MODE==="bots"&&winner===0?("ربحت الدورة (+"+pts+(last?" مع القاعة":"")+")"):("<span class='hl'>"+NAMES[winner]+"</span> ربح الدورة (+"+pts+(last?" مع القاعة":"")+")"));
   beep(teamOf(winner)===0?880:330,.1);
   renderScores();renderSeats(winner);
   later(function(){
-    S.trick=[];S.busy=false;
+    S.trick=[];S.busy=false;S.collectWinner=-1;
     checkGhna(winner);
     if(S.tricksPlayed===10){later(endRound,700);return;}
     S.leader=winner;S.turn=winner;
@@ -1291,11 +1397,20 @@ function botChooseCard(p){
 <script>
 /* ================= UI ================= */
 var $=function(id){return document.getElementById(id);};
-function setMsg(html){$("msg").innerHTML=html;}
+var lastMsgHtml="",toastState={text:"",seq:0},modalState=null;
+function setMsg(html){
+  lastMsgHtml=html;$("msg").innerHTML=html;
+  if(MODE==="host"&&typeof broadcastState==="function")broadcastState();
+}
 var toastTimer=null;
-function toast(text){
+function showToast(text){
   var t=$("toast");t.textContent=text;t.classList.add("on");
   clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("on");},2200);
+}
+function toast(text){
+  toastState={text:text,seq:toastState.seq+1};
+  showToast(text);
+  if(MODE==="host"&&typeof broadcastState==="function")broadcastState();
 }
 var masterGain=null;
 function ensureAudio(){
@@ -1420,9 +1535,12 @@ function victorySound(){
   }catch(e){}
 }
 function renderScores(){
-  $("usScore").textContent=S.scores[0];$("themScore").textContent=S.scores[1];
-  $("usRound").textContent="نقاط الجولة: "+S.roundPoints[0];
-  $("themRound").textContent="نقاط الجولة: "+S.roundPoints[1];
+  var us=teamOf(LOCAL_SEAT);
+  $("usWho").textContent=teamLabel(us);
+  $("themWho").textContent=teamLabel(1-us);
+  $("usScore").textContent=S.scores[us];$("themScore").textContent=S.scores[1-us];
+  $("usRound").textContent="نقاط الجولة: "+S.roundPoints[us];
+  $("themRound").textContent="نقاط الجولة: "+S.roundPoints[1-us];
   var c="";
   if(S.phase==="bidding")c=S.highBid?("المزايدة: <b>"+S.highBid+"</b> — "+NAMES[S.highBidder]):"المزايدة جارية…";
   else if(S.bidder>=0)c=(S.trump<0?"المزايدة <b>"+S.highBid+"</b> ("+NAMES[S.bidder]+") · يختار الأتو…":"")+(S.ghnaPoints?(S.trump<0?" · ":"")+"غنا +"+S.ghnaPoints:"");
@@ -1444,14 +1562,15 @@ function renderAtout(){
   el.innerHTML=suitCardHtml(S.trump)
     +'<span class="atout-label">الأتو هو:</span>'
     +'<span class="atout-name">'+SUITS[S.trump].name+'</span>'
-    +(S.bidder>=0?'<span class="atout-by">'+(S.bidder===0?"شريت":NAMES[S.bidder]+" شرا")+' بـ<b>'+S.highBid+'</b></span>':"")
+    +(S.bidder>=0?'<span class="atout-by">'+(MODE==="bots"&&S.bidder===0?"شريت":NAMES[S.bidder]+" شرا")+' بـ<b>'+S.highBid+'</b></span>':"")
     +(S.ghnaPoints?'<span class="atout-by">غنا +<b>'+S.ghnaPoints+'</b></span>':"");
 }
 var SEAT_CLASS=["seat-bottom","seat-right","seat-top","seat-left"];
 var seatsSig="";
 function renderSeats(forceTurn){
   var turn=(forceTurn!==undefined?forceTurn:S.turn);
-  var sig=turn+"|"+S.phase+"|"+S.highBid+"|"+S.highBidder+"|"+S.passed.join("")+"|"+(S.signals||[]).join(",");
+  var sig=turn+"|"+S.phase+"|"+S.highBid+"|"+S.highBidder+"|"+S.passed.join("")+"|"+(S.signals||[]).join(",")
+    +"|"+NAMES.join(",")+"|"+(S.humans||[]).join("")+"|"+LOCAL_SEAT+"|"+MODE;
   if(sig===seatsSig)return; /* no re-render, no flicker */
   seatsSig=sig;
   var html="";
@@ -1460,9 +1579,9 @@ function renderSeats(forceTurn){
     if(S.signals&&S.signals[p]==="as")tag='<span class="bid-tag show">آس</span>';
     else if(S.phase==="bidding"&&S.passed[p])tag='<span class="bid-tag show">باس</span>';
     else if(S.highBidder===p&&S.highBid>0)tag='<span class="bid-tag show">'+S.highBid+'</span>';
-    html+='<div class="seat '+SEAT_CLASS[p]+(teamOf(p)===1?" opp":"")+(turn===p?" turn":"")+'">'
+    html+='<div class="seat '+SEAT_CLASS[dispSeat(p)]+(teamOf(p)!==teamOf(LOCAL_SEAT)?" opp":"")+(turn===p?" turn":"")+'">'
       +'<div class="avatar">'+NAMES[p].charAt(0)+'</div>'
-      +'<div class="pname">'+NAMES[p]+'</div>'
+      +'<div class="pname">'+NAMES[p]+(MODE!=="bots"&&!S.humans[p]?" · بوت":"")+'</div>'
       +tag+'</div>';
   }
   $("seats").innerHTML=html;
@@ -1475,7 +1594,7 @@ function renderTrick(){
   el.className="trick";
   for(var i=trickDomCount;i<S.trick.length;i++){
     var t=S.trick[i],slot=document.createElement("div");
-    slot.className="slot slot-"+t.player+" new";
+    slot.className="slot slot-"+dispSeat(t.player)+" new";
     slot.innerHTML=cardHtml(t.card);
     el.appendChild(slot);
   }
@@ -1483,10 +1602,10 @@ function renderTrick(){
 }
 var handSig="";
 function renderHand(){
-  var hand=S.hands[0];
-  var myTurn=S.phase==="play"&&S.turn===0&&!S.busy;
+  var hand=S.hands[LOCAL_SEAT];
+  var myTurn=S.phase==="play"&&S.turn===LOCAL_SEAT&&!S.busy;
   var legal=myTurn?legalCards(hand,S.trick,S.trump):[];
-  var sig=hand.map(function(c){return c.suit+"-"+c.rank;}).join(",")+"|"+myTurn+"|"
+  var sig=LOCAL_SEAT+"|"+hand.map(function(c){return c.suit+"-"+c.rank;}).join(",")+"|"+myTurn+"|"
     +legal.map(function(c){return c.suit+"-"+c.rank;}).join(",")+"|"+S.phase;
   if(sig===handSig)return; /* same hand, same state: leave the cards alone */
   handSig=sig;
@@ -1499,18 +1618,26 @@ function renderHand(){
     ?(legal.length<hand.length?"خاصك تتبع القانون — العب ورقة مضاءة":"اختر أي ورقة")
     :(S.phase==="bidding"?"ورقك — قيّم يدك قبل المزايدة":"");
   Array.prototype.forEach.call($("hand").querySelectorAll(".pcard.playable"),function(el){
-    function go(){var c=S.hands[0][+el.getAttribute("data-idx")];if(c&&S.turn===0&&!S.busy)playCard(0,c);}
+    function go(){
+      var c=S.hands[LOCAL_SEAT][+el.getAttribute("data-idx")];
+      if(!c||S.turn!==LOCAL_SEAT||S.busy)return;
+      if(MODE==="guest"){S.busy=true;renderHand();sendIntent({type:"play",card:{suit:c.suit,rank:c.rank}});}
+      else playCard(LOCAL_SEAT,c);
+    }
     el.addEventListener("click",go);
     el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});
   });
 }
-function renderAll(){renderScores();renderSeats();renderTrick();renderHand();}
+function renderAll(){
+  renderScores();renderSeats();renderTrick();renderHand();
+  if(MODE==="host"&&typeof broadcastState==="function")broadcastState();
+}
 function hidePanels(){$("bidPanel").classList.remove("on");$("trumpPanel").classList.remove("on");$("game").classList.remove("panel-on");}
 function showBidPanel(){
   hidePanels();
   var opts=nextBidOptions();
   $("bidTitle").textContent=S.highBid?("أعلى مزايدة "+S.highBid+" — دورك في الشرا"):"دورك في الشرا — زايد برقم، أو باس، أو علن آس";
-  var hasAce=S.hands[0].some(function(c){return c.rank===1;});
+  var hasAce=S.hands[LOCAL_SEAT].some(function(c){return c.rank===1;});
   var html='<div class="bid-signals">'
     +'<button class="bid-btn pass" data-bid="0">باس (Pass)</button>'
     +'<button class="bid-btn as" data-bid="as"'+(hasAce?"":' disabled title="ما عندكش آس"')+'>آس (As)</button>'
@@ -1520,37 +1647,62 @@ function showBidPanel(){
   $("bidRow").innerHTML=html;
   $("bidPanel").classList.add("on");$("game").classList.add("panel-on");
   Array.prototype.forEach.call($("bidRow").querySelectorAll("button"),function(btn){
-    btn.addEventListener("click",function(){var v=btn.getAttribute("data-bid");
-      if(v==="as")applyBid(0,0,"as");else applyBid(0,+v);});
+    btn.addEventListener("click",function(){
+      var v=btn.getAttribute("data-bid");
+      if(MODE==="guest"){
+        hidePanels();
+        sendIntent(v==="as"?{type:"bid",amount:0,signal:"as"}:{type:"bid",amount:+v});
+      }else if(v==="as")applyBid(LOCAL_SEAT,0,"as");
+      else applyBid(LOCAL_SEAT,+v);
+    });
   });
 }
 function showTrumpPanel(){
   hidePanels();
   $("trumpRow").innerHTML=SUITS.map(function(s,i){
-    var count=S.hands[0].filter(function(c){return c.suit===i;}).length;
+    var count=S.hands[LOCAL_SEAT].filter(function(c){return c.suit===i;}).length;
     return '<button class="trump-btn suit-'+s.id+'" data-suit="'+i+'">'+suitCardHtml(i)+s.name+'<small>عندك '+count+'</small></button>';
   }).join("");
   $("trumpPanel").classList.add("on");$("game").classList.add("panel-on");
   Array.prototype.forEach.call($("trumpRow").querySelectorAll("button"),function(btn){
-    btn.addEventListener("click",function(){chooseTrump(+btn.getAttribute("data-suit"));});
+    btn.addEventListener("click",function(){
+      var suit=+btn.getAttribute("data-suit");
+      if(MODE==="guest"){hidePanels();sendIntent({type:"trump",suit:suit});}
+      else chooseTrump(suit);
+    });
   });
 }
 var modalAction=null;
 function showModal(title,lines,btnText,action){
   $("modalTitle").textContent=title;$("modalLines").innerHTML=lines;
   $("modalBtn").textContent=btnText;modalAction=action;
+  modalState={title:title,lines:lines,btn:btnText};
   $("modal").classList.add("on");
+  if(MODE==="host"&&typeof broadcastState==="function")broadcastState();
 }
-function hideModal(){$("modal").classList.remove("on");}
-$("modalBtn").addEventListener("click",function(){hideModal();if(modalAction)modalAction();});
+function hideModal(){
+  $("modal").classList.remove("on");modalState=null;
+  if(MODE==="host"&&typeof broadcastState==="function")broadcastState();
+}
+$("modalBtn").addEventListener("click",function(){
+  if(MODE==="guest"){sendIntent({type:"next"});return;}
+  hideModal();if(modalAction)modalAction();
+});
 $("modalExit").addEventListener("click",exitToHome);
 function exitToHome(){
-  clearTimers();hideModal();
+  clearTimers();
+  if(MODE!=="bots"&&typeof leaveRoom==="function")leaveRoom();
+  hideModal();
+  $("roomBar").classList.remove("on");
+  $("roomModal").classList.remove("on");
+  $("lobbyModal").classList.remove("on");
   if(soundOn)startBgMusic(); /* music carries on over the home page */
   $("game").classList.remove("on");$("home").style.display="";
   window.scrollTo(0,0);
 }
 function startGame(){
+  MODE="bots";LOCAL_SEAT=0;NAMES=BOT_NAMES.slice();
+  $("roomBar").classList.remove("on");
   $("home").style.display="none";
   $("game").classList.add("on");
   window.scrollTo(0,0);
@@ -1560,7 +1712,10 @@ function startGame(){
 $("playBtn").addEventListener("click",startGame);
 $("playBtn2").addEventListener("click",startGame);
 $("exitBtn").addEventListener("click",exitToHome);
-$("newMatchBtn").addEventListener("click",function(){hideModal();newMatch();toast("مباراة جديدة");});
+$("newMatchBtn").addEventListener("click",function(){
+  if(MODE==="guest"){sendIntent({type:"newMatch"});toast("طلبتي مباراة جديدة");return;}
+  hideModal();newMatch();toast("مباراة جديدة");
+});
 function updateSoundButtons(){
   $("soundBtn").textContent=soundOn?"🔊":"🔇";
   $("homeSoundIco").textContent=soundOn?"🔊":"🔇";
@@ -1623,5 +1778,537 @@ Array.prototype.forEach.call(document.querySelectorAll(".lang-btn[data-lang]"),f
 })();
 window.__touti={get state(){return S;},legalCards:legalCards,trickWinner:trickWinner};
 </script>
+
+<script>
+/* ================= Online rooms (PeerJS, host-authoritative) =================
+   No server of ours: PeerJS's public broker only introduces the
+   devices, then play is peer-to-peer. The host device runs the
+   engine and is the authority; guests send intents (bid / trump /
+   play / next) which the host validates, and receive snapshots
+   containing only their own hand. Public tables have well-known
+   peer ids (touti-ma-public-1, -2, ...): whoever claims the id is
+   that table's host and starts at once against bots, newcomers
+   take over bot seats mid-game, and if a table already has four
+   humans the newcomer is sent to claim/join the next table, so
+   nobody waits. Private rooms use a random code the same way. */
+var peer=null,hostConn=null,guestConns={},roomInfo=null,roomStarted=false;
+var roomSeats=null,seatOwners=[null,null,null,null],myName="",welcomed=false;
+var lastToastSeq=0,connectTimer=null;
+function publicId(n){return "touti-ma-public-"+n+"-v1";}
+function roomPeerId(code){return "touti-ma-room-"+code.toLowerCase()+"-v1";}
+function cleanName(n){return String(n||"").replace(/[<>&"']/g,"").trim().slice(0,18);}
+function lobbyStatus(t){$("lobbyStatus").textContent=t||"";}
+function roomStatus(t){$("roomStatus").textContent=t||"";}
+function getName(){
+  var n=cleanName($("playerName").value);
+  if(!n){lobbyStatus("دخل اسمك أولاً — بلا تسجيل، غير الاسم");$("playerName").focus();return null;}
+  myName=n;return n;
+}
+var SITE_URL="https://touti-game.pages.dev/";
+function shareLink(){
+  return roomInfo&&roomInfo.code?SITE_URL+"?room="+roomInfo.code:SITE_URL;
+}
+function copyText(t,okMsg){
+  function done(){toast(okMsg);}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(done,function(){fallback();});
+  }else fallback();
+  function fallback(){
+    var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);
+    ta.select();try{document.execCommand("copy");done();}catch(e){toast(t);}
+    document.body.removeChild(ta);
+  }
+}
+function humanCount(){
+  if(roomStarted&&S&&S.humans)return S.humans.filter(Boolean).length;
+  if(roomSeats)return roomSeats.filter(function(x){return x.human;}).length;
+  return 1;
+}
+var roomBarSig="";
+function updateRoomBar(){
+  var bar=$("roomBar");
+  if(!roomInfo||MODE==="bots"){bar.classList.remove("on");return;}
+  var text=roomInfo.kind==="public"
+    ?"الطبلة العامة "+roomInfo.table+" · "+humanCount()+" لاعبين حقيقيين"
+    :"غرفة خاصة · الكود "+roomInfo.code+" · "+humanCount()+" لاعبين حقيقيين";
+  var sig=text+"|"+roomInfo.kind;
+  if(sig!==roomBarSig){
+    roomBarSig=sig;
+    $("roomBarText").textContent=text;
+    $("roomBarCopy").style.display=roomInfo.kind==="private"?"":"none";
+  }
+  bar.classList.add("on");
+}
+function showGameScreen(){
+  $("home").style.display="none";
+  $("game").classList.add("on");
+  window.scrollTo(0,0);
+  if(soundOn)startBgMusic();
+}
+function renderRoomSeats(seats){
+  var labels=["المضيف","خصم","شريك المضيف","خصم"];
+  $("roomSeats").innerHTML=seats.map(function(x,i){
+    return "<li><span>"+escHtml(x.name)+"</span><span class='seat-kind'>"+labels[i]
+      +(x.human?"":" · بوت")+"</span></li>";
+  }).join("");
+}
+function showRoomModal(isHost){
+  $("roomTitle").textContent="الغرفة الخاصة";
+  $("roomCodeText").textContent=roomInfo&&roomInfo.code?roomInfo.code:"";
+  $("roomSub").textContent=isHost
+    ?"شارك الكود أو الرابط مع صحابك، وابدأ ملي تكون واجد — البوتات تكمل البلايص الخاوية، واللي دخل من بعد ياخد بلاصة بوت."
+    :"كنتسناو المضيف يبدا اللعب — البوتات غادي تكمل البلايص الخاوية.";
+  $("startRoomBtn").style.display=isHost?"":"none";
+  var link=shareLink();
+  $("whatsBtn").href="https://wa.me/?text="+encodeURIComponent(
+    "العب معايا التوتي المغربي أونلاين! الكود: "+(roomInfo?roomInfo.code:"")+" — "+link);
+  $("roomModal").classList.add("on");
+}
+
+/* ---------- host side ---------- */
+function hostSetup(info){
+  MODE="host";LOCAL_SEAT=0;roomInfo=info;roomStarted=false;welcomed=true;
+  guestConns={};seatOwners=[myName,null,null,null];
+  roomSeats=[{name:myName,human:true},
+    {name:BOT_NAMES[1],human:false},{name:BOT_NAMES[2],human:false},{name:BOT_NAMES[3],human:false}];
+  peer.on("connection",handleGuestConn);
+}
+function startHostGame(){
+  NAMES=roomSeats.map(function(x){return x.name;});
+  pendingSetup={names:NAMES.slice(),
+    humans:roomSeats.map(function(x){return x.human;})};
+  roomStarted=true;
+  $("lobbyModal").classList.remove("on");
+  $("roomModal").classList.remove("on");
+  showGameScreen();updateRoomBar();
+  newMatch(); /* renderAll broadcasts the first snapshot */
+  broadcastLobby();
+}
+function humanAt(seat){
+  return roomStarted?(S&&S.humans[seat]):(roomSeats&&roomSeats[seat].human);
+}
+function assignSeat(name){
+  var order=[2,1,3],i,seat;
+  for(i=0;i<3;i++){seat=order[i];
+    if(seatOwners[seat]===name&&!humanAt(seat))return seat;} /* reconnect: reclaim */
+  for(i=0;i<3;i++){seat=order[i];
+    if(!humanAt(seat)&&!guestConns[seat])return seat;}
+  return -1;
+}
+function handleGuestConn(conn){
+  var seat=-1,helloDone=false;
+  conn.on("data",function(msg){
+    if(!msg||typeof msg!=="object")return;
+    if(msg.type==="hello"&&!helloDone){
+      helloDone=true;
+      var name=cleanName(msg.name)||"لاعب";
+      seat=assignSeat(name);
+      if(seat<0){
+        try{conn.send({type:"full"});}catch(e){}
+        setTimeout(function(){try{conn.close();}catch(e){}},400);
+        return;
+      }
+      guestConns[seat]=conn;seatOwners[seat]=name;
+      try{conn.send({type:"welcome",seat:seat,room:roomInfo,started:roomStarted});}catch(e){}
+      if(roomStarted){
+        S.humans[seat]=true;NAMES[seat]=name;
+        toast(name+" دخل للطبلة");
+        renderAll();updateRoomBar();
+        sendSnapshot(seat);
+        if(S.turn===seat&&(S.phase==="bidding"||S.phase==="play"))
+          setMsg("دور <span class='hl'>"+name+"</span>…");
+        if(S.phase==="trump"&&S.bidder===seat)
+          setMsg("<span class='hl'>"+name+"</span> يختار الأتو…");
+      }else{
+        roomSeats[seat]={name:name,human:true};
+        renderRoomSeats(roomSeats);broadcastLobby();
+        roomStatus(name+" دخل للغرفة");
+      }
+      return;
+    }
+    if(seat>=0)handleIntent(seat,msg);
+  });
+  function gone(){if(seat>=0)guestLeft(seat,conn);}
+  conn.on("close",gone);
+  conn.on("error",gone);
+}
+function guestLeft(seat,conn){
+  if(guestConns[seat]!==conn)return;
+  delete guestConns[seat];
+  if(!roomStarted){
+    seatOwners[seat]=null;
+    roomSeats[seat]={name:BOT_NAMES[seat],human:false};
+    renderRoomSeats(roomSeats);broadcastLobby();
+    return;
+  }
+  if(S&&S.humans[seat]){
+    S.humans[seat]=false;
+    toast(NAMES[seat]+" خرج — البوت يكمل بلاصتو");
+    renderAll();updateRoomBar();
+    if(S.phase==="bidding"&&S.turn===seat)bidTurn(seat);
+    else if(S.phase==="trump"&&S.bidder===seat)finishBidding();
+    else if(S.phase==="play"&&S.turn===seat&&!S.busy)playTurn();
+  }
+}
+function handleIntent(seat,msg){
+  if(!S||!roomStarted)return;
+  if(msg.type==="bid"&&S.phase==="bidding"&&S.turn===seat){
+    if(msg.amount===0){
+      var sig=msg.signal==="as"&&S.hands[seat].some(function(c){return c.rank===1;})?"as":null;
+      applyBid(seat,0,sig);
+    }else if(nextBidOptions().indexOf(msg.amount)>-1)applyBid(seat,msg.amount);
+  }else if(msg.type==="trump"&&S.phase==="trump"&&S.bidder===seat
+      &&msg.suit>=0&&msg.suit<4){
+    chooseTrump(msg.suit);
+  }else if(msg.type==="play"&&S.phase==="play"&&S.turn===seat&&!S.busy&&msg.card){
+    var card=null;
+    S.hands[seat].forEach(function(c){
+      if(c.suit===msg.card.suit&&c.rank===msg.card.rank)card=c;});
+    if(card&&legalCards(S.hands[seat],S.trick,S.trump).indexOf(card)>-1)
+      playCard(seat,card);
+  }else if(msg.type==="next"&&S.phase==="roundEnd"&&modalAction){
+    var a=modalAction;hideModal();a();
+  }else if(msg.type==="newMatch"){
+    hideModal();newMatch();toast("مباراة جديدة");
+  }else if(msg.type==="leave"){
+    if(guestConns[seat])guestLeft(seat,guestConns[seat]);
+  }
+}
+function snapshotFor(seat){
+  return {type:"state",seat:seat,room:roomInfo,names:NAMES.slice(),
+    humans:S.humans.slice(),msg:lastMsgHtml,toast:toastState,modal:modalState,
+    state:{scores:S.scores,dealer:S.dealer,round:S.round,phase:S.phase,
+      highBid:S.highBid,highBidder:S.highBidder,passed:S.passed,signals:S.signals,
+      trump:S.trump,bidder:S.bidder,trick:S.trick,leader:S.leader,turn:S.turn,
+      tricksPlayed:S.tricksPlayed,roundPoints:S.roundPoints,
+      ghnaPoints:S.ghnaPoints,ghnaSuits:S.ghnaSuits,busy:S.busy,
+      collectWinner:S.collectWinner,played:S.played,voids:S.voids,
+      hands:S.hands.map(function(h,i){return i===seat?h:[];})}};
+}
+function sendSnapshot(seat){
+  var conn=guestConns[seat];
+  if(conn)try{conn.send(snapshotFor(seat));}catch(e){}
+}
+function broadcastState(){
+  if(MODE!=="host"||!roomStarted||!S)return;
+  Object.keys(guestConns).forEach(function(seat){sendSnapshot(+seat);});
+  updateRoomBar();
+}
+function broadcastLobby(){
+  if(MODE!=="host")return;
+  Object.keys(guestConns).forEach(function(seat){
+    try{guestConns[seat].send({type:"lobby",seats:roomSeats,room:roomInfo,
+      started:roomStarted});}catch(e){}
+  });
+}
+
+/* ---------- guest side ---------- */
+function sendIntent(msg){
+  if(hostConn)try{hostConn.send(msg);}catch(e){}
+}
+function cleanupPeer(){
+  clearTimeout(connectTimer);
+  if(hostConn){try{hostConn.close();}catch(e){}hostConn=null;}
+  Object.keys(guestConns).forEach(function(k){try{guestConns[k].close();}catch(e){}});
+  guestConns={};
+  if(peer){try{peer.destroy();}catch(e){}peer=null;}
+}
+function leaveRoom(){
+  if(MODE==="guest")sendIntent({type:"leave"});
+  cleanupPeer();
+  MODE="bots";LOCAL_SEAT=0;roomInfo=null;roomStarted=false;welcomed=false;
+  roomBarSig="";
+}
+function hostGone(){
+  toast("المضيف خرج — الطبلة تسدات، عاود دخل لطبلة جديدة");
+  exitToHome();
+}
+function joinAsGuest(hostPeerId,info,onFull,onFail){
+  MODE="guest";welcomed=false;roomStarted=false;
+  var settled=false;
+  peer=new Peer();
+  connectTimer=setTimeout(function(){
+    if(settled)return;settled=true;cleanupPeer();
+    onFail("الاتصال طول بزاف — عاود المحاولة");
+  },10000);
+  peer.on("open",function(){
+    var conn=peer.connect(hostPeerId,{reliable:true});
+    hostConn=conn;
+    conn.on("open",function(){
+      try{conn.send({type:"hello",name:myName});}catch(e){}
+    });
+    conn.on("data",function(msg){
+      if(!msg||typeof msg!=="object")return;
+      if(msg.type==="full"){
+        if(settled)return;settled=true;cleanupPeer();onFull();return;
+      }
+      settled=true;clearTimeout(connectTimer);
+      handleGuestData(msg);
+    });
+    conn.on("close",function(){
+      if(welcomed&&roomStarted)hostGone();
+      else if(!settled){settled=true;cleanupPeer();onFail("الاتصال تقطع — عاود المحاولة");}
+    });
+    conn.on("error",function(){
+      if(!settled){settled=true;cleanupPeer();onFail("الاتصال تقطع — عاود المحاولة");}
+    });
+  });
+  peer.on("error",function(err){
+    if(settled)return;settled=true;cleanupPeer();
+    if(err&&err.type==="peer-unavailable")
+      onFail("ما لقيناش هاد الغرفة — تأكد من الكود أو المضيف خرج");
+    else onFail("مشكل في الاتصال — تأكد من الإنترنت وعاود");
+  });
+}
+/* A host is just another player's browser: never trust its data.
+   Names are stripped of markup, messages keep only the game's own
+   <span class='hl'>/<b> emphasis, and the state is range-checked. */
+function escHtml(t){
+  return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function sanitizeMsg(html){
+  return escHtml(html)
+    .replace(/&lt;span class=(?:'|&quot;)hl(?:'|&quot;)&gt;/g,"<span class='hl'>")
+    .replace(/&lt;\/span&gt;/g,"</span>")
+    .replace(/&lt;b&gt;/g,"<b>").replace(/&lt;\/b&gt;/g,"</b>");
+}
+function validCard(c){
+  return c&&typeof c==="object"&&c.suit>=0&&c.suit<4&&RANKS.indexOf(c.rank)>-1;
+}
+function sanitizeSnapshot(msg){
+  if(!msg||typeof msg!=="object"||!msg.state)return false;
+  var st=msg.state;
+  if(["bidding","trump","play","roundEnd"].indexOf(st.phase)<0)return false;
+  if(!Array.isArray(msg.names)||msg.names.length!==4)return false;
+  msg.names=msg.names.map(function(n){return cleanName(n)||"لاعب";});
+  if(!Array.isArray(msg.humans)||msg.humans.length!==4)return false;
+  msg.humans=msg.humans.map(Boolean);
+  if(!(msg.seat>=0&&msg.seat<4))return false;
+  if(!Array.isArray(st.hands)||st.hands.length!==4)return false;
+  for(var i=0;i<4;i++){
+    if(!Array.isArray(st.hands[i])||!st.hands[i].every(validCard))return false;
+  }
+  if(!Array.isArray(st.trick)||st.trick.length>4)return false;
+  if(!st.trick.every(function(t){
+    return t&&t.player>=0&&t.player<4&&validCard(t.card);}))return false;
+  ["scores","roundPoints"].forEach(function(k){
+    st[k]=Array.isArray(st[k])?st[k].slice(0,2).map(function(v){return +v||0;}):[0,0];
+  });
+  st.highBid=+st.highBid||0;st.ghnaPoints=+st.ghnaPoints||0;
+  st.trump=(st.trump>=-1&&st.trump<4)?st.trump:-1;
+  st.bidder=(st.bidder>=-1&&st.bidder<4)?st.bidder:-1;
+  st.highBidder=(st.highBidder>=-1&&st.highBidder<4)?st.highBidder:-1;
+  st.turn=(st.turn>=-1&&st.turn<4)?st.turn:-1;
+  st.passed=Array.isArray(st.passed)?st.passed.slice(0,4).map(Boolean)
+    :[false,false,false,false];
+  st.signals=Array.isArray(st.signals)?st.signals.slice(0,4).map(function(x){
+    return x==="as"?"as":null;}):[null,null,null,null];
+  st.ghnaSuits=(st.ghnaSuits&&typeof st.ghnaSuits==="object")?st.ghnaSuits:{};
+  st.played=Array.isArray(st.played)?st.played.filter(function(t){
+    return t&&t.player>=0&&t.player<4&&validCard(t.card);}):[];
+  st.voids=[[false,false,false,false],[false,false,false,false],
+    [false,false,false,false],[false,false,false,false]];
+  st.busy=!!st.busy;
+  st.collectWinner=(st.collectWinner>=-1&&st.collectWinner<4)?st.collectWinner:-1;
+  if(msg.room&&typeof msg.room==="object"){
+    msg.room={kind:msg.room.kind==="private"?"private":"public",
+      table:Math.min(20,Math.max(1,+msg.room.table||1)),
+      code:String(msg.room.code||"").replace(/[^A-Za-z0-9]/g,"").slice(0,6).toUpperCase()};
+  }else msg.room=null;
+  msg.msg=sanitizeMsg(msg.msg||"");
+  if(msg.toast)msg.toast={text:String(msg.toast.text||"").slice(0,120),
+    seq:+msg.toast.seq||0};
+  if(msg.modal)msg.modal={title:String(msg.modal.title||"").slice(0,160),
+    lines:String(msg.modal.lines||"").slice(0,300),
+    btn:String(msg.modal.btn||"").slice(0,60)};
+  return true;
+}
+function handleGuestData(msg){
+  if(msg.type==="welcome"){
+    if(!(msg.seat>=0&&msg.seat<4))return;
+    welcomed=true;LOCAL_SEAT=msg.seat;
+    roomInfo=(msg.room&&typeof msg.room==="object")
+      ?{kind:msg.room.kind==="private"?"private":"public",
+        table:Math.min(20,Math.max(1,+msg.room.table||1)),
+        code:String(msg.room.code||"").replace(/[^A-Za-z0-9]/g,"").slice(0,6).toUpperCase()}
+      :null;
+    if(!msg.started){
+      $("lobbyModal").classList.remove("on");
+      showRoomModal(false);
+      roomStatus("دخلتي للغرفة — كنتسناو المضيف يبدا");
+    }
+  }else if(msg.type==="lobby"){
+    if(!Array.isArray(msg.seats)||msg.seats.length!==4)return;
+    var seats=msg.seats.map(function(x){
+      return {name:cleanName(x&&x.name)||"لاعب",human:!!(x&&x.human)};});
+    if(!roomStarted&&!msg.started){
+      renderRoomSeats(seats);
+      if(!$("roomModal").classList.contains("on"))showRoomModal(false);
+    }
+  }else if(msg.type==="state"){
+    if(sanitizeSnapshot(msg))applySnapshot(msg);
+  }
+}
+function applySnapshot(msg){
+  MODE="guest";LOCAL_SEAT=msg.seat;roomInfo=msg.room;roomStarted=true;welcomed=true;
+  NAMES=msg.names.slice();
+  S=msg.state;S.humans=msg.humans.slice();
+  $("lobbyModal").classList.remove("on");
+  $("roomModal").classList.remove("on");
+  if(!$("game").classList.contains("on"))showGameScreen();
+  updateRoomBar();
+  renderAll();
+  if(S.collectWinner>=0&&S.trick.length===4)
+    $("trick").className="trick collect to-"+dispSeat(S.collectWinner);
+  /* panels + prompt are derived locally for this seat */
+  if(S.phase==="bidding"&&S.turn===LOCAL_SEAT){
+    showBidPanel();
+    setMsg(S.highBid?("أعلى مزايدة <span class='hl'>"+S.highBid+"</span> من "+NAMES[S.highBidder]+" — زايد أو باس"):"دورك: افتح المزايدة من 70 أو قل باس");
+  }else if(S.phase==="trump"&&S.bidder===LOCAL_SEAT){
+    showTrumpPanel();
+    setMsg("ربحت المزايدة بـ<span class='hl'>"+S.highBid+"</span> — اختر الأتو");
+  }else{
+    hidePanels();
+    if(S.phase==="play"&&S.turn===LOCAL_SEAT&&!S.busy)
+      setMsg(S.trick.length===0?"دورك — العب ورقة":"دورك — اختر ورقة (المضاءة مسموحة)");
+    else setMsg(msg.msg||"");
+  }
+  if(msg.toast&&msg.toast.seq>lastToastSeq){
+    lastToastSeq=msg.toast.seq;showToast(msg.toast.text);
+  }
+  if(msg.modal){
+    $("modalTitle").textContent=msg.modal.title;
+    $("modalLines").textContent=msg.modal.lines;
+    $("modalBtn").textContent=msg.modal.btn;
+    modalState=msg.modal;
+    $("modal").classList.add("on");
+  }else{
+    modalState=null;
+    $("modal").classList.remove("on");
+  }
+}
+
+/* ---------- public tables: claim or join, auto-open next ---------- */
+function joinPublic(n){
+  if(!myName&&!getName())return;
+  if(n>20){lobbyStatus("الطبلات كلهم عامرين دابا — عاود بعد شوية");return;}
+  if(typeof Peer==="undefined"){
+    lobbyStatus("الاتصال الأونلاين ما تحملش — تأكد من الإنترنت وعاود");return;}
+  lobbyStatus("كنتصل بالطبلة "+n+"…");
+  var claimed=false;
+  peer=new Peer(publicId(n));
+  peer.on("open",function(){
+    claimed=true;
+    hostSetup({kind:"public",table:n});
+    startHostGame();
+    toast("الطبلة العامة "+n+" — اللي دخل ياخد بلاصة بوت");
+  });
+  peer.on("error",function(err){
+    if(claimed)return;
+    if(err&&err.type==="unavailable-id"){
+      /* a host already runs this table: join it, or move on if full */
+      cleanupPeer();
+      joinAsGuest(publicId(n),{kind:"public",table:n},
+        function(){
+          lobbyStatus("الطبلة "+n+" عامرة — كنفتح ليك الطبلة "+(n+1)+"…");
+          joinPublic(n+1);
+        },
+        function(){
+          /* host id taken but unreachable: open the next table */
+          joinPublic(n+1);
+        });
+    }else{
+      cleanupPeer();
+      lobbyStatus("مشكل في الاتصال — تأكد من الإنترنت وعاود");
+    }
+  });
+}
+
+/* ---------- private rooms ---------- */
+function makeCode(){
+  var chars="ABCDEFGHJKMNPQRSTUVWXYZ23456789",code="";
+  for(var i=0;i<6;i++)code+=chars[Math.floor(Math.random()*chars.length)];
+  return code;
+}
+function createPrivate(tries){
+  if(!myName&&!getName())return;
+  if(typeof Peer==="undefined"){
+    lobbyStatus("الاتصال الأونلاين ما تحملش — تأكد من الإنترنت وعاود");return;}
+  tries=tries||0;
+  var code=makeCode(),claimed=false;
+  lobbyStatus("كننشئ الغرفة…");
+  peer=new Peer(roomPeerId(code));
+  peer.on("open",function(){
+    claimed=true;
+    hostSetup({kind:"private",code:code});
+    $("lobbyModal").classList.remove("on");
+    renderRoomSeats(roomSeats);
+    showRoomModal(true);
+    roomStatus("الغرفة واجدة — شارك الكود "+code+" مع صحابك");
+    if(soundOn)startBgMusic();
+  });
+  peer.on("error",function(err){
+    if(claimed)return;
+    cleanupPeer();
+    if(err&&err.type==="unavailable-id"&&tries<5)createPrivate(tries+1);
+    else lobbyStatus("مشكل في الاتصال — تأكد من الإنترنت وعاود");
+  });
+}
+function joinPrivate(code){
+  if(!myName&&!getName())return;
+  if(typeof Peer==="undefined"){
+    lobbyStatus("الاتصال الأونلاين ما تحملش — تأكد من الإنترنت وعاود");return;}
+  lobbyStatus("كنتصل بالغرفة "+code+"…");
+  joinAsGuest(roomPeerId(code),{kind:"private",code:code},
+    function(){lobbyStatus("هاد الغرفة عامرة بـ4 لاعبين — جرب الطبلات العامة");},
+    function(m){lobbyStatus(m);});
+}
+
+/* ---------- lobby wiring ---------- */
+function openLobby(){
+  if(myName)$("playerName").value=myName;
+  lobbyStatus("");
+  $("lobbyModal").classList.add("on");
+  if(soundOn)startBgMusic();
+}
+$("publicBtn").addEventListener("click",openLobby);
+$("privateBtn").addEventListener("click",openLobby);
+$("lobbyClose").addEventListener("click",function(){
+  $("lobbyModal").classList.remove("on");});
+$("table1Btn").addEventListener("click",function(){if(getName())joinPublic(1);});
+$("table2Btn").addEventListener("click",function(){if(getName())joinPublic(2);});
+$("createRoomBtn").addEventListener("click",function(){if(getName())createPrivate();});
+$("joinRoomBtn").addEventListener("click",function(){
+  if(!getName())return;
+  var code=$("joinCode").value.replace(/[^A-Za-z0-9]/g,"").toUpperCase();
+  if(code.length<4){lobbyStatus("دخل الكود ديال الغرفة (6 حروف)");$("joinCode").focus();return;}
+  joinPrivate(code);
+});
+$("startRoomBtn").addEventListener("click",function(){
+  if(MODE==="host"&&!roomStarted)startHostGame();
+});
+$("roomLeaveBtn").addEventListener("click",exitToHome);
+$("copyLinkBtn").addEventListener("click",function(){
+  copyText(shareLink(),"تنسخ الرابط — صيفطو لصحابك");});
+$("copyCodeBtn").addEventListener("click",function(){
+  if(roomInfo&&roomInfo.code)copyText(roomInfo.code,"تنسخ الكود");});
+$("roomBarCopy").addEventListener("click",function(){
+  copyText(shareLink(),"تنسخ رابط الغرفة");});
+/* invite link: ?room=CODE opens the lobby with the code filled in */
+(function(){
+  try{
+    var q=new URLSearchParams(location.search);
+    var code=(q.get("room")||"").replace(/[^A-Za-z0-9]/g,"").toUpperCase();
+    if(code){
+      $("joinCode").value=code;
+      openLobby();
+      lobbyStatus("عندك دعوة لغرفة "+code+" — دخل اسمك واضغط دخول");
+      $("playerName").focus();
+    }
+  }catch(e){}
+})();
+</script>
+
 </body>
 </html>
