@@ -66,19 +66,36 @@ h1,h2,h3{margin:0}
 .suit-item{text-align:center;font-weight:600}
 .suit-item svg{width:44px;height:44px;display:block;margin:0 auto .2rem}
 footer{text-align:center;padding:1.6rem 1rem 2.4rem;color:#b7a67f;font-size:.9rem;line-height:1.9}
+.lang-toggle{display:flex;gap:.45rem;justify-content:center;margin:.2rem 0 1rem}
+.lang-btn{background:transparent;border:1px solid var(--line);color:#e9dcc2;border-radius:999px;
+  padding:.4rem 1.5rem;font-weight:700;font-size:.98rem;transition:all .15s}
+.lang-btn.on{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2b1f08;border-color:var(--gold)}
+.rules-panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;
+  padding:1.3rem 1.4rem;margin-top:1.1rem;line-height:1.95;font-size:1rem;text-align:right}
+.rules-panel[dir="ltr"]{text-align:left}
+.rules-panel h3{font-family:"Aref Ruqaa",serif;font-size:clamp(1.35rem,4vw,1.8rem);color:var(--gold2);text-align:center;margin-bottom:.5rem}
+.rules-panel[dir="ltr"] h3{font-family:inherit;font-weight:700}
+.rules-panel .intro{text-align:center;color:#e9dcc2;margin:0 auto 1rem;max-width:640px}
+.rule-item{border-top:1px dashed rgba(198,161,91,.3);padding:.85rem 0 .35rem}
+.rule-item h4{margin:0 0 .3rem;color:var(--gold2);font-size:1.08rem}
+.rule-item p{margin:0 0 .5rem;color:#f0e6cf}
+.rule-item ul{margin:.2rem 0 .6rem;padding-inline-start:1.3rem;color:#f0e6cf}
+.rule-item li{margin-bottom:.25rem}
+.pts-chips{display:flex;flex-wrap:wrap;gap:.45rem;margin:.3rem 0 .7rem;padding:0;list-style:none}
+.pts-chips li{background:rgba(198,161,91,.14);border:1px solid rgba(198,161,91,.45);border-radius:999px;padding:.15rem .85rem;font-weight:600;margin:0}
 /* ---------- CARDS ---------- */
-.pcard{position:relative;width:76px;aspect-ratio:5/7;background:linear-gradient(160deg,#fdf8ec,var(--ivory) 60%,#e9dcbf);
-  border-radius:9px;border:1px solid #b99b5f;box-shadow:0 4px 12px rgba(0,0,0,.45),inset 0 0 0 3px #fdf8ec,inset 0 0 0 4px rgba(198,161,91,.65);
-  color:var(--ink);direction:ltr;flex:none;user-select:none}
-.pcard .corner{position:absolute;top:3px;left:5px;text-align:center;line-height:1;font-weight:700}
-.pcard .corner .rk{font-size:1.02rem;display:block}
-.pcard .corner svg{width:15px;height:15px;display:block;margin:1px auto 0}
-.pcard .corner.br{top:auto;left:auto;bottom:3px;right:5px;transform:rotate(180deg)}
-.pcard .pip{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:10px 4px 16px}
-.pcard .pip svg{width:52%;height:auto}
-.pcard .face-label{font-size:.72rem;font-weight:700;letter-spacing:.02em}
-.pcard .face-glyph{font-size:1.7rem;line-height:1}
-.pcard .pts{position:absolute;top:3px;right:4px;font-size:.66rem;font-weight:700;color:#7a5c1e;background:rgba(198,161,91,.35);border:1px solid rgba(168,127,45,.6);border-radius:99px;min-width:17px;height:17px;display:flex;align-items:center;justify-content:center;padding:0 .2rem}
+.pcard{position:relative;width:76px;aspect-ratio:5/7;background:#fff;
+  border-radius:8px;border:1.5px solid #1c1c1c;box-shadow:0 4px 12px rgba(0,0,0,.5);
+  color:#111;direction:ltr;flex:none;user-select:none;overflow:hidden}
+.pcard .frame{position:absolute;inset:3.5px;border:1px solid rgba(20,20,20,.8);border-radius:5px;pointer-events:none;z-index:3}
+.pcard .corner{position:absolute;top:1.5px;left:3.5px;z-index:4;font-family:Georgia,'Times New Roman',serif;
+  font-weight:700;font-size:1.04rem;line-height:1.05;color:#111;background:#fff;padding:0 1.5px}
+.pcard .corner.br{top:auto;left:auto;bottom:1.5px;right:3.5px;transform:rotate(180deg)}
+.pcard .card-art{position:absolute;inset:0}
+.pcard .pip-item{position:absolute;transform:translate(-50%,-50%)}
+.pcard .pip-item svg{display:block;width:100%;height:auto}
+.pcard .face-art{position:absolute;inset:0}
+.pcard .face-art svg{display:block;width:100%;height:100%}
 .pcard.back{background:linear-gradient(160deg,#175c47,var(--green) 55%,#0c2d25);border-color:var(--gold)}
 .pcard.back .back-art{position:absolute;inset:6px;border:1px solid rgba(198,161,91,.7);border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--gold)}
 .pcard.back .back-art svg{width:62%}
@@ -170,7 +187,7 @@ footer{text-align:center;padding:1.6rem 1rem 2.4rem;color:#b7a67f;font-size:.9re
   .seat-right{right:-2px}.seat-left{left:-2px}
   .trick .slot{width:54px}.trick .slot .pcard{width:54px}
   .slot-1{right:13%}.slot-3{left:13%}
-  .hero-cards .pcard{width:62px}
+  .hero-cards{gap:.45rem}.hero-cards .pcard{width:54px}
   .score .big{font-size:1.25rem}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -187,83 +204,183 @@ footer{text-align:center;padding:1.6rem 1rem 2.4rem;color:#b7a67f;font-size:.9re
         <path d="M50 20 L57 43 L80 50 L57 57 L50 80 L43 57 L20 50 L43 43 Z" opacity=".65"/>
         <circle cx="50" cy="50" r="8" fill="currentColor" stroke="none"/>
       </svg>
-      <h1>عيش أجواء <span class="gold">التوتي المغربي</span></h1>
-      <p class="sub">اللعبة المغربية الأصيلة… دابا أونلاين</p>
-      <button class="cta" id="playBtn">العب الآن</button>
-      <span class="cta-note">أنت وشريكك ضد خصمين — طاولة رباعية، أول فريق يوصل 600 يربح</span>
+      <div class="lang-toggle" role="group" aria-label="اللغة / Langue">
+        <button class="lang-btn on" data-lang="ar">العربية</button>
+        <button class="lang-btn" data-lang="fr">Français</button>
+      </div>
+      <h1 data-fr-html="Vivez l'ambiance du <span class='gold'>Touti marocain</span>">عيش أجواء <span class="gold">التوتي المغربي</span></h1>
+      <p class="sub" data-fr="Le jeu marocain authentique… maintenant en ligne">اللعبة المغربية الأصيلة… دابا أونلاين</p>
+      <button class="cta" id="playBtn" data-fr="Jouer maintenant">العب الآن</button>
+      <span class="cta-note" data-fr="Vous et votre partenaire contre deux adversaires — table à quatre, première équipe à 600 gagne">أنت وشريكك ضد خصمين — طاولة رباعية، أول فريق يوصل 600 يربح</span>
       <div class="hero-cards" id="heroCards" aria-hidden="true"></div>
     </div>
   </header>
 
   <section class="section">
-    <h2>أطوار اللعب</h2>
+    <h2 data-fr="Modes de jeu">أطوار اللعب</h2>
     <div class="modes">
       <div class="mode">
-        <div class="ic">🂡</div><h3>ضد الروبوتات</h3>
-        <p>العب مباشرة: أنت وشريكك ضد خصمين، بالمزايدة والغنا والقوانين الأصلية.</p>
-        <button id="playBtn2">ابدأ اللعب</button>
+        <div class="ic">🂡</div><h3 data-fr="Contre les robots">ضد الروبوتات</h3>
+        <p data-fr="Jouez immédiatement : vous et votre partenaire contre deux adversaires, avec enchères, Ghna et règles authentiques.">العب مباشرة: أنت وشريكك ضد خصمين، بالمزايدة والغنا والقوانين الأصلية.</p>
+        <button id="playBtn2" data-fr="Commencer">ابدأ اللعب</button>
       </div>
       <div class="mode soon">
-        <div class="ic">👥</div><h3>مع الأصدقاء</h3>
-        <p>غرف خاصة برابط تشاركه في واتساب، أربعة لاعبين حقيقيين.</p>
-        <span class="badge">قريباً — النسخة الثانية</span><br><br>
-        <button disabled>قريباً</button>
+        <div class="ic">👥</div><h3 data-fr="Avec des amis">مع الأصدقاء</h3>
+        <p data-fr="Salons privés avec un lien à partager sur WhatsApp, quatre vrais joueurs.">غرف خاصة برابط تشاركه في واتساب، أربعة لاعبين حقيقيين.</p>
+        <span class="badge" data-fr="Bientôt — version 2">قريباً — النسخة الثانية</span><br><br>
+        <button disabled data-fr="Bientôt">قريباً</button>
       </div>
       <div class="mode soon">
-        <div class="ic">🌍</div><h3>أونلاين مع لاعبين</h3>
-        <p>طاولات عامة وتصنيف للاعبين من المغرب والعالم.</p>
-        <span class="badge">قريباً — النسخة الثانية</span><br><br>
-        <button disabled>قريباً</button>
+        <div class="ic">🌍</div><h3 data-fr="En ligne avec des joueurs">أونلاين مع لاعبين</h3>
+        <p data-fr="Tables publiques et classement de joueurs du Maroc et du monde entier.">طاولات عامة وتصنيف للاعبين من المغرب والعالم.</p>
+        <span class="badge" data-fr="Bientôt — version 2">قريباً — النسخة الثانية</span><br><br>
+        <button disabled data-fr="Bientôt">قريباً</button>
       </div>
       <div class="mode soon">
-        <div class="ic">🏆</div><h3>التصنيف والإنجازات</h3>
-        <p>أفضل اللاعبين، تحديات يومية وأسبوعية، وملفات اللاعبين.</p>
-        <span class="badge">قريباً</span><br><br>
-        <button disabled>قريباً</button>
+        <div class="ic">🏆</div><h3 data-fr="Classement et succès">التصنيف والإنجازات</h3>
+        <p data-fr="Meilleurs joueurs, défis quotidiens et hebdomadaires, profils de joueurs.">أفضل اللاعبين، تحديات يومية وأسبوعية، وملفات اللاعبين.</p>
+        <span class="badge" data-fr="Bientôt">قريباً</span><br><br>
+        <button disabled data-fr="Bientôt">قريباً</button>
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <h2>كيفاش تلعب؟</h2>
+  <section class="section" id="rules">
+    <h2 data-fr="Comment jouer ?">كيفاش تلعب؟</h2>
+    <div class="lang-toggle" role="group" aria-label="اللغة / Langue">
+      <button class="lang-btn on" data-lang="ar">العربية</button>
+      <button class="lang-btn" data-lang="fr">Français</button>
+    </div>
     <div class="suits-row" id="suitsRow"></div>
-    <div class="rules-grid" style="margin-top:1.1rem">
-      <div class="rule"><h3>الورق والفرق</h3>
-        40 ورقة إسبانية: <b>ذهب، كؤوس، سيوف، عصي</b>. أربعة لاعبين في فريقين، الشريك قدامك، وكل واحد عندو <b>10 ورقات</b>.</div>
-      <div class="rule"><h3>المزايدة (الشرا)</h3>
-        زايد من <b>70 حتى 230</b> أو قل «باس». صاحب أعلى مزايدة يختار <b>الترونفو</b> (اللون الرابح)، وفريقو خاصو يجمع نقاط المزايدة على الأقل.</div>
-      <div class="rule"><h3>اللعب</h3>
-        خاصك تتبع لون الورقة الأولى وتغلبها إذا قدرت. ما عندكش اللون؟ العب <b>ترونفو</b>. أعلى ترونفو يربح الدورة، وإلا أعلى ورقة من اللون الأول. قوة الورق: <b>1 ثم 3 ثم الملك ثم الحصان ثم الصوطة</b> ثم 7 حتى 2.</div>
-      <div class="rule"><h3>الغنا</h3>
-        الملك + الحصان من نفس اللون عند فريق المزايد: <b>40 نقطة</b> إذا كان ترونفو، <b>20</b> للون آخر. تُعلن بعد ربح دورة، وحدة في كل دورة. مزايدة 80 تسمح بغنا 20 وحدة، 90 حتى 40، و100 فما فوق كل الغنات.</div>
-      <div class="rule"><h3>النقاط</h3>
-        <table class="pts-table">
-          <tr><td>الآس (1)</td><td>11</td></tr>
-          <tr><td>الثلاثة (3)</td><td>10</td></tr>
-          <tr><td>الملك (12)</td><td>4</td></tr>
-          <tr><td>الحصان (11)</td><td>3</td></tr>
-          <tr><td>الصوطة (10)</td><td>2</td></tr>
-          <tr><td>آخر دورة (القاعة)</td><td>+10</td></tr>
-        </table>
+
+    <div class="rules-panel" id="rulesAr" dir="rtl" lang="ar">
+      <h3>كيفاش تلعب التوتي المغربية؟ 🃏</h3>
+      <p class="intro">التوتي لعبة ورق مغربية كتتلعب بـ4 لاعبين، مقسمين لجوج فرق، كل فريق فيه جوج لاعبين، والشريك ديالك كيكون مقابل ليك.</p>
+
+      <div class="rule-item">
+        <h4>1. توزيع الورق</h4>
+        <p>كنلعبو بـ40 ورقة. كل لاعب كياخذ 10 ورقات. الأوراق فيها 4 ألوان: الذهب، الكوبا، السيف والعصي.</p>
       </div>
-      <div class="rule"><h3>الربح</h3>
-        إذا جمع فريق المزايد نقاط المزايدة أو أكثر، ياخذ <b>قيمة المزايدة</b>. إذا فشل، الخصوم ياخذوها. أول فريق يوصل <b>600 نقطة</b> يربح المباراة.</div>
+      <div class="rule-item">
+        <h4>2. الشرا (المزايدة)</h4>
+        <p>الشرا كيبدا من 70 نقطة. كل لاعب يقدر يزيد على آخر شرا أو يقول Pass. اللي ربح الشرا هو اللي كيختار الأتو.</p>
+      </div>
+      <div class="rule-item">
+        <h4>3. الأتو</h4>
+        <p>الأتو هو اللون اللي كيكون أقوى من باقي الألوان. حتى الورقة الصغيرة ديالو تقدر تربح ورقة كبيرة من لون آخر.</p>
+      </div>
+      <div class="rule-item">
+        <h4>4. كيفاش كيتلعب؟</h4>
+        <ul>
+          <li>كل لاعب كيلعب ورقة فالدور ديالو.</li>
+          <li>خاصك تتبع نفس اللون اللي بدا به اللعب إلا كان عندك.</li>
+          <li>إلا كانت عندك ورقة أقوى من الورقة الرابحة، خاصك تطلع بها.</li>
+          <li>إلا ما كانش عندك نفس اللون، خاصك تقطع بالأتو إلا كان عندك.</li>
+          <li>إلا ما عندك لا نفس اللون لا الأتو، تقدر تلعب أي ورقة.</li>
+          <li>اللي ربح الدورة كيبدا الدورة اللي من بعدها.</li>
+        </ul>
+      </div>
+      <div class="rule-item">
+        <h4>5. الغنا (Ghna)</h4>
+        <p>إلا كان عندك الري والكابال من نفس اللون، تقدر تعلن الغنا بشروطه:</p>
+        <ul class="pts-chips">
+          <li>غنا عادي: 20 نقطة</li>
+          <li>غنا الأتو: 40 نقطة</li>
+        </ul>
+      </div>
+      <div class="rule-item">
+        <h4>6. حساب النقاط</h4>
+        <ul class="pts-chips">
+          <li>الآس: 11 نقطة</li>
+          <li>الثلاثة: 10 نقاط</li>
+          <li>الري: 4 نقاط</li>
+          <li>الكابال: 3 نقاط</li>
+          <li>الصوطا: نقطتين</li>
+          <li>باقي الأوراق: 0 نقطة</li>
+        </ul>
+        <p>آخر دورة كتزيد 10 نقاط للفريق اللي ربحها.</p>
+      </div>
+      <div class="rule-item">
+        <h4>7. شكون كيربح الشرا؟</h4>
+        <p>الفريق اللي ربح الشرا خاصو يجمع على الأقل النقاط اللي شرى بها. إلا حقق الشرا، كيتزاد ليه مبلغ الشرا فالنقاط ديالو. إلا ما حققوش، كيتزاد مبلغ الشرا للفريق المنافس.</p>
+      </div>
+      <div class="rule-item">
+        <h4>8. شكون كيربح المباراة؟</h4>
+        <p>اللعب كيبقى مستمر حتى يوصل شي فريق لـ600 نقطة أو يفوتها. جمع مع شريكك، خطط مزيان، وربح التحدي!</p>
+      </div>
+    </div>
+
+    <div class="rules-panel" id="rulesFr" dir="ltr" lang="fr" hidden>
+      <h3>Comment jouer au Touti marocain ? 🃏</h3>
+      <p class="intro">Le Touti est un jeu de cartes marocain qui se joue à 4 joueurs, répartis en deux équipes de deux joueurs chacune, et votre partenaire est assis en face de vous.</p>
+
+      <div class="rule-item">
+        <h4>1. Distribution des cartes</h4>
+        <p>On joue avec 40 cartes. Chaque joueur reçoit 10 cartes. Les cartes comportent 4 couleurs : l'Or (Oros), la Coupe (Copas), l'Épée (Espadas) et le Bâton (Bastos).</p>
+      </div>
+      <div class="rule-item">
+        <h4>2. Les enchères (Chra)</h4>
+        <p>Les enchères commencent à 70 points. Chaque joueur peut surenchérir sur la dernière enchère ou dire « Pass ». Celui qui remporte les enchères choisit l'atout.</p>
+      </div>
+      <div class="rule-item">
+        <h4>3. L'atout</h4>
+        <p>L'atout est la couleur plus forte que toutes les autres. Même sa plus petite carte peut battre une grande carte d'une autre couleur.</p>
+      </div>
+      <div class="rule-item">
+        <h4>4. Comment joue-t-on ?</h4>
+        <ul>
+          <li>Chaque joueur joue une carte à son tour.</li>
+          <li>Vous devez suivre la couleur entamée si vous en avez.</li>
+          <li>Si vous avez une carte plus forte que la carte gagnante, vous devez la jouer.</li>
+          <li>Si vous n'avez pas la couleur entamée, vous devez couper avec l'atout si vous en avez.</li>
+          <li>Si vous n'avez ni la couleur entamée ni l'atout, vous pouvez jouer n'importe quelle carte.</li>
+          <li>Celui qui remporte le pli entame le pli suivant.</li>
+        </ul>
+      </div>
+      <div class="rule-item">
+        <h4>5. La Ghna</h4>
+        <p>Si vous avez le Roi (Rey) et le Cavalier (Caballo) de la même couleur, vous pouvez annoncer la Ghna selon ses conditions :</p>
+        <ul class="pts-chips">
+          <li>Ghna ordinaire : 20 points</li>
+          <li>Ghna d'atout : 40 points</li>
+        </ul>
+      </div>
+      <div class="rule-item">
+        <h4>6. Calcul des points</h4>
+        <ul class="pts-chips">
+          <li>L'As : 11 points</li>
+          <li>Le Trois : 10 points</li>
+          <li>Le Roi : 4 points</li>
+          <li>Le Cavalier : 3 points</li>
+          <li>Le Valet (Sota) : 2 points</li>
+          <li>Les autres cartes : 0 point</li>
+        </ul>
+        <p>Le dernier pli ajoute 10 points à l'équipe qui le remporte.</p>
+      </div>
+      <div class="rule-item">
+        <h4>7. Qui remporte les enchères ?</h4>
+        <p>L'équipe qui a remporté les enchères doit marquer au moins le nombre de points de son enchère. Si elle y parvient, le montant de l'enchère est ajouté à son score. Sinon, le montant de l'enchère est ajouté à l'équipe adverse.</p>
+      </div>
+      <div class="rule-item">
+        <h4>8. Qui remporte la partie ?</h4>
+        <p>Le jeu continue jusqu'à ce qu'une équipe atteigne ou dépasse 600 points. Faites équipe avec votre partenaire, planifiez bien et remportez le défi !</p>
+      </div>
     </div>
   </section>
-  <footer>التوتي المغربي — لعبة الورق الأصيلة بروح مغربية<br>النسخة الأولى: اللعب ضد الروبوتات · الغرف الأونلاين جاية في النسخة الثانية</footer>
+  <footer data-fr-html="Le Touti marocain — le jeu de cartes authentique, esprit marocain<br>Version 1 : jeu contre les robots · les salons en ligne arrivent dans la version 2">التوتي المغربي — لعبة الورق الأصيلة بروح مغربية<br>النسخة الأولى: اللعب ضد الروبوتات · الغرف الأونلاين جاية في النسخة الثانية</footer>
 </div>
 
 <!-- ============ GAME ============ -->
 <div id="game" aria-label="طاولة التوتي">
   <div class="topbar">
-    <button class="icon-btn" id="exitBtn">✕ خروج</button>
-    <div class="title">التوتي المغربي</div>
+    <button class="icon-btn" id="exitBtn" data-fr="✕ Quitter">✕ خروج</button>
+    <div class="title" data-fr="Le Touti marocain">التوتي المغربي</div>
     <button class="icon-btn" id="soundBtn" aria-label="الصوت">🔊</button>
-    <button class="icon-btn" id="newMatchBtn">مباراة جديدة</button>
+    <button class="icon-btn" id="newMatchBtn" data-fr="Nouvelle partie">مباراة جديدة</button>
   </div>
   <div class="scoreboard">
-    <div class="score us"><div><div class="who">نحن</div><div class="small" id="usRound">نقاط الجولة: 0</div></div><div class="big" id="usScore">0</div></div>
-    <div class="score them"><div><div class="who">الخصوم</div><div class="small" id="themRound">نقاط الجولة: 0</div></div><div class="big" id="themScore">0</div></div>
+    <div class="score us"><div><div class="who" data-fr="Nous">نحن</div><div class="small" id="usRound">نقاط الجولة: 0</div></div><div class="big" id="usScore">0</div></div>
+    <div class="score them"><div><div class="who" data-fr="Adversaires">الخصوم</div><div class="small" id="themRound">نقاط الجولة: 0</div></div><div class="big" id="themScore">0</div></div>
   </div>
   <div class="contract" id="contract"></div>
 
@@ -304,7 +421,7 @@ footer{text-align:center;padding:1.6rem 1rem 2.4rem;color:#b7a67f;font-size:.9re
     <div class="lines" id="modalLines"></div>
     <div style="margin-top:1.1rem;display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap">
       <button class="cta" id="modalBtn" style="font-size:1.1rem;padding:.7rem 2.2rem"></button>
-      <button class="icon-btn" id="modalExit" style="padding:.7rem 1.4rem">الخروج للرئيسية</button>
+      <button class="icon-btn" id="modalExit" style="padding:.7rem 1.4rem" data-fr="Retour à l'accueil">الخروج للرئيسية</button>
     </div>
   </div>
 </div>
@@ -327,22 +444,223 @@ var BIDS=[70,80,90,100,110,120,130,150,170,190,210,230];
 var NAMES=["أنت","يوسف","الشريك","سارة"];
 var TARGET=600;
 
+/* ---- traditional Spanish/Moroccan card art (hand-drawn SVG) ---- */
+var PIP_BOX={oros:[60,60],copas:[60,64],espadas:[40,80],bastos:[40,80]};
+var PAL={
+  oros:   {main:"#d92b2b",sec:"#1d6fb8",acc:"#f6c945"},
+  copas:  {main:"#d92b2b",sec:"#1d6fb8",acc:"#ffd23f"},
+  espadas:{main:"#1d6fb8",sec:"#d92b2b",acc:"#f6c945"},
+  bastos: {main:"#1d6fb8",sec:"#2e9e5b",acc:"#d92b2b"}
+};
+function pipInner(id){
+  if(id==="oros")return ''
+    +'<circle cx="30" cy="30" r="27.5" fill="#f6c945" stroke="#111" stroke-width="2.4"/>'
+    +'<circle cx="30" cy="30" r="22" fill="#ffd968" stroke="#111" stroke-width="1.3"/>'
+    +'<circle cx="30" cy="30" r="19" fill="none" stroke="#b97e10" stroke-width="2.6" stroke-dasharray="0.1 4.4" stroke-linecap="round"/>'
+    +'<ellipse cx="30" cy="34" rx="9" ry="10" fill="#f7d9a8" stroke="#111" stroke-width="1.2"/>'
+    +'<path d="M22.5 41 Q30 48.5 37.5 41 L35.5 46 Q30 49.5 24.5 46 Z" fill="#8a5a2b" stroke="#111" stroke-width="1"/>'
+    +'<path d="M21 27 L22.5 17.5 L26.5 22.5 L30 15.5 L33.5 22.5 L37.5 17.5 L39 27 Z" fill="#d92b2b" stroke="#111" stroke-width="1.3"/>'
+    +'<circle cx="22.5" cy="16.5" r="1.9" fill="#f6c945" stroke="#111" stroke-width=".9"/>'
+    +'<circle cx="30" cy="14.5" r="1.9" fill="#f6c945" stroke="#111" stroke-width=".9"/>'
+    +'<circle cx="37.5" cy="16.5" r="1.9" fill="#f6c945" stroke="#111" stroke-width=".9"/>'
+    +'<circle cx="26.4" cy="33" r="1.3" fill="#111"/><circle cx="33.6" cy="33" r="1.3" fill="#111"/>'
+    +'<path d="M30 34.5 L29.2 37.5 L30.8 37.5" fill="none" stroke="#111" stroke-width="1.1"/>'
+    +'<path d="M26.5 40.5 Q30 42.8 33.5 40.5" fill="none" stroke="#111" stroke-width="1.3"/>';
+  if(id==="copas")return ''
+    +'<path d="M9 10 L51 10 L45 30 Q30 40 15 30 Z" fill="#d92b2b" stroke="#111" stroke-width="2"/>'
+    +'<path d="M11.5 17.5 L48.5 17.5 L47 23.5 L13 23.5 Z" fill="#ffd23f" stroke="#111" stroke-width="1"/>'
+    +'<path d="M20 11 L21.5 31 M30 11 L30 34 M40 11 L38.5 31" stroke="#7a1010" stroke-width="1.4" fill="none"/>'
+    +'<ellipse cx="30" cy="10" rx="21" ry="5" fill="#ffd23f" stroke="#111" stroke-width="2"/>'
+    +'<ellipse cx="30" cy="10" rx="13" ry="2.6" fill="#fff3c4"/>'
+    +'<path d="M26 35 L34 35 L33 47 L27 47 Z" fill="#1d6fb8" stroke="#111" stroke-width="1.5"/>'
+    +'<ellipse cx="30" cy="41.5" rx="7.5" ry="3.6" fill="#ffd23f" stroke="#111" stroke-width="1.4"/>'
+    +'<path d="M15 59 L45 59 L38.5 48 L21.5 48 Z" fill="#1d6fb8" stroke="#111" stroke-width="1.8"/>'
+    +'<path d="M18.5 54.5 L41.5 54.5" stroke="#ffd23f" stroke-width="3.2"/>';
+  if(id==="espadas")return ''
+    +'<path d="M31.5 36 Q34 29 31.5 22" fill="none" stroke="#2e9e5b" stroke-width="1.7"/>'
+    +'<path d="M32.5 31 Q37 30 38 26 Q34 25.5 32.5 31 Z" fill="#2e9e5b" stroke="#111" stroke-width=".8"/>'
+    +'<circle cx="31.5" cy="18.5" r="4" fill="#d92b2b" stroke="#111" stroke-width="1"/>'
+    +'<circle cx="31.5" cy="18.5" r="1.5" fill="#ffd23f"/>'
+    +'<path d="M20 1 L29.5 14 L25.2 50 L14.8 50 L10.5 14 Z" fill="#1d8fd1" stroke="#111" stroke-width="1.8"/>'
+    +'<path d="M20 8 L20 48" stroke="#1d6fb8" stroke-width="1.6"/>'
+    +'<path d="M2.5 55 Q20 46.5 37.5 55 L34.5 60.5 Q20 53.5 5.5 60.5 Z" fill="#f6c945" stroke="#111" stroke-width="1.6"/>'
+    +'<rect x="16.8" y="56" width="6.4" height="14" fill="#d92b2b" stroke="#111" stroke-width="1.4"/>'
+    +'<path d="M16.8 60.5 L23.2 60.5 M16.8 65 L23.2 65" stroke="#7a1010" stroke-width="1.2"/>'
+    +'<circle cx="20" cy="74.5" r="4.6" fill="#f6c945" stroke="#111" stroke-width="1.6"/>';
+  return '' /* bastos */
+    +'<path d="M20 3 C29 3 33 12 31 24 L26.5 68 Q25.5 77 20 77 Q14.5 77 13.5 68 L9 24 C7 12 11 3 20 3 Z" fill="#1d6fb8" stroke="#111" stroke-width="2"/>'
+    +'<path d="M8.6 15.5 L31.4 15.5 L30.7 22.5 L9.3 22.5 Z" fill="#2e9e5b" stroke="#111" stroke-width="1.2"/>'
+    +'<path d="M11.2 35.5 L28.8 35.5 L28 42.5 L12 42.5 Z" fill="#ffd23f" stroke="#111" stroke-width="1.2"/>'
+    +'<path d="M12.6 55.5 L27.4 55.5 L26.8 62.5 L13.2 62.5 Z" fill="#d92b2b" stroke="#111" stroke-width="1.2"/>'
+    +'<circle cx="20" cy="9" r="3.8" fill="#d92b2b" stroke="#111" stroke-width="1.2"/>'
+    +'<circle cx="15.5" cy="29" r="1.9" fill="#ffdf5e"/><circle cx="24.5" cy="29" r="1.9" fill="#ffdf5e"/>'
+    +'<circle cx="20" cy="49" r="1.9" fill="#ffdf5e"/>'
+    +'<circle cx="16" cy="69.5" r="1.9" fill="#ffdf5e"/><circle cx="24" cy="69.5" r="1.9" fill="#ffdf5e"/>';
+}
 function suitSvg(id){
-  if(id==="oros")return '<svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="3"><circle cx="30" cy="30" r="17" fill="rgba(198,161,91,.35)"/><circle cx="30" cy="30" r="9"/><path d="M30 4v8M30 48v8M4 30h8M48 30h8M12 12l6 6M42 42l6 6M48 12l-6 6M18 42l-6 6"/></svg>';
-  if(id==="copas")return '<svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="3"><path d="M16 8h28c0 14-5 22-14 22S16 22 16 8Z" fill="rgba(140,48,73,.18)"/><path d="M30 30v12M18 52h24M30 42c-6 0-9 4-10 10h20c-1-6-4-10-10-10Z"/><path d="M20 14h20" stroke-width="2.4"/></svg>';
-  if(id==="espadas")return '<svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="3"><path d="M44 6 20 38" stroke-width="4"/><path d="M44 6l-3 11M44 6L33 9"/><path d="M14 34l12 12M18 46l-6 8M12 52l4-4" stroke-linecap="round"/></svg>';
-  return '<svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="3"><path d="M40 8c6 2 8 8 5 14L26 46c-2 3-7 4-10 1s-2-8 1-10L36 14c1-4 2-7 4-6Z" fill="rgba(23,107,82,.18)"/><path d="M24 34l8 8M30 26l8 8" stroke-width="2.4"/></svg>';
+  var b=PIP_BOX[id];
+  return '<svg viewBox="0 0 '+b[0]+' '+b[1]+'" aria-hidden="true">'+pipInner(id)+'</svg>';
+}
+function nestedPip(id,x,y,w){
+  var b=PIP_BOX[id],h=w*b[1]/b[0];
+  return '<svg x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" viewBox="0 0 '+b[0]+' '+b[1]+'">'+pipInner(id)+'</svg>';
+}
+function flower(x,y,s){
+  return '<g transform="translate('+x+' '+y+') scale('+s+')">'
+    +'<path d="M0 14 Q2 6 0 0" fill="none" stroke="#2e9e5b" stroke-width="1.8"/>'
+    +'<path d="M1 9 Q7 8 8 4 Q3.5 3.5 1 9 Z" fill="#2e9e5b" stroke="#111" stroke-width=".7"/>'
+    +'<circle cx="0" cy="-3" r="4.4" fill="#d92b2b" stroke="#111" stroke-width="1"/>'
+    +'<circle cx="0" cy="-3" r="1.7" fill="#ffd23f"/></g>';
+}
+function groundStripes(){
+  return '<rect x="4" y="129" width="92" height="7" fill="#1d6fb8"/>'
+    +'<path d="M10 129 L16 136 M26 129 L32 136 M42 129 L48 136 M58 129 L64 136 M74 129 L80 136" stroke="#fff" stroke-width="2"/>'
+    +'<rect x="4" y="125.5" width="92" height="3.5" fill="#ffd23f" stroke="#111" stroke-width=".7"/>';
+}
+function headSvg(cx,cy,r){
+  return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="#f7cfa0" stroke="#111" stroke-width="1.5"/>'
+    +'<circle cx="'+(cx-r*.36)+'" cy="'+cy+'" r="'+(r*.13)+'" fill="#111"/>'
+    +'<circle cx="'+(cx+r*.36)+'" cy="'+cy+'" r="'+(r*.13)+'" fill="#111"/>'
+    +'<path d="M'+(cx-r*.34)+' '+(cy+r*.52)+' Q'+cx+' '+(cy+r*.78)+' '+(cx+r*.34)+' '+(cy+r*.52)+'" fill="none" stroke="#111" stroke-width="1.3"/>';
+}
+function crownSvg(cx,y,w){
+  var x=cx-w/2;
+  return '<path d="M'+x+' '+y+' L'+(x+w*.08)+' '+(y-w*.52)+' L'+(x+w*.3)+' '+(y-w*.2)+' L'+cx+' '+(y-w*.62)
+    +' L'+(x+w*.7)+' '+(y-w*.2)+' L'+(x+w*.92)+' '+(y-w*.52)+' L'+(x+w)+' '+y+' Z" fill="#f6c945" stroke="#111" stroke-width="1.5"/>'
+    +'<circle cx="'+(x+w*.08)+'" cy="'+(y-w*.56)+'" r="'+(w*.07)+'" fill="#d92b2b" stroke="#111" stroke-width=".8"/>'
+    +'<circle cx="'+cx+'" cy="'+(y-w*.66)+'" r="'+(w*.07)+'" fill="#d92b2b" stroke="#111" stroke-width=".8"/>'
+    +'<circle cx="'+(x+w*.92)+'" cy="'+(y-w*.56)+'" r="'+(w*.07)+'" fill="#d92b2b" stroke="#111" stroke-width=".8"/>'
+    +'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+(w*.16)+'" fill="#ffd968" stroke="#111" stroke-width="1.2"/>';
+}
+function capSvg(cx,y,w,main,sec){
+  var x=cx-w/2;
+  return '<path d="M'+x+' '+y+' Q'+cx+' '+(y-w*.72)+' '+(x+w)+' '+y+' Z" fill="'+main+'" stroke="#111" stroke-width="1.5"/>'
+    +'<path d="M'+cx+' '+(y-w*.6)+' Q'+(cx+w*.34)+' '+(y-w*.78)+' '+(cx+w*.52)+' '+(y-w*.4)+'" fill="none" stroke="'+sec+'" stroke-width="3"/>'
+    +'<rect x="'+(x-1.5)+'" y="'+y+'" width="'+(w+3)+'" height="'+(w*.17)+'" rx="2" fill="'+sec+'" stroke="#111" stroke-width="1.2"/>';
+}
+function aceSvg(id){
+  var inner="";
+  if(id==="oros"){
+    inner='<path d="M7 36 Q50 5 93 36 L86 51 Q50 25 14 51 Z" fill="#1d6fb8" stroke="#111" stroke-width="1.8"/>'
+      +'<path d="M7 36 L15 30 L14 51 L6 47 Z" fill="#d92b2b" stroke="#111" stroke-width="1.4"/>'
+      +'<path d="M93 36 L85 30 L86 51 L94 47 Z" fill="#d92b2b" stroke="#111" stroke-width="1.4"/>'
+      +'<circle cx="34" cy="30" r="2.2" fill="#ffdf5e"/><circle cx="50" cy="24" r="2.2" fill="#ffdf5e"/><circle cx="66" cy="30" r="2.2" fill="#ffdf5e"/>'
+      +'<path d="M7 104 Q50 135 93 104 L86 89 Q50 115 14 89 Z" fill="#1d6fb8" stroke="#111" stroke-width="1.8"/>'
+      +'<path d="M7 104 L15 110 L14 89 L6 93 Z" fill="#d92b2b" stroke="#111" stroke-width="1.4"/>'
+      +'<path d="M93 104 L85 110 L86 89 L94 93 Z" fill="#d92b2b" stroke="#111" stroke-width="1.4"/>'
+      +'<circle cx="34" cy="110" r="2.2" fill="#ffdf5e"/><circle cx="50" cy="116" r="2.2" fill="#ffdf5e"/><circle cx="66" cy="110" r="2.2" fill="#ffdf5e"/>'
+      +nestedPip(id,21,41,58);
+  }else if(id==="copas"){
+    inner=flower(16,34,1.15)+flower(84,34,1.15)+nestedPip(id,15,32,70);
+  }else{
+    inner=flower(15,44,1.2)+flower(85,44,1.2)+flower(15,96,1)+flower(85,96,1)
+      +nestedPip(id,28,26,44);
+  }
+  return '<svg viewBox="0 0 100 140" aria-hidden="true">'+inner+'</svg>';
+}
+function faceSvg(rank,id){
+  var p=PAL[id],inner=groundStripes();
+  var tall=(id==="espadas"||id==="bastos");
+  if(rank===12){ /* Rey */
+    inner+='<path d="M34 44 L66 44 L82 128 L18 128 Z" fill="'+p.main+'" stroke="#111" stroke-width="1.8"/>'
+      +'<path d="M43 46 L57 46 L63 128 L37 128 Z" fill="'+p.sec+'" stroke="#111" stroke-width="1.4"/>'
+      +'<path d="M36 46 L24 128 M64 46 L76 128" stroke="#ffd23f" stroke-width="5" fill="none"/>'
+      +'<circle cx="30.5" cy="70" r="1.9" fill="#111"/><circle cx="27.5" cy="94" r="1.9" fill="#111"/><circle cx="24.8" cy="116" r="1.9" fill="#111"/>'
+      +'<circle cx="69.5" cy="70" r="1.9" fill="#111"/><circle cx="72.5" cy="94" r="1.9" fill="#111"/><circle cx="75.2" cy="116" r="1.9" fill="#111"/>'
+      +'<circle cx="50" cy="62" r="2.2" fill="#ffd23f"/><circle cx="50" cy="80" r="2.2" fill="#ffd23f"/><circle cx="50" cy="98" r="2.2" fill="#ffd23f"/><circle cx="50" cy="116" r="2.2" fill="#ffd23f"/>'
+      +'<rect x="35" y="72" width="30" height="6" fill="#ffd23f" stroke="#111" stroke-width="1.2"/>'
+      +'<path d="M38 44 L50 56 L62 44 L58 40 L42 40 Z" fill="#fff" stroke="#111" stroke-width="1.3"/>'
+      +'<path d="M36 50 Q22 58 18 74" fill="none" stroke="'+p.main+'" stroke-width="9" stroke-linecap="round"/>'
+      +'<path d="M64 50 Q76 62 72 78" fill="none" stroke="'+p.main+'" stroke-width="9" stroke-linecap="round"/>'
+      +'<circle cx="72" cy="80" r="4.4" fill="#f7cfa0" stroke="#111" stroke-width="1.3"/>'
+      +'<path d="M40 36 Q50 52 60 36 L58 47 Q50 54 42 47 Z" fill="#6b4a2f" stroke="#111" stroke-width="1.2"/>'
+      +headSvg(50,31,10.5)
+      +crownSvg(50,22,27)
+      +(tall?nestedPip(id,3,34,25):nestedPip(id,1,36,31));
+  }else if(rank===11){ /* Caballo */
+    inner+='<path d="M84 78 Q96 92 93 114" fill="none" stroke="'+p.sec+'" stroke-width="6" stroke-linecap="round"/>'
+      +'<rect x="30" y="98" width="6.5" height="30" fill="#1d5f96" stroke="#111" stroke-width="1.3"/>'
+      +'<rect x="66" y="98" width="6.5" height="30" fill="#1d5f96" stroke="#111" stroke-width="1.3"/>'
+      +'<ellipse cx="54" cy="90" rx="33" ry="16.5" fill="#2b7bbb" stroke="#111" stroke-width="1.8"/>'
+      +'<path d="M32 80 L15 57 L26 49 L42 71 Z" fill="#2b7bbb" stroke="#111" stroke-width="1.6"/>'
+      +'<path d="M26 49 Q34 62 40 73 L33 76 Q27 62 21 53 Z" fill="'+p.sec+'" stroke="#111" stroke-width="1.1"/>'
+      +'<path d="M15 57 L4 73 Q2.5 80 9 80.5 L22 76.5 L26.5 63 Z" fill="#2b7bbb" stroke="#111" stroke-width="1.6"/>'
+      +'<path d="M17 54 L14 45 L22 50 Z" fill="#2b7bbb" stroke="#111" stroke-width="1.2"/>'
+      +'<circle cx="17" cy="63" r="1.7" fill="#111"/><circle cx="8" cy="76" r="1.3" fill="#111"/>'
+      +'<path d="M13 66 L24 60" stroke="#d92b2b" stroke-width="2.4"/>'
+      +'<rect x="43" y="98" width="6.5" height="30" fill="#2b7bbb" stroke="#111" stroke-width="1.3"/>'
+      +'<rect x="77" y="98" width="6.5" height="30" fill="#2b7bbb" stroke="#111" stroke-width="1.3"/>'
+      +'<rect x="29" y="125" width="9" height="4" fill="#111"/><rect x="42" y="125" width="9" height="4" fill="#111"/>'
+      +'<rect x="65" y="125" width="9" height="4" fill="#111"/><rect x="76" y="125" width="9" height="4" fill="#111"/>'
+      +'<path d="M42 78 L68 78 L66 94 L44 94 Z" fill="'+p.acc+'" stroke="#111" stroke-width="1.4"/>'
+      +'<path d="M58 80 Q68 92 66 106" fill="none" stroke="#ffd23f" stroke-width="8" stroke-linecap="round"/>'
+      +'<path d="M62 106 L74 108 L73 113 L61 112 Z" fill="#111"/>'
+      +'<path d="M44 46 L64 46 L66 80 L42 80 Z" fill="'+p.main+'" stroke="#111" stroke-width="1.7"/>'
+      +'<path d="M50 46 L58 46 L59 80 L49 80 Z" fill="'+p.sec+'"/>'
+      +'<rect x="43" y="66" width="22" height="5.5" fill="#ffd23f" stroke="#111" stroke-width="1.1"/>'
+      +'<path d="M46 52 Q36 58 30 66" fill="none" stroke="'+p.main+'" stroke-width="7.5" stroke-linecap="round"/>'
+      +'<path d="M62 52 Q74 48 79 40" fill="none" stroke="'+p.main+'" stroke-width="7.5" stroke-linecap="round"/>'
+      +'<circle cx="80" cy="39" r="4" fill="#f7cfa0" stroke="#111" stroke-width="1.2"/>'
+      +headSvg(54,35,10)
+      +capSvg(54,27,23,p.sec,p.main)
+      +(tall?nestedPip(id,72,2,23):nestedPip(id,68,4,29));
+  }else{ /* Sota */
+    inner+='<ellipse cx="17" cy="120" rx="11" ry="6" fill="#fff" stroke="#111" stroke-width="1.3"/>'
+      +'<circle cx="7" cy="114" r="5" fill="#fff" stroke="#111" stroke-width="1.3"/>'
+      +'<path d="M5 110 Q3 105 7 104 Q9 108 8 111 Z" fill="#d9c9a8" stroke="#111" stroke-width=".9"/>'
+      +'<circle cx="6" cy="114" r="1" fill="#111"/>'
+      +'<path d="M11 125 L11 130 M23 125 L23 130" stroke="#111" stroke-width="2"/>'
+      +'<path d="M27 117 Q33 112 32 106" fill="none" stroke="#111" stroke-width="1.8"/>'
+      +'<path d="M43 92 L41 124" stroke="#ffd23f" stroke-width="9" stroke-linecap="round"/>'
+      +'<path d="M58 92 L61 124" stroke="#d92b2b" stroke-width="9" stroke-linecap="round"/>'
+      +'<path d="M35 124 L47 124 L49 129 L34 129 Z" fill="#111"/>'
+      +'<path d="M56 124 L68 124 L71 129 L55 129 Z" fill="#111"/>'
+      +'<path d="M38 46 L63 46 L68 94 L33 94 Z" fill="'+p.main+'" stroke="#111" stroke-width="1.8"/>'
+      +'<path d="M46 46 L55 46 L57 94 L44 94 Z" fill="'+p.sec+'"/>'
+      +'<circle cx="50.5" cy="58" r="2" fill="#ffd23f"/><circle cx="50.5" cy="72" r="2" fill="#ffd23f"/><circle cx="50.5" cy="86" r="2" fill="#ffd23f"/>'
+      +'<rect x="36" y="74" width="29" height="6" fill="#ffd23f" stroke="#111" stroke-width="1.2"/>'
+      +'<path d="M39 52 Q29 66 30 82" fill="none" stroke="'+p.sec+'" stroke-width="8.5" stroke-linecap="round"/>'
+      +'<circle cx="30" cy="84" r="4.2" fill="#f7cfa0" stroke="#111" stroke-width="1.2"/>'
+      +'<path d="M62 52 Q74 44 79 34" fill="none" stroke="'+p.sec+'" stroke-width="8.5" stroke-linecap="round"/>'
+      +'<circle cx="80" cy="33" r="4.2" fill="#f7cfa0" stroke="#111" stroke-width="1.2"/>'
+      +headSvg(50,35,10.5)
+      +capSvg(50,27,24,p.main,p.acc)
+      +(tall?nestedPip(id,70,0,24):nestedPip(id,64,2,33));
+  }
+  return '<svg viewBox="0 0 100 140" aria-hidden="true">'+inner+'</svg>';
+}
+var PIP_LAYOUT={
+  2:[[50,24,0],[50,76,180]],
+  3:[[27,21,0],[50,50,0],[73,79,180]],
+  4:[[28,21,0],[72,21,0],[28,79,180],[72,79,180]],
+  5:[[28,20,0],[72,20,0],[50,50,0],[28,80,180],[72,80,180]],
+  6:[[28,18,0],[72,18,0],[28,50,0],[72,50,0],[28,82,180],[72,82,180]],
+  7:[[28,17,0],[72,17,0],[50,33,0],[28,50,0],[72,50,0],[28,83,180],[72,83,180]]
+};
+function pipLayoutHtml(rank,id){
+  var tall=(id==="espadas"||id==="bastos");
+  var base={2:47,3:41,4:37,5:35,6:33,7:31}[rank];
+  var w=tall?base*(id==="espadas"?.82:.7):base;
+  var layout=PIP_LAYOUT[rank];
+  if(tall&&rank===2){layout=[[40,50,-42],[60,50,42]];w=id==="espadas"?54:50;}
+  if(tall&&rank===3){layout=[[33,35,-38],[67,35,38],[50,69,180]];w=id==="espadas"?47:43;}
+  return '<div class="card-art">'+layout.map(function(pos,i){
+    var rot=pos[2];
+    return '<div class="pip-item" style="left:'+pos[0]+'%;top:'+pos[1]+'%;width:'+w
+      +'%;transform:translate(-50%,-50%) rotate('+rot+'deg)">'+suitSvg(id)+'</div>';
+  }).join("")+'</div>';
 }
 function cardHtml(card,extra){
-  var s=SUITS[card.suit], face=FACE_NAME[card.rank];
-  var center=face
-    ? '<div class="face-glyph">'+FACE_GLYPH[card.rank]+'</div>'+suitSvg(s.id)+'<div class="face-label">'+face+'</div>'
-    : suitSvg(s.id);
-  var pts=POINTS[card.rank]>0?'<span class="pts" title="النقاط">'+POINTS[card.rank]+'</span>':"";
+  var s=SUITS[card.suit];
+  var art=card.rank>=10
+    ? '<div class="face-art">'+faceSvg(card.rank,s.id)+'</div>'
+    : card.rank===1
+      ? '<div class="face-art">'+aceSvg(s.id)+'</div>'
+      : pipLayoutHtml(card.rank,s.id);
   return '<div class="pcard suit-'+s.id+' '+(extra||"")+'" '+(extra&&extra.indexOf("playable")>-1?'tabindex="0" role="button" aria-label="'+cardLabel(card)+'"':"")+'>'
-    +'<div class="corner"><span class="rk">'+card.rank+'</span>'+suitSvg(s.id)+'</div>'
-    +'<div class="pip">'+center+'</div>'+pts
-    +'<div class="corner br"><span class="rk">'+card.rank+'</span>'+suitSvg(s.id)+'</div></div>';
+    +art+'<div class="frame"></div>'
+    +'<div class="corner">'+card.rank+'</div>'
+    +'<div class="corner br">'+card.rank+'</div></div>';
 }
 function backHtml(extra){
   return '<div class="pcard back '+(extra||"")+'"><div class="back-art"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><path d="M50 4 L60 40 L96 50 L60 60 L50 96 L40 60 L4 50 L40 40 Z"/><circle cx="50" cy="50" r="9" fill="currentColor" stroke="none"/></svg></div></div>';
@@ -774,12 +1092,33 @@ $("soundBtn").addEventListener("click",function(){
   if(soundOn)beep(700,.07);
 });
 
+/* language toggle: rules AR/FR + main UI labels */
+function setLang(lang){
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fr]"),function(el){
+    if(!el.getAttribute("data-ar"))el.setAttribute("data-ar",el.textContent);
+    el.textContent=lang==="fr"?el.getAttribute("data-fr"):el.getAttribute("data-ar");
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fr-html]"),function(el){
+    if(!el.getAttribute("data-ar-html"))el.setAttribute("data-ar-html",el.innerHTML);
+    el.innerHTML=lang==="fr"?el.getAttribute("data-fr-html"):el.getAttribute("data-ar-html");
+  });
+  $("rulesAr").hidden=lang!=="ar";
+  $("rulesFr").hidden=lang!=="fr";
+  Array.prototype.forEach.call(document.querySelectorAll(".lang-btn"),function(btn){
+    btn.classList.toggle("on",btn.getAttribute("data-lang")===lang);
+  });
+  document.documentElement.lang=lang==="fr"?"fr":"ar";
+}
+Array.prototype.forEach.call(document.querySelectorAll(".lang-btn"),function(btn){
+  btn.addEventListener("click",function(){setLang(btn.getAttribute("data-lang"));});
+});
+
 /* home decoration */
 (function(){
-  var showcase=[{suit:0,rank:1},{suit:1,rank:12},{suit:2,rank:3},{suit:3,rank:11}];
+  var showcase=[{suit:0,rank:1},{suit:1,rank:12},{suit:2,rank:3},{suit:3,rank:11},{suit:0,rank:10}];
   var html=showcase.map(function(c,i){
-    return cardHtml(c).replace('class="pcard','style="--r:'+((i-1.5)*5)+'deg;--y:'+(Math.abs(i-1.5)*5)+'px" class="pcard');
-  }).join("")+backHtml().replace('class="pcard','style="--r:8deg;--y:8px" class="pcard');
+    return cardHtml(c).replace('class="pcard','style="--r:'+((i-2)*4)+'deg;--y:'+(Math.abs(i-2)*4)+'px" class="pcard');
+  }).join("");
   $("heroCards").innerHTML=html;
   $("suitsRow").innerHTML=SUITS.map(function(s){
     return '<div class="suit-item suit-'+s.id+'">'+suitSvg(s.id)+s.name+'</div>';
