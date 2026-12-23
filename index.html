@@ -1,0 +1,791 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>التوتي المغربي — عيش أجواء التوتي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#123F35; --green2:#176B52; --burgundy:#722B3A; --gold:#C6A15B; --gold2:#E7C987;
+  --turq:#3A9D9A; --ivory:#F4EBDD; --charcoal:#202522; --ink:#1d2420;
+  --panel:rgba(10,32,27,.72); --line:rgba(198,161,91,.45);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:#0b2a23;color:var(--ivory);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));overflow-x:hidden}
+button{font-family:inherit;cursor:pointer;min-height:2.4rem}
+h1,h2,h3{margin:0}
+.zellige-bg{
+  background-color:#0d332a;
+  background-image:
+   radial-gradient(circle at 50% 0%,rgba(58,157,154,.28),transparent 55%),
+   radial-gradient(circle at 85% 90%,rgba(114,43,58,.35),transparent 50%),
+   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23C6A15B' stroke-opacity='.16'%3E%3Cpath d='M36 4 L44 28 L68 36 L44 44 L36 68 L28 44 L4 36 L28 28 Z'/%3E%3Ccircle cx='36' cy='36' r='7'/%3E%3Cpath d='M0 0 L14 14 M72 0 L58 14 M0 72 L14 58 M72 72 L58 58'/%3E%3C/g%3E%3C/svg%3E");
+}
+/* ---------- HOME ---------- */
+#home{min-height:100dvh}
+.hero{position:relative;text-align:center;padding:2.2rem 1rem 1.4rem;max-width:1080px;margin:0 auto}
+.arch{position:relative;border:2px solid var(--line);border-radius:999px 999px 26px 26px;padding:2.6rem 1rem 1.6rem;
+  background:linear-gradient(180deg,rgba(23,107,82,.35),rgba(10,32,27,.55) 70%);box-shadow:inset 0 0 0 6px rgba(198,161,91,.12),0 24px 60px rgba(0,0,0,.45);overflow:hidden}
+.arch::before{content:"";position:absolute;inset:10px;border:1px solid rgba(198,161,91,.35);border-radius:999px 999px 20px 20px;pointer-events:none}
+.star-medal{width:74px;height:74px;margin:0 auto .6rem;color:var(--gold)}
+.hero h1{font-family:"Aref Ruqaa",serif;font-size:clamp(2.1rem,7.5vw,4.2rem);line-height:1.35;color:var(--ivory);text-shadow:0 3px 18px rgba(0,0,0,.5)}
+.hero h1 .gold{color:var(--gold2)}
+.hero .sub{font-size:clamp(1rem,3.4vw,1.35rem);color:#e9dcc2;margin:.4rem 0 1.1rem}
+.cta{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#2b1f08;border:none;border-radius:999px;
+  font-size:1.3rem;font-weight:700;padding:.85rem 3.2rem;box-shadow:0 10px 26px rgba(198,161,91,.35),inset 0 1px 0 #fff8;transition:transform .15s}
+.cta:hover{transform:translateY(-2px)}
+.cta-note{display:block;margin-top:.55rem;font-size:.88rem;color:#cdbd97}
+.hero-cards{display:flex;justify-content:center;gap:.7rem;margin-top:1.5rem;direction:ltr}
+.hero-cards .pcard{transform:rotate(var(--r,0deg)) translateY(var(--y,0))}
+.section{max-width:1080px;margin:0 auto;padding:1.6rem 1rem}
+.section h2{font-family:"Aref Ruqaa",serif;font-size:clamp(1.5rem,4.5vw,2.1rem);color:var(--gold2);text-align:center;margin-bottom:1rem}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.9rem}
+.mode{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:1.1rem;text-align:center}
+.mode .ic{font-size:1.9rem;line-height:1}
+.mode h3{margin:.5rem 0 .3rem;font-size:1.12rem}
+.mode p{margin:0 0 .8rem;color:#d8c9a6;font-size:.93rem;line-height:1.7}
+.mode button{background:var(--green2);color:#fff;border:1px solid var(--gold);border-radius:999px;padding:.55rem 1.6rem;font-weight:700;font-size:1rem}
+.mode.soon{opacity:.75}
+.mode.soon button{background:transparent;color:#cdbd97;border-color:rgba(198,161,91,.4);cursor:not-allowed}
+.badge{display:inline-block;background:var(--burgundy);color:#ffe9ec;border-radius:999px;padding:.08rem .7rem;font-size:.78rem;font-weight:700}
+.rules-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:.9rem}
+.rule{background:var(--panel);border:1px solid rgba(198,161,91,.3);border-radius:18px;padding:1rem 1.1rem;line-height:1.85;font-size:.96rem}
+.rule h3{color:var(--gold2);margin-bottom:.35rem}
+.rule b{color:#fff}
+.pts-table{width:100%;border-collapse:collapse;font-size:.95rem}
+.pts-table td{padding:.28rem .2rem;border-bottom:1px dashed rgba(198,161,91,.25)}
+.pts-table td:last-child{text-align:left;font-weight:700;color:var(--gold2)}
+.suits-row{display:flex;justify-content:center;gap:1.4rem;flex-wrap:wrap;margin-top:.4rem}
+.suit-item{text-align:center;font-weight:600}
+.suit-item svg{width:44px;height:44px;display:block;margin:0 auto .2rem}
+footer{text-align:center;padding:1.6rem 1rem 2.4rem;color:#b7a67f;font-size:.9rem;line-height:1.9}
+/* ---------- CARDS ---------- */
+.pcard{position:relative;width:76px;aspect-ratio:5/7;background:linear-gradient(160deg,#fdf8ec,var(--ivory) 60%,#e9dcbf);
+  border-radius:9px;border:1px solid #b99b5f;box-shadow:0 4px 12px rgba(0,0,0,.45),inset 0 0 0 3px #fdf8ec,inset 0 0 0 4px rgba(198,161,91,.65);
+  color:var(--ink);direction:ltr;flex:none;user-select:none}
+.pcard .corner{position:absolute;top:3px;left:5px;text-align:center;line-height:1;font-weight:700}
+.pcard .corner .rk{font-size:1.02rem;display:block}
+.pcard .corner svg{width:15px;height:15px;display:block;margin:1px auto 0}
+.pcard .corner.br{top:auto;left:auto;bottom:3px;right:5px;transform:rotate(180deg)}
+.pcard .pip{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:10px 4px 16px}
+.pcard .pip svg{width:52%;height:auto}
+.pcard .face-label{font-size:.72rem;font-weight:700;letter-spacing:.02em}
+.pcard .face-glyph{font-size:1.7rem;line-height:1}
+.pcard .pts{position:absolute;top:3px;right:4px;font-size:.66rem;font-weight:700;color:#7a5c1e;background:rgba(198,161,91,.35);border:1px solid rgba(168,127,45,.6);border-radius:99px;min-width:17px;height:17px;display:flex;align-items:center;justify-content:center;padding:0 .2rem}
+.pcard.back{background:linear-gradient(160deg,#175c47,var(--green) 55%,#0c2d25);border-color:var(--gold)}
+.pcard.back .back-art{position:absolute;inset:6px;border:1px solid rgba(198,161,91,.7);border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--gold)}
+.pcard.back .back-art svg{width:62%}
+.suit-oros{color:#a87f2d}.suit-copas{color:#8c3049}.suit-espadas{color:#31597f}.suit-bastos{color:#176B52}
+/* ---------- GAME ---------- */
+#game{display:none;height:100dvh;flex-direction:column;max-width:1100px;margin:0 auto;padding:.45rem .6rem calc(.5rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+#game.on{display:flex}
+.topbar{display:flex;align-items:center;gap:.5rem}
+.topbar .title{font-family:"Aref Ruqaa",serif;font-size:1.12rem;white-space:nowrap;color:var(--gold2);flex:1;text-align:center}
+.icon-btn{background:var(--panel);border:1px solid var(--line);color:var(--ivory);border-radius:12px;padding:.35rem .8rem;font-weight:600;font-size:.92rem}
+.scoreboard{display:flex;gap:.55rem;margin:.45rem 0}
+.score{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:.35rem .7rem;display:flex;align-items:center;gap:.6rem}
+.score .who{font-weight:700;font-size:.95rem}
+.score .big{font-size:1.45rem;font-weight:700;color:var(--gold2);line-height:1}
+.score .small{font-size:.76rem;color:#cdbd97}
+.score.us{border-color:rgba(58,157,154,.7)} .score.them{border-color:rgba(180,90,110,.65)}
+.contract{text-align:center;font-size:.92rem;color:#e9dcc2;min-height:1.5rem}
+.contract b{color:var(--gold2)}
+.table-wrap{position:relative;flex:1;min-height:230px;margin:.2rem 0}
+.table{position:absolute;inset:0;border-radius:46% / 38%;border:3px solid var(--gold);
+  background:radial-gradient(ellipse at 50% 42%,#1d7a5c,var(--green2) 45%,var(--green) 78%,#0c2d25);
+  box-shadow:inset 0 0 0 8px rgba(198,161,91,.18),inset 0 0 70px rgba(0,0,0,.55),0 18px 44px rgba(0,0,0,.5)}
+.table .center-star{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(180px,38vw);color:rgba(198,161,91,.20)}
+.seat{position:absolute;z-index:3;text-align:center;transition:filter .2s}
+.seat .avatar{width:46px;height:46px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:1.15rem;color:#fff;border:2px solid var(--gold);background:linear-gradient(160deg,var(--green2),var(--green));box-shadow:0 4px 12px rgba(0,0,0,.45)}
+.seat.opp .avatar{background:linear-gradient(160deg,#8c3049,var(--burgundy))}
+.seat .pname{font-weight:700;font-size:.88rem;text-shadow:0 2px 6px #000;margin-top:2px}
+.seat .pcount{font-size:.72rem;color:#e9dcc2;background:rgba(0,0,0,.4);border-radius:99px;padding:0 .5rem;display:inline-block}
+.seat.turn .avatar{box-shadow:0 0 0 3px var(--gold2),0 0 22px rgba(231,201,135,.85)}
+.seat .bid-tag{font-size:.74rem;font-weight:700;color:#2b1f08;background:var(--gold2);border-radius:99px;padding:0 .55rem;display:none;margin-top:2px}
+.seat .bid-tag.show{display:inline-block}
+.seat-top{top:1%;left:50%;transform:translateX(-50%)}
+.seat-right{top:34%;right:0}
+.seat-left{top:34%;left:0}
+.seat-bottom{bottom:4px;left:50%;transform:translateX(-50%)}
+.mini-backs{display:flex;justify-content:center;direction:ltr;margin-top:2px}
+.mini-backs i{width:15px;height:21px;border-radius:3px;background:linear-gradient(160deg,#175c47,#0c2d25);border:1px solid var(--gold);margin-left:-7px;display:block}
+.mini-backs i:first-child{margin-left:0}
+.trick{position:absolute;inset:0;z-index:2;pointer-events:none}
+.trick .slot{position:absolute;width:62px;transition:opacity .35s,transform .35s}
+.trick .slot .pcard{width:62px}
+.slot-0{bottom:16%;left:50%;transform:translateX(-50%)}
+.slot-2{top:15%;left:50%;transform:translateX(-50%)}
+.slot-1{top:50%;right:17%;transform:translateY(-50%) rotate(6deg)}
+.slot-3{top:50%;left:17%;transform:translateY(-50%) rotate(-6deg)}
+.trick.collect .slot{opacity:0}
+.trick.collect.to-0 .slot{transform:translate(-50%,90px) scale(.6)}
+.trick.collect.to-2 .slot{transform:translate(-50%,-90px) scale(.6)}
+.trick.collect.to-1 .slot{transform:translate(90px,-50%) scale(.6)}
+.trick.collect.to-3 .slot{transform:translate(-90px,-50%) scale(.6)}
+@keyframes pop{from{transform:scale(.6) translateY(16px);opacity:0}}
+.trick .slot .pcard{animation:pop .28s ease}
+.msg{min-height:2rem;text-align:center;font-size:1.02rem;font-weight:600;color:#fff;text-shadow:0 2px 8px #000;padding:.15rem .4rem}
+.msg .hl{color:var(--gold2)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:.6rem .7rem;margin:.25rem 0;display:none}
+.panel.on{display:block}
+.panel .panel-title{text-align:center;font-weight:700;margin-bottom:.5rem}
+.bid-row{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center}
+.bid-btn{background:linear-gradient(180deg,#1f8266,var(--green2));color:#fff;border:1px solid var(--gold);border-radius:12px;
+  font-weight:700;font-size:1.05rem;padding:.5rem 1.05rem;min-width:64px}
+.bid-btn.pass{background:transparent;color:#e9dcc2;border-color:rgba(198,161,91,.5)}
+.bid-btn:active{transform:scale(.96)}
+.trump-btn{display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--ivory);border:2px solid var(--gold);
+  border-radius:14px;padding:.55rem 1rem;font-weight:700;font-size:1rem;color:var(--ink);min-width:76px}
+.trump-btn svg{width:34px;height:34px}
+.hand-zone{padding:.2rem 0 .1rem}
+.hand{display:flex;justify-content:center;direction:ltr;min-height:calc(min(78px,14.5vw)*1.4 + 10px);align-items:flex-end}
+.hand .pcard{width:min(78px,14.5vw);margin-left:calc(min(78px,14.5vw)*-0.40);transition:transform .16s,box-shadow .16s,filter .16s}
+.hand .pcard:first-child{margin-left:0}
+.hand .pcard.playable{cursor:pointer;box-shadow:0 0 0 2px var(--gold2),0 8px 18px rgba(0,0,0,.55)}
+.hand .pcard.playable:hover,.hand .pcard.playable:focus-visible{transform:translateY(-14px)}
+.hand .pcard.dim{filter:brightness(.62) saturate(.7)}
+.hand-hint{text-align:center;font-size:.82rem;color:#cdbd97;min-height:1.15rem}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(4,18,14,.78);display:none;align-items:center;justify-content:center;z-index:50;padding:1rem}
+.modal.on{display:flex}
+.modal-card{background:linear-gradient(180deg,#14473a,#0d332a);border:2px solid var(--gold);border-radius:24px;max-width:480px;width:100%;
+  padding:1.5rem 1.3rem;text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.6);max-height:92dvh;overflow:auto}
+.modal-card h2{font-family:"Aref Ruqaa",serif;font-size:1.9rem;color:var(--gold2);margin-bottom:.5rem}
+.modal-card .lines{line-height:2;font-size:1.02rem}
+.modal-card .lines b{color:#fff}
+.toast{position:fixed;top:14%;left:50%;transform:translate(-50%,-12px);z-index:60;background:linear-gradient(180deg,var(--gold2),var(--gold));
+  color:#2b1f08;font-weight:700;font-size:1.15rem;border-radius:999px;padding:.6rem 1.7rem;box-shadow:0 14px 34px rgba(0,0,0,.5);
+  opacity:0;pointer-events:none;transition:all .3s;text-align:center;max-width:92vw}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:560px){
+  .seat .avatar{width:40px;height:40px;font-size:1rem}
+  .seat-right{right:-2px}.seat-left{left:-2px}
+  .trick .slot{width:54px}.trick .slot .pcard{width:54px}
+  .slot-1{right:13%}.slot-3{left:13%}
+  .hero-cards .pcard{width:62px}
+  .score .big{font-size:1.25rem}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="zellige-bg">
+
+<!-- ============ HOME ============ -->
+<div id="home">
+  <header class="hero">
+    <div class="arch">
+      <svg class="star-medal" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+        <path d="M50 4 L60 40 L96 50 L60 60 L50 96 L40 60 L4 50 L40 40 Z"/>
+        <path d="M50 20 L57 43 L80 50 L57 57 L50 80 L43 57 L20 50 L43 43 Z" opacity=".65"/>
+        <circle cx="50" cy="50" r="8" fill="currentColor" stroke="none"/>
+      </svg>
+      <h1>عيش أجواء <span class="gold">التوتي المغربي</span></h1>
+      <p class="sub">اللعبة المغربية الأصيلة… دابا أونلاين</p>
+      <button class="cta" id="playBtn">العب الآن</button>
+      <span class="cta-note">أنت وشريكك ضد خصمين — طاولة رباعية، أول فريق يوصل 600 يربح</span>
+      <div class="hero-cards" id="heroCards" aria-hidden="true"></div>
+    </div>
+  </header>
+
+  <section class="section">
+    <h2>أطوار اللعب</h2>
+    <div class="modes">
+      <div class="mode">
+        <div class="ic">🂡</div><h3>ضد الروبوتات</h3>
+        <p>العب مباشرة: أنت وشريكك ضد خصمين، بالمزايدة والغنا والقوانين الأصلية.</p>
+        <button id="playBtn2">ابدأ اللعب</button>
+      </div>
+      <div class="mode soon">
+        <div class="ic">👥</div><h3>مع الأصدقاء</h3>
+        <p>غرف خاصة برابط تشاركه في واتساب، أربعة لاعبين حقيقيين.</p>
+        <span class="badge">قريباً — النسخة الثانية</span><br><br>
+        <button disabled>قريباً</button>
+      </div>
+      <div class="mode soon">
+        <div class="ic">🌍</div><h3>أونلاين مع لاعبين</h3>
+        <p>طاولات عامة وتصنيف للاعبين من المغرب والعالم.</p>
+        <span class="badge">قريباً — النسخة الثانية</span><br><br>
+        <button disabled>قريباً</button>
+      </div>
+      <div class="mode soon">
+        <div class="ic">🏆</div><h3>التصنيف والإنجازات</h3>
+        <p>أفضل اللاعبين، تحديات يومية وأسبوعية، وملفات اللاعبين.</p>
+        <span class="badge">قريباً</span><br><br>
+        <button disabled>قريباً</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>كيفاش تلعب؟</h2>
+    <div class="suits-row" id="suitsRow"></div>
+    <div class="rules-grid" style="margin-top:1.1rem">
+      <div class="rule"><h3>الورق والفرق</h3>
+        40 ورقة إسبانية: <b>ذهب، كؤوس، سيوف، عصي</b>. أربعة لاعبين في فريقين، الشريك قدامك، وكل واحد عندو <b>10 ورقات</b>.</div>
+      <div class="rule"><h3>المزايدة (الشرا)</h3>
+        زايد من <b>70 حتى 230</b> أو قل «باس». صاحب أعلى مزايدة يختار <b>الترونفو</b> (اللون الرابح)، وفريقو خاصو يجمع نقاط المزايدة على الأقل.</div>
+      <div class="rule"><h3>اللعب</h3>
+        خاصك تتبع لون الورقة الأولى وتغلبها إذا قدرت. ما عندكش اللون؟ العب <b>ترونفو</b>. أعلى ترونفو يربح الدورة، وإلا أعلى ورقة من اللون الأول. قوة الورق: <b>1 ثم 3 ثم الملك ثم الحصان ثم الصوطة</b> ثم 7 حتى 2.</div>
+      <div class="rule"><h3>الغنا</h3>
+        الملك + الحصان من نفس اللون عند فريق المزايد: <b>40 نقطة</b> إذا كان ترونفو، <b>20</b> للون آخر. تُعلن بعد ربح دورة، وحدة في كل دورة. مزايدة 80 تسمح بغنا 20 وحدة، 90 حتى 40، و100 فما فوق كل الغنات.</div>
+      <div class="rule"><h3>النقاط</h3>
+        <table class="pts-table">
+          <tr><td>الآس (1)</td><td>11</td></tr>
+          <tr><td>الثلاثة (3)</td><td>10</td></tr>
+          <tr><td>الملك (12)</td><td>4</td></tr>
+          <tr><td>الحصان (11)</td><td>3</td></tr>
+          <tr><td>الصوطة (10)</td><td>2</td></tr>
+          <tr><td>آخر دورة (القاعة)</td><td>+10</td></tr>
+        </table>
+      </div>
+      <div class="rule"><h3>الربح</h3>
+        إذا جمع فريق المزايد نقاط المزايدة أو أكثر، ياخذ <b>قيمة المزايدة</b>. إذا فشل، الخصوم ياخذوها. أول فريق يوصل <b>600 نقطة</b> يربح المباراة.</div>
+    </div>
+  </section>
+  <footer>التوتي المغربي — لعبة الورق الأصيلة بروح مغربية<br>النسخة الأولى: اللعب ضد الروبوتات · الغرف الأونلاين جاية في النسخة الثانية</footer>
+</div>
+
+<!-- ============ GAME ============ -->
+<div id="game" aria-label="طاولة التوتي">
+  <div class="topbar">
+    <button class="icon-btn" id="exitBtn">✕ خروج</button>
+    <div class="title">التوتي المغربي</div>
+    <button class="icon-btn" id="soundBtn" aria-label="الصوت">🔊</button>
+    <button class="icon-btn" id="newMatchBtn">مباراة جديدة</button>
+  </div>
+  <div class="scoreboard">
+    <div class="score us"><div><div class="who">نحن</div><div class="small" id="usRound">نقاط الجولة: 0</div></div><div class="big" id="usScore">0</div></div>
+    <div class="score them"><div><div class="who">الخصوم</div><div class="small" id="themRound">نقاط الجولة: 0</div></div><div class="big" id="themScore">0</div></div>
+  </div>
+  <div class="contract" id="contract"></div>
+
+  <div class="table-wrap">
+    <div class="table">
+      <svg class="center-star" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path d="M50 3 L61 39 L97 50 L61 61 L50 97 L39 61 L3 50 L39 39 Z"/>
+        <path d="M50 18 L58 42 L82 50 L58 58 L50 82 L42 58 L18 50 L42 42 Z"/>
+        <circle cx="50" cy="50" r="9"/>
+      </svg>
+    </div>
+    <div class="trick" id="trick"></div>
+    <div id="seats"></div>
+  </div>
+
+  <div class="msg" id="msg"></div>
+
+  <div class="panel" id="bidPanel">
+    <div class="panel-title" id="bidTitle">دورك في المزايدة</div>
+    <div class="bid-row" id="bidRow"></div>
+  </div>
+  <div class="panel" id="trumpPanel">
+    <div class="panel-title">ربحت المزايدة! اختر الترونفو (اللون الرابح)</div>
+    <div class="bid-row" id="trumpRow"></div>
+  </div>
+
+  <div class="hand-zone">
+    <div class="hand" id="hand"></div>
+    <div class="hand-hint" id="handHint"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal" id="modal">
+  <div class="modal-card">
+    <h2 id="modalTitle"></h2>
+    <div class="lines" id="modalLines"></div>
+    <div style="margin-top:1.1rem;display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap">
+      <button class="cta" id="modalBtn" style="font-size:1.1rem;padding:.7rem 2.2rem"></button>
+      <button class="icon-btn" id="modalExit" style="padding:.7rem 1.4rem">الخروج للرئيسية</button>
+    </div>
+  </div>
+</div>
+
+<script>
+"use strict";
+/* ================= Touti engine ================= */
+var SUITS=[
+ {id:"oros",   name:"ذهب",  color:"#a87f2d"},
+ {id:"copas",  name:"كؤوس", color:"#8c3049"},
+ {id:"espadas",name:"سيوف", color:"#31597f"},
+ {id:"bastos", name:"عصي",  color:"#176B52"}
+];
+var RANKS=[1,2,3,4,5,6,7,10,11,12];
+var STRENGTH={1:10,3:9,12:8,11:7,10:6,7:5,6:4,5:3,4:2,2:1};
+var POINTS={1:11,3:10,12:4,11:3,10:2,7:0,6:0,5:0,4:0,2:0};
+var FACE_NAME={10:"صوطة",11:"حصان",12:"ملك"};
+var FACE_GLYPH={10:"⚜",11:"♞",12:"♛"};
+var BIDS=[70,80,90,100,110,120,130,150,170,190,210,230];
+var NAMES=["أنت","يوسف","الشريك","سارة"];
+var TARGET=600;
+
+function suitSvg(id){
+  if(id==="oros")return '<svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="3"><circle cx="30" cy="30" r="17" fill="rgba(198,161,91,.35)"/><circle cx="30" cy="30" r="9"/><path d="M30 4v8M30 48v8M4 30h8M48 30h8M12 12l6 6M42 42l6 6M48 12l-6 6M18 42l-6 6"/></svg>';
+  if(id==="copas")return '<svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="3"><path d="M16 8h28c0 14-5 22-14 22S16 22 16 8Z" fill="rgba(140,48,73,.18)"/><path d="M30 30v12M18 52h24M30 42c-6 0-9 4-10 10h20c-1-6-4-10-10-10Z"/><path d="M20 14h20" stroke-width="2.4"/></svg>';
+  if(id==="espadas")return '<svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="3"><path d="M44 6 20 38" stroke-width="4"/><path d="M44 6l-3 11M44 6L33 9"/><path d="M14 34l12 12M18 46l-6 8M12 52l4-4" stroke-linecap="round"/></svg>';
+  return '<svg viewBox="0 0 60 60" fill="none" stroke="currentColor" stroke-width="3"><path d="M40 8c6 2 8 8 5 14L26 46c-2 3-7 4-10 1s-2-8 1-10L36 14c1-4 2-7 4-6Z" fill="rgba(23,107,82,.18)"/><path d="M24 34l8 8M30 26l8 8" stroke-width="2.4"/></svg>';
+}
+function cardHtml(card,extra){
+  var s=SUITS[card.suit], face=FACE_NAME[card.rank];
+  var center=face
+    ? '<div class="face-glyph">'+FACE_GLYPH[card.rank]+'</div>'+suitSvg(s.id)+'<div class="face-label">'+face+'</div>'
+    : suitSvg(s.id);
+  var pts=POINTS[card.rank]>0?'<span class="pts" title="النقاط">'+POINTS[card.rank]+'</span>':"";
+  return '<div class="pcard suit-'+s.id+' '+(extra||"")+'" '+(extra&&extra.indexOf("playable")>-1?'tabindex="0" role="button" aria-label="'+cardLabel(card)+'"':"")+'>'
+    +'<div class="corner"><span class="rk">'+card.rank+'</span>'+suitSvg(s.id)+'</div>'
+    +'<div class="pip">'+center+'</div>'+pts
+    +'<div class="corner br"><span class="rk">'+card.rank+'</span>'+suitSvg(s.id)+'</div></div>';
+}
+function backHtml(extra){
+  return '<div class="pcard back '+(extra||"")+'"><div class="back-art"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3"><path d="M50 4 L60 40 L96 50 L60 60 L50 96 L40 60 L4 50 L40 40 Z"/><circle cx="50" cy="50" r="9" fill="currentColor" stroke="none"/></svg></div></div>';
+}
+function cardLabel(c){return (FACE_NAME[c.rank]||c.rank)+" "+SUITS[c.suit].name;}
+function teamOf(p){return p%2;} /* 0,2 = us ; 1,3 = them */
+
+/* ---------- state ---------- */
+var S=null, soundOn=true, audioCtx=null, timers=[];
+function later(fn,ms){var t=setTimeout(fn,ms);timers.push(t);return t;}
+function clearTimers(){timers.forEach(clearTimeout);timers=[];}
+function newMatch(){
+  clearTimers();
+  S={scores:[0,0],dealer:Math.floor(Math.random()*4),round:0};
+  startRound();
+}
+function buildDeck(){
+  var d=[];for(var s=0;s<4;s++)for(var i=0;i<RANKS.length;i++)d.push({suit:s,rank:RANKS[i]});
+  for(var j=d.length-1;j>0;j--){var k=Math.floor(Math.random()*(j+1));var t=d[j];d[j]=d[k];d[k]=t;}
+  return d;
+}
+function sortHand(h){
+  h.sort(function(a,b){return a.suit-b.suit||STRENGTH[b.rank]-STRENGTH[a.rank];});
+}
+function startRound(){
+  clearTimers();
+  var deck=buildDeck();
+  S.round++;S.hands=[[],[],[],[]];
+  for(var i=0;i<40;i++)S.hands[i%4].push(deck[i]);
+  S.hands.forEach(sortHand);
+  S.phase="bidding";S.highBid=0;S.highBidder=-1;S.passed=[false,false,false,false];
+  S.trump=-1;S.bidder=-1;S.trick=[];S.leader=-1;S.turn=-1;S.tricksPlayed=0;
+  S.roundPoints=[0,0];S.ghnaPoints=0;S.ghnaSuits={};S.busy=false;
+  hideModal();
+  renderAll();
+  setMsg("جولة جديدة — توزيع الورق… المزايدة تبدأ من <span class='hl'>"+NAMES[(S.dealer+1)%4]+"</span>");
+  beep(520,.07);
+  later(function(){bidTurn((S.dealer+1)%4);},900);
+}
+
+/* ---------- bidding ---------- */
+function nextBidOptions(){return BIDS.filter(function(b){return b>S.highBid;});}
+function bidTurn(p){
+  if(S.phase!=="bidding")return;
+  S.turn=p;renderAll();
+  if(p===0){
+    showBidPanel();
+    setMsg(S.highBid?("أعلى مزايدة <span class='hl'>"+S.highBid+"</span> من "+NAMES[S.highBidder]+" — زايد أو باس"):"دورك: افتح المزايدة من 70 أو قل باس");
+  }else{
+    hidePanels();
+    setMsg("دور <span class='hl'>"+NAMES[p]+"</span> في المزايدة…");
+    later(function(){botBid(p);},750+Math.random()*650);
+  }
+}
+function applyBid(p,amount){ /* amount 0 = pass */
+  if(amount===0){S.passed[p]=true;setMsg("<span class='hl'>"+NAMES[p]+"</span> قال: باس");beep(300,.06);}
+  else{S.highBid=amount;S.highBidder=p;setMsg("<span class='hl'>"+NAMES[p]+"</span> زايد: <span class='hl'>"+amount+"</span>");beep(660,.07);}
+  hidePanels();renderAll();
+  var active=[0,1,2,3].filter(function(x){return !S.passed[x];});
+  if(S.highBid>0&&active.length===1){later(finishBidding,800);return;}
+  if(S.highBid===0&&active.length===0){
+    setMsg("الكل قال باس — إعادة توزيع الورق");
+    toast("الكل باس! إعادة التوزيع");
+    S.dealer=(S.dealer+1)%4;S.round--;
+    later(startRound,1600);return;
+  }
+  var nxt=p;
+  do{nxt=(nxt+1)%4;}while(S.passed[nxt]||nxt===S.highBidder);
+  later(function(){bidTurn(nxt);},650);
+}
+function finishBidding(){
+  S.bidder=S.highBidder;S.phase="trump";S.turn=S.bidder;
+  renderAll();
+  if(S.bidder===0){
+    showTrumpPanel();
+    setMsg("ربحت المزايدة بـ<span class='hl'>"+S.highBid+"</span> — اختر الترونفو");
+  }else{
+    setMsg("<span class='hl'>"+NAMES[S.bidder]+"</span> ربح المزايدة بـ<span class='hl'>"+S.highBid+"</span> ويختار الترونفو…");
+    later(function(){chooseTrump(bestTrumpSuit(S.hands[S.bidder]));},1100);
+  }
+}
+function chooseTrump(suit){
+  S.trump=suit;S.phase="play";S.leader=S.bidder;S.turn=S.bidder;
+  hidePanels();renderAll();
+  toast("الترونفو: "+SUITS[suit].name);
+  setMsg("الترونفو <span class='hl'>"+SUITS[suit].name+"</span> — "+NAMES[S.bidder]+" يبدأ اللعب");
+  beep(780,.09);
+  later(function(){playTurn();},900);
+}
+
+/* ---------- bot brain: bidding ---------- */
+function handEstimate(hand){
+  var best={suit:0,value:-999};
+  for(var s=0;s<4;s++){
+    var trumps=hand.filter(function(c){return c.suit===s;});
+    var pts=hand.reduce(function(a,c){return a+POINTS[c.rank];},0);
+    var v=pts+26; /* partner average contribution */
+    v+=(trumps.length-2.5)*7;
+    trumps.forEach(function(c){if(c.rank===1)v+=6;if(c.rank===3)v+=5;if(c.rank===12)v+=2;});
+    /* ghna potential */
+    for(var g=0;g<4;g++){
+      var hasK=hand.some(function(c){return c.suit===g&&c.rank===12;});
+      var hasH=hand.some(function(c){return c.suit===g&&c.rank===11;});
+      if(hasK&&hasH)v+=(g===s?16:9);
+    }
+    /* side aces / threes control */
+    hand.forEach(function(c){if(c.suit!==s&&(c.rank===1||c.rank===3))v+=3;});
+    if(v>best.value)best={suit:s,value:v};
+  }
+  return best;
+}
+function bestTrumpSuit(hand){return handEstimate(hand).suit;}
+function botBid(p){
+  if(S.phase!=="bidding"||S.turn!==p)return;
+  var est=handEstimate(S.hands[p]).value;
+  var partnerIsHigh=(S.highBidder===(p+2)%4);
+  var willingness=est+(Math.random()*10-5);
+  if(partnerIsHigh)willingness-=22; /* don't fight partner */
+  var opts=nextBidOptions().filter(function(b){return b<=willingness;});
+  if(opts.length===0){applyBid(p,0);return;}
+  /* bid the minimum raise most of the time, jump when very strong */
+  var jump=willingness-S.highBid;
+  var choice=opts[0];
+  if(jump>45&&opts.length>2)choice=opts[Math.min(2,opts.length-1)];
+  else if(jump>30&&opts.length>1&&Math.random()<.5)choice=opts[1];
+  applyBid(p,choice);
+}
+
+/* ---------- play ---------- */
+function legalCards(hand,trick,trump){
+  if(trick.length===0)return hand.slice();
+  var led=trick[0].card.suit;
+  var follow=hand.filter(function(c){return c.suit===led;});
+  var trumped=trick.some(function(t){return t.card.suit===trump&&led!==trump;});
+  if(follow.length){
+    if(trumped||led===trump){
+      if(led===trump){
+        var highT=Math.max.apply(null,trick.map(function(t){return STRENGTH[t.card.rank];}));
+        var beatT=follow.filter(function(c){return STRENGTH[c.rank]>highT;});
+        return beatT.length?beatT:follow;
+      }
+      return follow;
+    }
+    var highLed=Math.max.apply(null,trick.filter(function(t){return t.card.suit===led;}).map(function(t){return STRENGTH[t.card.rank];}));
+    var beat=follow.filter(function(c){return STRENGTH[c.rank]>highLed;});
+    return beat.length?beat:follow;
+  }
+  var trumps=hand.filter(function(c){return c.suit===trump;});
+  if(trumps.length){
+    var playedTrumps=trick.filter(function(t){return t.card.suit===trump;});
+    if(playedTrumps.length){
+      var highTrump=Math.max.apply(null,playedTrumps.map(function(t){return STRENGTH[t.card.rank];}));
+      var over=trumps.filter(function(c){return STRENGTH[c.rank]>highTrump;});
+      return over.length?over:trumps;
+    }
+    return trumps;
+  }
+  return hand.slice();
+}
+function trickWinner(trick,trump){
+  var led=trick[0].card.suit,best=trick[0];
+  trick.forEach(function(t){
+    var c=t.card,b=best.card;
+    if(c.suit===trump&&b.suit!==trump)best=t;
+    else if(c.suit===b.suit&&STRENGTH[c.rank]>STRENGTH[b.rank])best=t;
+    else if(b.suit!==trump&&c.suit===led&&b.suit!==led)best=t;
+  });
+  return best.player;
+}
+function playTurn(){
+  if(S.phase!=="play")return;
+  renderAll();
+  if(S.turn===0){
+    setMsg(S.trick.length===0?"دورك — العب ورقة":"دورك — اختر ورقة (المضاءة مسموحة)");
+  }else{
+    setMsg("دور <span class='hl'>"+NAMES[S.turn]+"</span>…");
+    var p=S.turn;
+    later(function(){if(S.phase==="play"&&S.turn===p)playCard(p,botChooseCard(p));},720+Math.random()*550);
+  }
+}
+function playCard(p,card){
+  var idx=S.hands[p].indexOf(card);
+  if(idx<0)return;
+  S.hands[p].splice(idx,1);
+  S.trick.push({player:p,card:card});
+  beep(p===0?600:440,.05);
+  renderAll();
+  if(S.trick.length===4){S.busy=true;later(resolveTrick,1150);return;}
+  S.turn=(p+1)%4;
+  later(playTurn,260);
+}
+function resolveTrick(){
+  var winner=trickWinner(S.trick,S.trump);
+  var pts=S.trick.reduce(function(a,t){return a+POINTS[t.card.rank];},0);
+  S.tricksPlayed++;
+  var last=S.tricksPlayed===10;
+  if(last)pts+=10;
+  S.roundPoints[teamOf(winner)]+=pts;
+  var trickEl=document.getElementById("trick");
+  trickEl.className="trick collect to-"+winner;
+  setMsg("<span class='hl'>"+NAMES[winner]+"</span> ربح الدورة (+"+pts+(last?" مع القاعة":"")+")");
+  beep(teamOf(winner)===0?880:330,.1);
+  renderScores();renderSeats(winner);
+  later(function(){
+    S.trick=[];S.busy=false;
+    checkGhna(winner);
+    if(S.tricksPlayed===10){later(endRound,700);return;}
+    S.leader=winner;S.turn=winner;
+    playTurn();
+  },750);
+}
+function checkGhna(winner){
+  if(teamOf(winner)!==teamOf(S.bidder))return;
+  if(S.highBid<80)return;
+  var hand=S.hands[winner],candidates=[];
+  for(var s=0;s<4;s++){
+    if(S.ghnaSuits[s])continue;
+    var hasK=hand.some(function(c){return c.suit===s&&c.rank===12;});
+    var hasH=hand.some(function(c){return c.suit===s&&c.rank===11;});
+    if(hasK&&hasH)candidates.push({suit:s,value:s===S.trump?40:20});
+  }
+  candidates.sort(function(a,b){return b.value-a.value;});
+  for(var i=0;i<candidates.length;i++){
+    var g=candidates[i];
+    var allowed=false;
+    if(S.highBid===80)allowed=(g.value===20&&S.ghnaPoints===0);
+    else if(S.highBid===90)allowed=(S.ghnaPoints+g.value<=40);
+    else if(S.highBid>=100)allowed=true;
+    if(allowed){
+      S.ghnaSuits[g.suit]=true;S.ghnaPoints+=g.value;
+      S.roundPoints[teamOf(S.bidder)]+=g.value;
+      toast("غنا "+SUITS[g.suit].name+"! +"+g.value+" — "+NAMES[winner]);
+      setMsg("<span class='hl'>غنا "+SUITS[g.suit].name+"</span> من "+NAMES[winner]+" (+"+g.value+")");
+      beep(990,.14);renderScores();
+      return; /* one ghna per trick */
+    }
+  }
+}
+function endRound(){
+  S.phase="roundEnd";
+  var bidderTeam=teamOf(S.bidder);
+  var made=S.roundPoints[bidderTeam]>=S.highBid;
+  var scoringTeam=made?bidderTeam:1-bidderTeam;
+  S.scores[scoringTeam]+=S.highBid;
+  renderAll();
+  var usBidder=bidderTeam===0;
+  var title=made?(usBidder?"أحسنت! كملتو المزايدة 🎉":"الخصوم كملو مزايدتهم"):(usBidder?"ما كملتوش المزايدة 😖":"الخصوم طاحو في المزايدة! 🎉");
+  var lines="المزايدة: <b>"+S.highBid+"</b> من "+NAMES[S.bidder]+" · الترونفو: <b>"+SUITS[S.trump].name+"</b><br>"
+    +"نقاط فريق المزايد: <b>"+S.roundPoints[bidderTeam]+"</b>"+(S.ghnaPoints?" (منها غنا "+S.ghnaPoints+")":"")+"<br>"
+    +"نقاط الفريق الآخر: <b>"+S.roundPoints[1-bidderTeam]+"</b><br>"
+    +(made?"الفريق المزايد ياخذ <b>"+S.highBid+"</b>":"الفريق المزايد فشل — الخصوم ياخذو <b>"+S.highBid+"</b>")+"<br>"
+    +"المجموع: نحن <b>"+S.scores[0]+"</b> — الخصوم <b>"+S.scores[1]+"</b> (الهدف "+TARGET+")";
+  if(S.scores[0]>=TARGET||S.scores[1]>=TARGET){
+    var won=S.scores[0]>=TARGET;
+    showModal(won?"🏆 ربحتو المباراة!":"الخصوم ربحو المباراة",lines+"<br><b>"+(won?"مبروك يا بطل التوتي!":"حظ أوفر في المباراة الجاية")+"</b>","مباراة جديدة",function(){newMatch();});
+    beep(won?1180:240,.3);
+  }else{
+    showModal(title,lines,"الجولة الجاية",function(){S.dealer=(S.dealer+1)%4;startRound();});
+  }
+}
+
+/* ---------- bot brain: card play ---------- */
+function botChooseCard(p){
+  var hand=S.hands[p],legal=legalCards(hand,S.trick,S.trump);
+  function weakest(cards){return cards.slice().sort(function(a,b){return POINTS[a.rank]-POINTS[b.rank]||STRENGTH[a.rank]-STRENGTH[b.rank];})[0];}
+  function cheapestWin(cards){
+    var wins=cards.filter(function(c){
+      return trickWinner(S.trick.concat([{player:p,card:c}]),S.trump)===p;
+    });
+    if(!wins.length)return null;
+    return wins.sort(function(a,b){return STRENGTH[a.rank]-STRENGTH[b.rank]||POINTS[a.rank]-POINTS[b.rank];})[0];
+  }
+  if(S.trick.length===0){
+    /* lead: cash side aces/threes, bidder team draws trump with strong trump */
+    var sideAces=legal.filter(function(c){return c.suit!==S.trump&&(c.rank===1||c.rank===3);});
+    if(sideAces.length&&Math.random()<.85)return sideAces.sort(function(a,b){return STRENGTH[b.rank]-STRENGTH[a.rank];})[0];
+    var myTrumps=legal.filter(function(c){return c.suit===S.trump;});
+    if(teamOf(p)===teamOf(S.bidder)&&myTrumps.length>=3){
+      var strong=myTrumps.filter(function(c){return STRENGTH[c.rank]>=7;});
+      if(strong.length)return strong.sort(function(a,b){return STRENGTH[b.rank]-STRENGTH[a.rank];})[0];
+    }
+    var safe=legal.filter(function(c){return POINTS[c.rank]===0&&c.suit!==S.trump;});
+    if(safe.length)return safe.sort(function(a,b){return STRENGTH[a.rank]-STRENGTH[b.rank];})[0];
+    return weakest(legal);
+  }
+  var winnerNow=trickWinner(S.trick,S.trump);
+  var partnerWinning=teamOf(winnerNow)===teamOf(p);
+  var trickPts=S.trick.reduce(function(a,t){return a+POINTS[t.card.rank];},0);
+  var lastToPlay=S.trick.length===3;
+  if(partnerWinning){
+    if(lastToPlay){
+      /* feed points to partner */
+      var feed=legal.slice().sort(function(a,b){return POINTS[b.rank]-POINTS[a.rank]||STRENGTH[a.rank]-STRENGTH[b.rank];})[0];
+      return feed;
+    }
+    return weakest(legal);
+  }
+  var win=cheapestWin(legal);
+  if(win&&(lastToPlay||trickPts>=10||POINTS[win.rank]===0&&trickPts>=4))return win;
+  if(win&&S.trick.length===2&&trickPts>=6)return win;
+  return weakest(legal);
+}
+</script>
+
+<script>
+/* ================= UI ================= */
+var $=function(id){return document.getElementById(id);};
+function setMsg(html){$("msg").innerHTML=html;}
+var toastTimer=null;
+function toast(text){
+  var t=$("toast");t.textContent=text;t.classList.add("on");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("on");},2200);
+}
+function beep(freq,dur){
+  if(!soundOn)return;
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    if(audioCtx.state==="suspended")audioCtx.resume();
+    var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+    o.frequency.value=freq;o.type="sine";
+    g.gain.setValueAtTime(.12,audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);
+    o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur);
+  }catch(e){}
+}
+function renderScores(){
+  $("usScore").textContent=S.scores[0];$("themScore").textContent=S.scores[1];
+  $("usRound").textContent="نقاط الجولة: "+S.roundPoints[0];
+  $("themRound").textContent="نقاط الجولة: "+S.roundPoints[1];
+  var c="";
+  if(S.phase==="bidding")c=S.highBid?("المزايدة: <b>"+S.highBid+"</b> — "+NAMES[S.highBidder]):"المزايدة جارية…";
+  else if(S.bidder>=0)c="المزايدة <b>"+S.highBid+"</b> ("+NAMES[S.bidder]+") · الترونفو <b>"+(S.trump>=0?SUITS[S.trump].name:"؟")+"</b>"+(S.ghnaPoints?" · غنا +"+S.ghnaPoints:"");
+  $("contract").innerHTML=c;
+}
+var SEAT_CLASS=["seat-bottom","seat-right","seat-top","seat-left"];
+var AVATAR=["أ","ي","ش","س"];
+function renderSeats(forceTurn){
+  var turn=(forceTurn!==undefined?forceTurn:S.turn);
+  var html="";
+  for(var p=0;p<4;p++){
+    var backs="";
+    if(p!==0){var n=Math.min(6,S.hands[p].length);backs='<div class="mini-backs">';for(var i=0;i<n;i++)backs+="<i></i>";backs+="</div>";}
+    var tag="";
+    if(S.phase==="bidding"&&S.passed[p])tag='<span class="bid-tag show">باس</span>';
+    else if(S.highBidder===p&&S.highBid>0)tag='<span class="bid-tag show">'+S.highBid+'</span>';
+    html+='<div class="seat '+SEAT_CLASS[p]+(teamOf(p)===1?" opp":"")+(turn===p?" turn":"")+'">'
+      +'<div class="avatar">'+AVATAR[p]+'</div>'
+      +'<div class="pname">'+NAMES[p]+(p===2?" (شريكك)":"")+'</div>'
+      +(p!==0?'<span class="pcount">'+S.hands[p].length+' ورقة</span>':"")
+      +backs+tag+'</div>';
+  }
+  $("seats").innerHTML=html;
+}
+function renderTrick(){
+  var el=$("trick");el.className="trick";
+  el.innerHTML=S.trick.map(function(t){
+    return '<div class="slot slot-'+t.player+'">'+cardHtml(t.card)+'</div>';
+  }).join("");
+}
+function renderHand(){
+  var hand=S.hands[0];
+  var myTurn=S.phase==="play"&&S.turn===0&&!S.busy;
+  var legal=myTurn?legalCards(hand,S.trick,S.trump):[];
+  $("hand").innerHTML=hand.map(function(c,i){
+    var isLegal=legal.indexOf(c)>-1;
+    var cls=myTurn?(isLegal?"playable":"dim"):"";
+    return cardHtml(c,cls).replace('class="pcard','data-idx="'+i+'" class="pcard');
+  }).join("");
+  $("handHint").textContent=myTurn
+    ?(legal.length<hand.length?"خاصك تتبع القانون — العب ورقة مضاءة":"اختر أي ورقة")
+    :(S.phase==="bidding"?"ورقك — قيّم يدك قبل المزايدة":"");
+  Array.prototype.forEach.call($("hand").querySelectorAll(".pcard.playable"),function(el){
+    function go(){var c=S.hands[0][+el.getAttribute("data-idx")];if(c&&S.turn===0&&!S.busy)playCard(0,c);}
+    el.addEventListener("click",go);
+    el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});
+  });
+}
+function renderAll(){renderScores();renderSeats();renderTrick();renderHand();}
+function hidePanels(){$("bidPanel").classList.remove("on");$("trumpPanel").classList.remove("on");}
+function showBidPanel(){
+  hidePanels();
+  var opts=nextBidOptions();
+  $("bidTitle").textContent=S.highBid?("أعلى مزايدة "+S.highBid+" — دورك"):"دورك في المزايدة";
+  var html='<button class="bid-btn pass" data-bid="0">باس</button>';
+  opts.forEach(function(b){html+='<button class="bid-btn" data-bid="'+b+'">'+b+'</button>';});
+  $("bidRow").innerHTML=html;
+  $("bidPanel").classList.add("on");
+  Array.prototype.forEach.call($("bidRow").querySelectorAll("button"),function(btn){
+    btn.addEventListener("click",function(){applyBid(0,+btn.getAttribute("data-bid"));});
+  });
+}
+function showTrumpPanel(){
+  hidePanels();
+  $("trumpRow").innerHTML=SUITS.map(function(s,i){
+    var count=S.hands[0].filter(function(c){return c.suit===i;}).length;
+    return '<button class="trump-btn suit-'+s.id+'" data-suit="'+i+'">'+suitSvg(s.id)+s.name+'<small>عندك '+count+'</small></button>';
+  }).join("");
+  $("trumpPanel").classList.add("on");
+  Array.prototype.forEach.call($("trumpRow").querySelectorAll("button"),function(btn){
+    btn.addEventListener("click",function(){chooseTrump(+btn.getAttribute("data-suit"));});
+  });
+}
+var modalAction=null;
+function showModal(title,lines,btnText,action){
+  $("modalTitle").textContent=title;$("modalLines").innerHTML=lines;
+  $("modalBtn").textContent=btnText;modalAction=action;
+  $("modal").classList.add("on");
+}
+function hideModal(){$("modal").classList.remove("on");}
+$("modalBtn").addEventListener("click",function(){hideModal();if(modalAction)modalAction();});
+$("modalExit").addEventListener("click",exitToHome);
+function exitToHome(){
+  clearTimers();hideModal();
+  $("game").classList.remove("on");$("home").style.display="";
+  window.scrollTo(0,0);
+}
+function startGame(){
+  $("home").style.display="none";
+  $("game").classList.add("on");
+  window.scrollTo(0,0);
+  newMatch();
+}
+$("playBtn").addEventListener("click",startGame);
+$("playBtn2").addEventListener("click",startGame);
+$("exitBtn").addEventListener("click",exitToHome);
+$("newMatchBtn").addEventListener("click",function(){hideModal();newMatch();toast("مباراة جديدة");});
+$("soundBtn").addEventListener("click",function(){
+  soundOn=!soundOn;$("soundBtn").textContent=soundOn?"🔊":"🔇";
+  if(soundOn)beep(700,.07);
+});
+
+/* home decoration */
+(function(){
+  var showcase=[{suit:0,rank:1},{suit:1,rank:12},{suit:2,rank:3},{suit:3,rank:11}];
+  var html=showcase.map(function(c,i){
+    return cardHtml(c).replace('class="pcard','style="--r:'+((i-1.5)*5)+'deg;--y:'+(Math.abs(i-1.5)*5)+'px" class="pcard');
+  }).join("")+backHtml().replace('class="pcard','style="--r:8deg;--y:8px" class="pcard');
+  $("heroCards").innerHTML=html;
+  $("suitsRow").innerHTML=SUITS.map(function(s){
+    return '<div class="suit-item suit-'+s.id+'">'+suitSvg(s.id)+s.name+'</div>';
+  }).join("");
+})();
+window.__touti={get state(){return S;},legalCards:legalCards,trickWinner:trickWinner};
+</script>
+</body>
+</html>
