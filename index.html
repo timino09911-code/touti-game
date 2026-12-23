@@ -448,6 +448,27 @@ footer{color:#dccba6}
   .atout-banner{min-height:44px}
   .score .big{font-size:1.2rem}
 }
+/* Background music: small visible YouTube player (Moroccan oud) */
+.music-bar{display:flex;align-items:center;gap:.65rem;margin:.35rem 0 0;padding:.32rem .6rem;
+  background:linear-gradient(180deg,#113d31,#0c2f26);border:1px solid var(--line);
+  border-radius:14px;cursor:pointer}
+.yt-wrap{width:96px;height:54px;flex:none;overflow:hidden;border-radius:8px;direction:ltr;
+  border:1px solid rgba(198,161,91,.55);background:#000}
+.yt-wrap iframe{width:192px;height:108px;border:0;display:block;
+  transform:scale(.5);transform-origin:top left}
+.music-meta{min-width:0;line-height:1.45}
+.music-meta .music-title{font-weight:700;font-size:.92rem;color:var(--gold2)}
+.music-meta a{color:#eadfc6;font-size:.8rem;text-decoration:none;display:block;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.music-meta a:hover{text-decoration:underline}
+.music-hint{display:none;font-size:.8rem;color:#fff;font-weight:700}
+.music-bar.needs-tap{border-color:var(--gold2);box-shadow:0 0 0 2px rgba(231,201,135,.45)}
+.music-bar.needs-tap .music-hint{display:block}
+@media (max-width:560px){
+  .yt-wrap{width:80px;height:45px}
+  .yt-wrap iframe{transform:scale(.4167)}
+  .music-meta .music-title{font-size:.86rem}
+}
 </style>
 </head>
 <body class="page-bg">
@@ -652,8 +673,16 @@ footer{color:#dccba6}
   <div class="topbar">
     <button class="icon-btn" id="exitBtn" data-fr="✕ Quitter">✕ خروج</button>
     <div class="title" data-fr="Le Touti marocain">التوتي المغربي</div>
-    <button class="icon-btn" id="soundBtn" aria-label="الصوت — طرب أندلسي هادئ" title="طرب أندلسي هادئ">🔊</button>
+    <button class="icon-btn" id="soundBtn" aria-label="الصوت — عود مغربي هادئ" title="عود مغربي هادئ">🔊</button>
     <button class="icon-btn" id="newMatchBtn" data-fr="Nouvelle partie">مباراة جديدة</button>
+  </div>
+  <div class="music-bar" id="musicBar" title="الموسيقى الخلفية">
+    <div class="yt-wrap"><div id="ytMusic"></div></div>
+    <div class="music-meta">
+      <div class="music-title" data-fr="🎵 Oud marocain apaisant">🎵 عود مغربي هادئ</div>
+      <a href="https://youtu.be/_XIYlJf_iLg?is=mHIsL68Es-F0I9fz" target="_blank" rel="noopener">Atlantic Moroccan Oud — Riad Noir ↗</a>
+      <div class="music-hint" data-fr="Touchez ici pour lancer la musique">اضغط هنا لتشغيل الموسيقى</div>
+    </div>
   </div>
   <div class="atout-banner waiting" id="atoutBanner" aria-live="polite"><span class="atout-label">الأتو:</span><span class="atout-wait">مازال ما تختارش</span></div>
   <div class="scoreboard">
@@ -1074,11 +1103,11 @@ function beep(freq,dur){
     o.connect(g);g.connect(masterGain);o.start();o.stop(ctx.currentTime+dur);
   }catch(e){}
 }
-/* ---- Calm Andalusian tarab (ala) background, composed for the table ----
-   Slow nay melody in maqam rasd (rast colours, quarter tones included),
-   doubled softly by oud the way an ala orchestra plays in unison, with a
-   faint qanun tremolo on long notes, a whisper of tar frame drum and a
-   low rebab-like drone. Original loop, kept well under the game sounds. */
+/* ---- Background music: the Moroccan oud track the player chose on
+   YouTube (Atlantic Moroccan Oud — Riad Noir), played through a small
+   visible YouTube player in the game bar, low volume, looping.
+   The composed Andalusian synth loop below stays only as a fallback
+   if YouTube cannot load or the embed errors. ---- */
 function pluck(freq,vol,when,dest,decay){
   var ctx=audioCtx,t=when||ctx.currentTime,dec=decay||1.5;
   var o=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();
@@ -1188,7 +1217,7 @@ function scheduleBgStep(step,when){
   else if(step%12===9)tarHit(when,false,.01);
 }
 var bgNextTime=0;
-function startBgMusic(){
+function startSynthMusic(){
   if(!soundOn||bgTimer)return;
   try{ensureAudio();}catch(e){return;}
   var ctx=audioCtx;
@@ -1214,7 +1243,7 @@ function startBgMusic(){
     }
   },200);
 }
-function stopBgMusic(){
+function stopSynthMusic(){
   if(bgTimer){clearInterval(bgTimer);bgTimer=null;}
   clearTimeout(duckTimer);
   if(!audioCtx||!musicGain)return;
@@ -1227,12 +1256,88 @@ function stopBgMusic(){
     },800);
   }
 }
-function duckMusic(seconds){ /* let applause / victory speak over the tarab */
-  if(!bgTimer||!musicGain||!audioCtx)return;
-  musicGain.gain.setTargetAtTime(.3,audioCtx.currentTime,.15);
+/* ---- YouTube background player ---- */
+var YT_VIDEO_ID="_XIYlJf_iLg",YT_VOLUME=30;
+var ytPlayer=null,ytReady=false,ytFailed=false,ytLoading=false,wantBgMusic=false;
+function createYtPlayer(){
+  if(ytPlayer||!(window.YT&&YT.Player))return;
+  ytPlayer=new YT.Player("ytMusic",{
+    width:192,height:108,videoId:YT_VIDEO_ID,
+    playerVars:{autoplay:0,controls:0,disablekb:1,fs:0,iv_load_policy:3,
+      loop:1,playlist:YT_VIDEO_ID,modestbranding:1,playsinline:1,rel:0},
+    events:{
+      onReady:function(){
+        ytReady=true;
+        try{ytPlayer.setVolume(YT_VOLUME);}catch(e){}
+        if(wantBgMusic&&soundOn&&$("game").classList.contains("on"))playYtMusic();
+      },
+      onStateChange:function(e){
+        if(e.data===1)$("musicBar").classList.remove("needs-tap"); /* playing */
+        if(e.data===0&&wantBgMusic&&soundOn){ /* ended: loop it ourselves too */
+          try{ytPlayer.seekTo(0);ytPlayer.playVideo();}catch(err){}
+        }
+      },
+      onError:function(){
+        ytFailed=true;$("musicBar").classList.remove("needs-tap");
+        if(wantBgMusic&&soundOn&&$("game").classList.contains("on"))startSynthMusic();
+      }
+    }
+  });
+}
+function ensureYtPlayer(){
+  if(ytPlayer||ytFailed)return;
+  if(window.YT&&YT.Player){createYtPlayer();return;}
+  if(ytLoading)return;
+  ytLoading=true;
+  window.onYouTubeIframeAPIReady=createYtPlayer;
+  var tag=document.createElement("script");
+  tag.src="https://www.youtube.com/iframe_api";
+  tag.onerror=function(){
+    ytFailed=true;
+    if(wantBgMusic&&soundOn&&$("game").classList.contains("on"))startSynthMusic();
+  };
+  document.head.appendChild(tag);
+}
+function playYtMusic(){
+  if(!ytReady||!ytPlayer)return;
+  try{ytPlayer.setVolume(YT_VOLUME);ytPlayer.playVideo();}catch(e){}
+  /* if the browser blocked sound autoplay, invite one tap on the bar */
+  setTimeout(function(){
+    if(!wantBgMusic||!ytReady)return;
+    var st=-1;try{st=ytPlayer.getPlayerState();}catch(e){}
+    if(st!==1&&st!==3)$("musicBar").classList.add("needs-tap");
+  },1800);
+}
+function startBgMusic(){
+  if(!soundOn)return;
+  wantBgMusic=true;
+  if(ytFailed){startSynthMusic();return;}
+  ensureYtPlayer();
+  playYtMusic(); /* no-op until ready; onReady plays if still wanted */
+}
+function stopBgMusic(){
+  wantBgMusic=false;
+  $("musicBar").classList.remove("needs-tap");
+  if(ytReady&&ytPlayer){try{ytPlayer.pauseVideo();}catch(e){}}
+  stopSynthMusic();
+}
+$("musicBar").addEventListener("click",function(e){
+  if(e.target.closest&&e.target.closest("a"))return;
+  if(!soundOn)return;
+  wantBgMusic=true;
+  if(ytFailed){startSynthMusic();return;}
+  ensureYtPlayer();playYtMusic();
+});
+ensureYtPlayer(); /* cue the player early so Play can start it in the tap */
+function duckMusic(seconds){ /* let applause / victory speak over the music */
   clearTimeout(duckTimer);
+  if(ytReady&&ytPlayer&&wantBgMusic){try{ytPlayer.setVolume(8);}catch(e){}}
+  if(bgTimer&&musicGain&&audioCtx)
+    musicGain.gain.setTargetAtTime(.3,audioCtx.currentTime,.15);
   duckTimer=setTimeout(function(){
-    if(bgTimer&&musicGain)musicGain.gain.setTargetAtTime(.9,audioCtx.currentTime,.7);
+    if(ytReady&&ytPlayer&&wantBgMusic){try{ytPlayer.setVolume(YT_VOLUME);}catch(e){}}
+    if(bgTimer&&musicGain&&audioCtx)
+      musicGain.gain.setTargetAtTime(.9,audioCtx.currentTime,.7);
   },seconds*1000);
 }
 /* applause: many short filtered noise claps */
