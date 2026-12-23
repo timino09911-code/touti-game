@@ -663,7 +663,7 @@ footer{color:#dccba6}
   <div class="atout-banner waiting" id="atoutBanner" aria-live="polite"><span class="atout-label">الأتو:</span><span class="atout-wait">مازال ما تختارش</span></div>
   <div class="scoreboard">
     <div class="score us"><div><div class="who">أنت وعمر</div><div class="small" id="usRound">نقاط الجولة: 0</div></div><div class="big" id="usScore">0</div></div>
-    <div class="score them"><div><div class="who">يوسف وسارة</div><div class="small" id="themRound">نقاط الجولة: 0</div></div><div class="big" id="themScore">0</div></div>
+    <div class="score them"><div><div class="who">يوسف ومهدي</div><div class="small" id="themRound">نقاط الجولة: 0</div></div><div class="big" id="themScore">0</div></div>
   </div>
   <div class="contract" id="contract"></div>
 
@@ -720,7 +720,7 @@ var STRENGTH={1:10,3:9,12:8,11:7,10:6,7:5,6:4,5:3,4:2,2:1};
 var POINTS={1:11,3:10,12:4,11:3,10:2,7:0,6:0,5:0,4:0,2:0};
 var FACE_NAME={10:"صوطة",11:"حصان",12:"ملك"};
 var BIDS=[70,80,90,100,110,120,130,150,170,190,210,230];
-var NAMES=["أنت","يوسف","عمر","سارة"];
+var NAMES=["أنت","يوسف","عمر","مهدي"];
 var TARGET=600;
 
 /* ---- original old Spanish National / Moroccan card faces ----
@@ -828,8 +828,8 @@ function finishBidding(){
 function chooseTrump(suit){
   S.trump=suit;S.phase="play";S.leader=S.bidder;S.turn=S.bidder;
   hidePanels();renderAll();
-  toast(NAMES[S.bidder]+" شرا بـ"+S.highBid+" — الأتو هو "+SUITS[suit].name);
-  setMsg("<span class='hl'>"+NAMES[S.bidder]+"</span> شرا بـ<span class='hl'>"+S.highBid+"</span> — الأتو هو <span class='hl'>"+SUITS[suit].name+"</span>، وهو يبدأ اللعب");
+  toast((S.bidder===0?"شريت":NAMES[S.bidder]+" شرا")+" بـ"+S.highBid+" — الأتو هو "+SUITS[suit].name);
+  setMsg(S.bidder===0?("شريت بـ<span class='hl'>"+S.highBid+"</span> — الأتو هو <span class='hl'>"+SUITS[suit].name+"</span>، ونتا تبدا اللعب"):("<span class='hl'>"+NAMES[S.bidder]+"</span> شرا بـ<span class='hl'>"+S.highBid+"</span> — الأتو هو <span class='hl'>"+SUITS[suit].name+"</span>، وهو يبدأ اللعب"));
   beep(780,.09);
   later(function(){playTurn();},900);
 }
@@ -946,7 +946,7 @@ function resolveTrick(){
   S.roundPoints[teamOf(winner)]+=pts;
   var trickEl=document.getElementById("trick");
   trickEl.className="trick collect to-"+winner;
-  setMsg("<span class='hl'>"+NAMES[winner]+"</span> ربح الدورة (+"+pts+(last?" مع القاعة":"")+")");
+  setMsg(winner===0?("ربحت الدورة (+"+pts+(last?" مع القاعة":"")+")"):("<span class='hl'>"+NAMES[winner]+"</span> ربح الدورة (+"+pts+(last?" مع القاعة":"")+")"));
   beep(teamOf(winner)===0?880:330,.1);
   renderScores();renderSeats(winner);
   later(function(){
@@ -1326,7 +1326,7 @@ function renderAtout(){
   el.innerHTML=suitCardHtml(S.trump)
     +'<span class="atout-label">الأتو هو:</span>'
     +'<span class="atout-name">'+SUITS[S.trump].name+'</span>'
-    +(S.bidder>=0?'<span class="atout-by">'+NAMES[S.bidder]+' شرا بـ<b>'+S.highBid+'</b></span>':"")
+    +(S.bidder>=0?'<span class="atout-by">'+(S.bidder===0?"شريت":NAMES[S.bidder]+" شرا")+' بـ<b>'+S.highBid+'</b></span>':"")
     +(S.ghnaPoints?'<span class="atout-by">غنا +<b>'+S.ghnaPoints+'</b></span>':"");
 }
 var SEAT_CLASS=["seat-bottom","seat-right","seat-top","seat-left"];
