@@ -495,6 +495,27 @@ footer{color:#dccba6}
   .atout-banner{min-height:44px}
   .score .big{font-size:1.2rem}
 }
+/* Ghna notice: appears in the flow under the atout banner the moment
+   the Ghna activates automatically, so it never covers the cards or
+   the table, then fades away on its own. Non-blocking: no tap needed. */
+.ghna-notice{display:none;width:min(600px,96%);margin:.45rem auto 0;
+  background:linear-gradient(180deg,#fff6df,#f3dfae);color:var(--ink);
+  border:2px solid var(--gold-dark);border-radius:16px;padding:.5rem 1.1rem .55rem;
+  text-align:center;box-shadow:0 10px 26px rgba(0,0,0,.45);pointer-events:none}
+.ghna-notice.on{display:block;animation:ghnaIn .35s ease}
+@keyframes ghnaIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.ghna-notice .ghna-title{display:block;font-weight:800;font-size:1.12rem;color:var(--burgundy);line-height:1.5}
+.ghna-notice .ghna-line{display:block;font-size:1rem;font-weight:600;line-height:1.65}
+.ghna-notice .ghna-val{color:var(--green2);font-weight:800;font-size:1.14em;white-space:nowrap}
+.ghna-notice .ghna-note{display:block;font-size:.88rem;color:#5a4a33;line-height:1.6}
+.atout-banner .ghna-chip{background:linear-gradient(180deg,#efd49c,var(--gold));color:#2b1f08;
+  border:1px solid var(--gold-dark);border-radius:999px;padding:.06rem .75rem;font-weight:800}
+.atout-banner .ghna-chip b{color:var(--burgundy)}
+@media (max-width:560px){
+  .ghna-notice{padding:.45rem .8rem .5rem}
+  .ghna-notice .ghna-title{font-size:1.04rem}
+  .ghna-notice .ghna-line{font-size:.95rem}
+}
 </style>
 </head>
 <body class="page-bg">
@@ -616,6 +637,7 @@ footer{color:#dccba6}
           <li>شرا 100 أو أكثر: كل الغنا</li>
         </ul>
         <p>هنا كيبان دور زر +20: إلا شرا شريكك بـ70 وعندك كونط، زدتي +20 ولات 90 والغنا ديالك كيتحسب.</p>
+        <p>ملي كيتفعّل الغنا، كيبان <strong>تنبيه واضح في الطبلة</strong> فيه شكون خذاه وشحال زاد (+20 أو +40) — ما خاصك تضغط حتى زر، النقاط كتحسب أوتوماتيكياً.</p>
       </div>
       <div class="rule-item">
         <h4>6. حساب النقاط</h4>
@@ -679,6 +701,7 @@ footer{color:#dccba6}
           <li>Enchère 100 ou plus : toutes les Ghna</li>
         </ul>
         <p>C'est là que le +20 sert : votre partenaire achète à 70, vous avez un count, vous ajoutez +20 → 90, et votre Ghna compte.</p>
+        <p>Quand la Ghna s'active, un <strong>avis clair s'affiche à la table</strong> avec qui l'a eue et combien elle ajoute (+20 ou +40) — aucun bouton à presser, les points sont comptés automatiquement.</p>
       </div>
       <div class="rule-item">
         <h4>6. Calcul des points</h4>
@@ -717,6 +740,7 @@ footer{color:#dccba6}
   </div>
   <div class="room-bar" id="roomBar"><span id="roomBarText"></span><button id="roomBarCopy" type="button">نسخ رابط الغرفة</button></div>
   <div class="atout-banner waiting" id="atoutBanner" aria-live="polite"><span class="atout-label">الأتو:</span><span class="atout-wait">مازال ما تختارش</span></div>
+  <div class="ghna-notice" id="ghnaNotice" role="status" aria-live="polite"></div>
   <div class="scoreboard">
     <div class="score us"><div><div class="who" id="usWho">أنت وعمر</div><div class="small" id="usRound">نقاط الجولة: 0</div></div><div class="big" id="usScore">0</div></div>
     <div class="score them"><div><div class="who" id="themWho">يوسف ومهدي</div><div class="small" id="themRound">نقاط الجولة: 0</div></div><div class="big" id="themScore">0</div></div>
@@ -811,10 +835,10 @@ footer{color:#dccba6}
 "use strict";
 /* ================= Touti engine ================= */
 var SUITS=[
- {id:"oros",   name:"الذهب",  color:"#a87f2d"},
- {id:"copas",  name:"الگوباص", color:"#8c3049"},
- {id:"espadas",name:"شباضة", color:"#31597f"},
- {id:"bastos", name:"لكحل",  color:"#176B52"}
+ {id:"oros",   name:"الذهب",  fr:"Dheb (Or)",      color:"#a87f2d"},
+ {id:"copas",  name:"الگوباص", fr:"Koubbas (Coupe)", color:"#8c3049"},
+ {id:"espadas",name:"شباضة", fr:"Chbada (Épée)",  color:"#31597f"},
+ {id:"bastos", name:"لكحل",  fr:"Lekhel (Bâton)", color:"#176B52"}
 ];
 var RANKS=[1,2,3,4,5,6,7,10,11,12];
 var STRENGTH={1:10,3:9,12:8,11:7,10:6,7:5,6:4,5:3,4:2,2:1};
@@ -930,6 +954,7 @@ function startRound(){
   S.trump=-1;S.bidder=-1;S.trick=[];S.leader=-1;S.turn=-1;S.tricksPlayed=0;
   S.roundPoints=[0,0];S.ghnaPoints=0;S.ghnaSuits={};S.busy=false;S.collectWinner=-1;
   S.played=[];S.voids=[[false,false,false,false],[false,false,false,false],[false,false,false,false],[false,false,false,false]];
+  ghnaNoticeState=null;hideGhnaNotice();
   hideModal();
   renderAll();
   setMsg("جولة جديدة — المزايدة تبدأ من <span class='hl'>"+dispName((S.dealer+1)%4)+"</span>");
@@ -1045,14 +1070,18 @@ function chooseTrump(suit){
      buyer or his partner holds a count — no waiting to win a trick
      or for your turn to announce it. */
   var ghnas=activateGhnaAtStart();
+  /* Show the Ghna notice before rendering/broadcasting, so the host
+     and every guest see who got +20/+40 at the same moment. */
+  announceGhna(ghnas);
   hidePanels();renderAll();
   var mine=MODE==="bots"&&S.bidder===0;
-  var ghnaText=ghnas.length
-    ?" · غنا "+ghnas.map(function(g){return SUITS[g.suit].name+" +"+g.value+" ("+dispName(g.player)+")";}).join("، ")
-    :"";
-  toast((mine?"شريت":dispName(S.bidder)+" شرا")+" بـ"+S.highBid+" — الأتو هو "+SUITS[suit].name+ghnaText);
+  /* With a Ghna, the notice + atout banner already say it all; the
+     toast would only cover the notice, so it stays for plain rounds. */
+  if(!ghnas.length)
+    toast((mine?"شريت":dispName(S.bidder)+" شرا")+" بـ"+S.highBid+" — الأتو هو "+SUITS[suit].name);
+  /* The notice carries the Ghna detail; the message stays short. */
   setMsg((mine?("شريت بـ<span class='hl'>"+S.highBid+"</span> — الأتو هو <span class='hl'>"+SUITS[suit].name+"</span>، ونتا تبدا اللعب"):("<span class='hl'>"+dispName(S.bidder)+"</span> شرا بـ<span class='hl'>"+S.highBid+"</span> — الأتو هو <span class='hl'>"+SUITS[suit].name+"</span>، وهو يبدأ اللعب"))
-    +(ghnas.length?" — الغنا تفعّل مباشرة: <span class='hl'>"+ghnaText.replace(" · غنا ","غنا ")+"</span>":""));
+    +(ghnas.length?" — <span class='hl'>الغنا تفعّل أوتوماتيكياً ✓</span>":""));
   beep(ghnas.length?990:780,.12);
   if(MODE!=="guest")driveLater({kind:"playTurn"},900,playTurn);
 }
@@ -1536,6 +1565,11 @@ function scrubDepartedName(oldName){
     $("modalTitle").textContent=modalState.title;
     $("modalLines").textContent=modalState.lines;
   }
+  /* A visible Ghna notice re-renders with current names, so a player
+     who just left reads "Bot" there too. */
+  var gn=$("ghnaNotice");
+  if(gn&&gn.classList.contains("on")&&ghnaNoticeState)
+    gn.innerHTML=ghnaNoticeHtml(ghnaNoticeState);
 }
 function setMsg(html){
   lastMsgHtml=html;$("msg").innerHTML=html;
@@ -1550,6 +1584,76 @@ function toast(text){
   toastState={text:text,seq:toastState.seq+1};
   showToast(text);
   if(MODE==="host"&&typeof broadcastState==="function")broadcastState();
+}
+/* ---- Ghna notice ----
+   The Ghna activates by itself the moment the trump is chosen, and
+   players kept looking for where to press to claim it. So at that
+   exact moment a clear notice appears under the atout banner for
+   everyone at the table: who got it, for which team, and the exact
+   value (+20 ordinary, +40 trump). It needs no tap, covers nothing
+   (it sits in the flow), and fades by itself after a few seconds;
+   the atout banner keeps a small "Ghna +X" chip for the whole round.
+   Online, the host broadcasts the notice with the snapshot (seq +
+   round), so guests see the same notice at the same moment, while a
+   player joining mid-round does not get a stale one. */
+var ghnaNoticeState=null,ghnaNoticeSeq=0,lastGhnaNoticeSeq=0,ghnaNoticeTimer=null;
+function curLang(){return document.documentElement.lang==="fr"?"fr":"ar";}
+function escNotice(t){
+  return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;")
+    .replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function noticeName(p){
+  if(curLang()==="fr"&&MODE==="bots")
+    return ["Vous","Youssef","Omar","Mehdi"][p]||dispName(p);
+  return dispName(p);
+}
+function ghnaNoticeHtml(notice){
+  var fr=curLang()==="fr",total=0;
+  var lines=notice.items.map(function(g){
+    total+=g.value;
+    var team=teamOf(g.player);
+    var teamNames=noticeName(team)+(fr?" et ":" و")+noticeName(team+2);
+    var suitName=fr?SUITS[g.suit].fr:SUITS[g.suit].name;
+    var kind=g.value===40
+      ?(fr?"Ghna d'atout":"غنا الأتو")
+      :(fr?"Ghna ordinaire":"غنا عادي");
+    var holder=(!fr&&MODE==="bots"&&g.player===0)
+      ?"عندك أنت":(fr?"chez ":"عند ")+escNotice(noticeName(g.player));
+    return '<span class="ghna-line">'+kind+" · "+escNotice(suitName)
+      +' <span class="ghna-val">+'+g.value+"</span> — "+holder
+      +" · "+(fr?"équipe ":"فريق ")+escNotice(teamNames)+"</span>";
+  }).join("");
+  return '<span class="ghna-title">✓ '
+    +(fr?"Ghna activée automatiquement":"تفعّل الغنا أوتوماتيكياً")
+    +(notice.items.length>1?' <span class="ghna-val">+'+total+"</span>":"")
+    +"</span>"+lines
+    +'<span class="ghna-note">'
+    +(fr?"Rien à faire — les points sont comptés tout de suite"
+        :"ما خاصك تدير والو — النقاط تحسبات مباشرة")
+    +"</span>";
+}
+function showGhnaNotice(notice){
+  var el=$("ghnaNotice");if(!el||!notice||!notice.items||!notice.items.length)return;
+  el.dir=curLang()==="fr"?"ltr":"rtl";
+  el.innerHTML=ghnaNoticeHtml(notice);
+  el.classList.remove("on");void el.offsetWidth; /* restart the entrance */
+  el.classList.add("on");
+  clearTimeout(ghnaNoticeTimer);
+  ghnaNoticeTimer=setTimeout(hideGhnaNotice,4600);
+}
+function hideGhnaNotice(){
+  clearTimeout(ghnaNoticeTimer);ghnaNoticeTimer=null;
+  var el=$("ghnaNotice");if(el)el.classList.remove("on");
+}
+/* Called by the authority (bots mode / host) right when the trump is
+   chosen, before the next broadcast, so every player sees it. */
+function announceGhna(ghnas){
+  if(!ghnas||!ghnas.length){ghnaNoticeState=null;hideGhnaNotice();return;}
+  ghnaNoticeState={seq:++ghnaNoticeSeq,round:S.round,trump:S.trump,
+    items:ghnas.map(function(g){
+      return {player:g.player,suit:g.suit,value:g.value};})};
+  lastGhnaNoticeSeq=ghnaNoticeSeq;
+  showGhnaNotice(ghnaNoticeState);
 }
 var masterGain=null;
 function ensureAudio(){
@@ -1688,21 +1792,29 @@ function renderScores(){
 }
 var atoutShown=-1;
 function renderAtout(){
-  var el=$("atoutBanner");if(!el)return;
+  var el=$("atoutBanner");if(!el||!S)return;
+  var fr=curLang()==="fr";
   if(S.trump<0){
     atoutShown=-1;
     el.className="atout-banner waiting";
-    el.innerHTML='<span class="atout-label">الأتو:</span><span class="atout-wait">مازال ما تختارش</span>';
+    el.innerHTML=fr
+      ?'<span class="atout-label">Atout :</span><span class="atout-wait">pas encore choisi</span>'
+      :'<span class="atout-label">الأتو:</span><span class="atout-wait">مازال ما تختارش</span>';
     return;
   }
   var isNew=atoutShown!==S.trump;
   atoutShown=S.trump;
   el.className="atout-banner on"+(isNew?" pop":"");
   el.innerHTML=suitCardHtml(S.trump)
-    +'<span class="atout-label">الأتو هو:</span>'
-    +'<span class="atout-name">'+SUITS[S.trump].name+'</span>'
-    +(S.bidder>=0?'<span class="atout-by">'+(MODE==="bots"&&S.bidder===0?"شريت":dispName(S.bidder)+" شرا")+' بـ<b>'+S.highBid+'</b></span>':"")
-    +(S.ghnaPoints?'<span class="atout-by">غنا +<b>'+S.ghnaPoints+'</b></span>':"");
+    +'<span class="atout-label">'+(fr?"Atout :":"الأتو هو:")+'</span>'
+    +'<span class="atout-name">'+(fr?SUITS[S.trump].fr:SUITS[S.trump].name)+'</span>'
+    +(S.bidder>=0?'<span class="atout-by">'+(fr
+        ?escNotice(noticeName(S.bidder))+" a acheté à <b>"+S.highBid+"</b>"
+        :(MODE==="bots"&&S.bidder===0?"شريت":escNotice(dispName(S.bidder))+" شرا")+" بـ<b>"+S.highBid+"</b>")
+      +'</span>':"")
+    /* The chip stays for the whole round after the notice fades. */
+    +(S.ghnaPoints?'<span class="atout-by ghna-chip">✓ '
+      +(fr?"Ghna +":"الغنا +")+'<b>'+S.ghnaPoints+'</b></span>':"");
 }
 var SEAT_CLASS=["seat-bottom","seat-right","seat-top","seat-left"];
 var seatsSig="";
@@ -1859,7 +1971,7 @@ $("modalBtn").addEventListener("click",function(){
 });
 $("modalExit").addEventListener("click",exitToHome);
 function exitToHome(){
-  clearTimers();
+  clearTimers();hideGhnaNotice();
   if(MODE!=="bots"&&typeof leaveRoom==="function")leaveRoom();
   hideModal();
   $("roomBar").classList.remove("on");
@@ -1931,6 +2043,9 @@ function setLang(lang){
     btn.classList.toggle("on",btn.getAttribute("data-lang")===lang);
   });
   document.documentElement.lang=lang==="fr"?"fr":"ar";
+  renderAtout(); /* atout banner + Ghna chip follow the toggle */
+  var gn=$("ghnaNotice");
+  if(gn&&gn.classList.contains("on")&&ghnaNoticeState)showGhnaNotice(ghnaNoticeState);
 }
 Array.prototype.forEach.call(document.querySelectorAll(".lang-btn[data-lang]"),function(btn){
   btn.addEventListener("click",function(){setLang(btn.getAttribute("data-lang"));});
@@ -2052,6 +2167,7 @@ function migObject(){
     seatOwners:seatOwners.slice(),
     seats:roomSeats?JSON.parse(JSON.stringify(roomSeats)):null,
     msg:lastMsgHtml,toast:toastState,modal:modalState,seq:stateSeq,
+    ghnaNotice:ghnaNoticeState,
     state:roomStarted?fullStateForMig():null};
 }
 function encryptMigForSeat(seat){
@@ -2394,6 +2510,7 @@ function snapshotFor(seat){
   return {type:"state",seat:seat,room:roomInfo,
     names:NAMES.map(function(n,i){return S.humans[i]?n:BOT_LABEL;}),
     humans:S.humans.slice(),msg:lastMsgHtml,toast:toastState,modal:modalState,
+    ghnaNotice:ghnaNoticeState,
     seq:stateSeq,successorSeat:succ,
     mig:(seat===succ&&cachedMigFor===seat)?cachedMigPack:null,
     state:{scores:S.scores,dealer:S.dealer,round:S.round,phase:S.phase,
@@ -2491,6 +2608,7 @@ function leaveRoom(){
   }
   MODE="bots";LOCAL_SEAT=0;roomInfo=null;roomStarted=false;welcomed=false;
   currentHostSeat=0;lastMigPack=null;lastTableMeta=null;lastStateSeq=-1;
+  ghnaNoticeState=null;lastGhnaNoticeSeq=0;hideGhnaNotice();
   expectedSeats=[];reconnectedSeats={};
   migrationHoldHost=false;suppressHostLeaving=false;roomBarSig="";
 }
@@ -2509,7 +2627,8 @@ function startGuestWatchdog(){
 function joinAsGuest(hostPeerId,info,onFull,onFail,opts){
   opts=opts||{};
   MODE="guest";welcomed=false;
-  if(!opts.migrationReconnect){roomStarted=false;lastStateSeq=-1;}
+  if(!opts.migrationReconnect){roomStarted=false;lastStateSeq=-1;
+    ghnaNoticeState=null;lastGhnaNoticeSeq=0;hideGhnaNotice();}
   leavingIntentionally=false;
   var settled=false,token=opts.token;
   function stale(){return token!==undefined&&token!==migrationToken;}
@@ -2803,6 +2922,7 @@ function becomeHost(mig,claimedPeer){
   if(mig.started&&mig.state){
     var check={names:NAMES.slice(),humans:humans.slice(),seat:mySeat,
       room:roomInfo,msg:lastMsgHtml,toast:toastState,modal:modalState,
+      ghnaNotice:mig.ghnaNotice||null,
       state:mig.state};
     if(!sanitizeSnapshot(check)){
       /* Corrupt pack: keep the table id and start a fresh match
@@ -2815,6 +2935,13 @@ function becomeHost(mig,claimedPeer){
       startHostGame();return;
     }
     S=mig.state;
+    /* Keep the Ghna notice state (already seen, so it is not shown
+       again) and keep its seq monotonic for the next activation. */
+    ghnaNoticeState=check.ghnaNotice||null;
+    if(ghnaNoticeState){
+      ghnaNoticeSeq=Math.max(ghnaNoticeSeq,ghnaNoticeState.seq);
+      lastGhnaNoticeSeq=Math.max(lastGhnaNoticeSeq,ghnaNoticeState.seq);
+    }
     S.humans=humans.slice();
     S.humans[oldHost]=false; /* departed host: bot seat, open to a newcomer */
     expectedSeats.forEach(function(s){S.humans[s]=false;}); /* until they reconnect */
@@ -2845,6 +2972,7 @@ function becomeHost(mig,claimedPeer){
   }else{
     /* Lobby migration: same room, new host, departed seat open. */
     roomStarted=false;migrationHoldHost=false;S=null;modalState=null;
+    ghnaNoticeState=null;hideGhnaNotice();
     roomSeats=(Array.isArray(mig.seats)?mig.seats:[]).slice(0,4).map(function(x){
       return {name:cleanName(x&&x.name)||"لاعب",human:!!(x&&x.human)};});
     while(roomSeats.length<4)
@@ -2969,6 +3097,21 @@ function sanitizeSnapshot(msg){
   msg.msg=sanitizeMsg(msg.msg||"");
   if(msg.toast)msg.toast={text:String(msg.toast.text||"").slice(0,120),
     seq:+msg.toast.seq||0};
+  /* Ghna notice from the host: only the game's own shape survives —
+     who (seat), which suit, and the exact +20/+40 value. */
+  if(msg.ghnaNotice&&typeof msg.ghnaNotice==="object"
+      &&Array.isArray(msg.ghnaNotice.items)
+      &&msg.ghnaNotice.items.length>=1&&msg.ghnaNotice.items.length<=4
+      &&msg.ghnaNotice.items.every(function(g){
+        return g&&g.player>=0&&g.player<4&&g.suit>=0&&g.suit<4
+          &&(g.value===20||g.value===40);})){
+    msg.ghnaNotice={seq:Math.max(0,+msg.ghnaNotice.seq||0),
+      round:Math.max(0,+msg.ghnaNotice.round||0),
+      trump:(msg.ghnaNotice.trump>=-1&&msg.ghnaNotice.trump<4)
+        ?msg.ghnaNotice.trump:-1,
+      items:msg.ghnaNotice.items.map(function(g){
+        return {player:g.player,suit:g.suit,value:g.value};})};
+  }else msg.ghnaNotice=null;
   if(msg.modal)msg.modal={title:String(msg.modal.title||"").slice(0,160),
     lines:String(msg.modal.lines||"").slice(0,300),
     btn:String(msg.modal.btn||"").slice(0,60)};
@@ -3075,6 +3218,16 @@ function applySnapshot(msg){
     if(S.phase==="play"&&S.turn===LOCAL_SEAT&&!S.busy)
       setMsg(S.trick.length===0?"دورك — العب ورقة":"دورك — اختر ورقة (المضاءة مسموحة)");
     else setMsg(msg.msg||"");
+  }
+  if(S.phase==="bidding")hideGhnaNotice();
+  /* Same Ghna notice the host showed, at the same moment — but only
+     at the start of that round's play, never stale for a late joiner. */
+  if(msg.ghnaNotice&&msg.ghnaNotice.seq>lastGhnaNoticeSeq){
+    lastGhnaNoticeSeq=msg.ghnaNotice.seq;
+    ghnaNoticeSeq=Math.max(ghnaNoticeSeq,msg.ghnaNotice.seq);
+    ghnaNoticeState=msg.ghnaNotice;
+    if(S.phase==="play"&&S.tricksPlayed===0&&msg.ghnaNotice.round===S.round)
+      showGhnaNotice(msg.ghnaNotice);
   }
   if(msg.toast&&msg.toast.seq>lastToastSeq){
     lastToastSeq=msg.toast.seq;showToast(msg.toast.text);
