@@ -495,9 +495,23 @@ footer{color:#dccba6}
   .atout-banner{min-height:44px}
   .score .big{font-size:1.2rem}
 }
-/* Ghna notice: appears in the flow under the atout banner the moment
-   the Ghna activates automatically, so it never covers the cards or
-   the table, then fades away on its own. Non-blocking: no tap needed. */
+/* Manual Ghna: the sing button sits in the flow above the hand, only
+   for the buyer or his partner when he holds an eligible count. The
+   written announcement appears under the atout banner only after
+   somebody actually presses to sing, then fades away on its own. */
+.ghna-actions{display:none;flex-wrap:wrap;gap:.55rem;justify-content:center;
+  align-items:center;margin:.3rem auto .1rem;width:min(640px,98%)}
+.ghna-actions.on{display:flex}
+.ghna-btn{background:linear-gradient(180deg,#efd49c,var(--gold) 62%,#b08c46);
+  color:#2b1f08;border:2px solid var(--gold-dark);border-radius:999px;
+  font-size:1.22rem;font-weight:800;line-height:1.3;padding:.55rem 1.7rem;
+  box-shadow:0 8px 20px rgba(198,161,91,.38),inset 0 1px 0 #fff9;
+  animation:ghnaPulse 1.6s ease-in-out infinite}
+.ghna-btn small{display:block;font-size:.82rem;font-weight:700;color:#5a4315}
+.ghna-btn:active{transform:scale(.97)}
+.ghna-btn:disabled{opacity:.55;cursor:wait;animation:none}
+@keyframes ghnaPulse{0%,100%{box-shadow:0 8px 20px rgba(198,161,91,.30),inset 0 1px 0 #fff9}
+  50%{box-shadow:0 8px 26px rgba(231,201,135,.62),inset 0 1px 0 #fff9}}
 .ghna-notice{display:none;width:min(600px,96%);margin:.45rem auto 0;
   background:linear-gradient(180deg,#fff6df,#f3dfae);color:var(--ink);
   border:2px solid var(--gold-dark);border-radius:16px;padding:.5rem 1.1rem .55rem;
@@ -627,7 +641,7 @@ footer{color:#dccba6}
       </div>
       <div class="rule-item">
         <h4>5. الغنا (Ghna)</h4>
-        <p>إلا كان عندك أو عند شريكك كونط (الري والحصان من نفس اللون)، الغنا كيتفعّل <strong>مباشرة ملي يتختار الأتو</strong> — بلا ما تتسنى تربح دورة أو يجي دورك. الشروط حسب الشرا:</p>
+        <p>إلا كان عند الشاري أو شريكو كونط (الري والحصان من نفس اللون)، الغنا <strong>يدوي</strong>: ملي يتختار الأتو كيبان زر <strong>«غنّي»</strong> غير للي عندو الكونط، وهو يضغط عليه بنفسو باش يغني — بلا ما يتسنى يربح دورة أو يجي دورو. الشروط حسب الشرا:</p>
         <ul class="pts-chips">
           <li>غنا عادي: 20 نقطة</li>
           <li>غنا الأتو: 40 نقطة</li>
@@ -637,7 +651,7 @@ footer{color:#dccba6}
           <li>شرا 100 أو أكثر: كل الغنا</li>
         </ul>
         <p>هنا كيبان دور زر +20: إلا شرا شريكك بـ70 وعندك كونط، زدتي +20 ولات 90 والغنا ديالك كيتحسب.</p>
-        <p>ملي كيتفعّل الغنا، كيبان <strong>تنبيه واضح في الطبلة</strong> فيه شكون خذاه وشحال زاد (+20 أو +40) — ما خاصك تضغط حتى زر، النقاط كتحسب أوتوماتيكياً.</p>
+        <p>النقاط ما كتحسب حتى يضغط صاحب الكونط على زر <strong>«غنّي 20»</strong> أو <strong>«غنّي 40 في الأتو»</strong>. ملي يغني، كتبان مكتوبة في الطبلة «فلان غنى 20» أو «فلان غنى 40 في الأتو» مع صوت تنبيه خفيف، والنقاط كتزاد لفريقو. إلا ما ضغطش قبل ما تسالي الجولة، الغنا ما كيتحسبش.</p>
       </div>
       <div class="rule-item">
         <h4>6. حساب النقاط</h4>
@@ -691,7 +705,7 @@ footer{color:#dccba6}
       </div>
       <div class="rule-item">
         <h4>5. La Ghna</h4>
-        <p>Si vous ou votre partenaire avez un « count » (Roi + Cavalier de la même couleur), la Ghna s'active <strong>dès que l'atout est choisi</strong> — sans attendre de remporter un pli. Conditions selon l'enchère :</p>
+        <p>Si l'acheteur ou son partenaire a un « count » (Roi + Cavalier de la même couleur), la Ghna est <strong>manuelle</strong> : dès que l'atout est choisi, un bouton <strong>« Chanter »</strong> apparaît uniquement pour celui qui a le count, et il appuie lui-même pour chanter — sans attendre de remporter un pli. Conditions selon l'enchère :</p>
         <ul class="pts-chips">
           <li>Ghna ordinaire : 20 points</li>
           <li>Ghna d'atout : 40 points</li>
@@ -701,7 +715,7 @@ footer{color:#dccba6}
           <li>Enchère 100 ou plus : toutes les Ghna</li>
         </ul>
         <p>C'est là que le +20 sert : votre partenaire achète à 70, vous avez un count, vous ajoutez +20 → 90, et votre Ghna compte.</p>
-        <p>Quand la Ghna s'active, un <strong>avis clair s'affiche à la table</strong> avec qui l'a eue et combien elle ajoute (+20 ou +40) — aucun bouton à presser, les points sont comptés automatiquement.</p>
+        <p>Les points ne comptent que lorsque le joueur appuie sur <strong>« Chanter 20 »</strong> ou <strong>« Chanter 40 à l'atout »</strong>. Il s'affiche alors à la table « Untel a chanté 20 » ou « Untel a chanté 40 à l'atout », avec un léger son, et les points sont ajoutés à son équipe. Sans appui avant la fin de la manche, la Ghna ne compte pas.</p>
       </div>
       <div class="rule-item">
         <h4>6. Calcul des points</h4>
@@ -756,6 +770,7 @@ footer{color:#dccba6}
   </div>
 
   <div class="msg" id="msg"></div>
+  <div class="ghna-actions" id="ghnaActions" aria-live="polite"></div>
 
   <div class="panel" id="bidPanel">
     <div class="panel-title" id="bidTitle">دورك في المزايدة</div>
@@ -952,7 +967,8 @@ function startRound(){
   S.supported=[false,false,false,false];S.hadSupportChance=[false,false,false,false];S.supportTurn=-1;
   S.resume=null;S.busyStage=null;S.migrationHold=false;
   S.trump=-1;S.bidder=-1;S.trick=[];S.leader=-1;S.turn=-1;S.tricksPlayed=0;
-  S.roundPoints=[0,0];S.ghnaPoints=0;S.ghnaSuits={};S.busy=false;S.collectWinner=-1;
+  S.roundPoints=[0,0];S.ghnaPoints=0;S.ghnaSuits={};S.ghnaPending=[];
+  S.busy=false;S.collectWinner=-1;
   S.played=[];S.voids=[[false,false,false,false],[false,false,false,false],[false,false,false,false],[false,false,false,false]];
   ghnaNoticeState=null;hideGhnaNotice();
   hideModal();
@@ -1066,23 +1082,20 @@ function finishBidding(){
 }
 function chooseTrump(suit){
   S.trump=suit;S.phase="play";S.leader=S.bidder;S.turn=S.bidder;
-  /* Ghna activates right now, as soon as the trump is known, if the
-     buyer or his partner holds a count — no waiting to win a trick
-     or for your turn to announce it. */
-  var ghnas=activateGhnaAtStart();
-  /* Show the Ghna notice before rendering/broadcasting, so the host
-     and every guest see who got +20/+40 at the same moment. */
-  announceGhna(ghnas);
+  /* Manual Ghna: counts held by the buyer or his partner become
+     ready to sing, but nothing is credited and no notice appears
+     until that player presses his own "غنّي" button. Bots press
+     theirs themselves a moment later. */
+  S.ghnaPending=eligibleGhnaEntries();
+  ghnaNoticeState=null;hideGhnaNotice();
   hidePanels();renderAll();
   var mine=MODE==="bots"&&S.bidder===0;
-  /* With a Ghna, the notice + atout banner already say it all; the
-     toast would only cover the notice, so it stays for plain rounds. */
-  if(!ghnas.length)
-    toast((mine?"شريت":dispName(S.bidder)+" شرا")+" بـ"+S.highBid+" — الأتو هو "+SUITS[suit].name);
-  /* The notice carries the Ghna detail; the message stays short. */
-  setMsg((mine?("شريت بـ<span class='hl'>"+S.highBid+"</span> — الأتو هو <span class='hl'>"+SUITS[suit].name+"</span>، ونتا تبدا اللعب"):("<span class='hl'>"+dispName(S.bidder)+"</span> شرا بـ<span class='hl'>"+S.highBid+"</span> — الأتو هو <span class='hl'>"+SUITS[suit].name+"</span>، وهو يبدأ اللعب"))
-    +(ghnas.length?" — <span class='hl'>الغنا تفعّل أوتوماتيكياً ✓</span>":""));
-  beep(ghnas.length?990:780,.12);
+  /* No Ghna hint in this message: it is broadcast to the whole
+     table, and whose count it is stays private until he sings.
+     The sing button itself is the hint, on his device only. */
+  setMsg(mine?("شريت بـ<span class='hl'>"+S.highBid+"</span> — الأتو هو <span class='hl'>"+SUITS[suit].name+"</span>، ونتا تبدا اللعب"):("<span class='hl'>"+dispName(S.bidder)+"</span> شرا بـ<span class='hl'>"+S.highBid+"</span> — الأتو هو <span class='hl'>"+SUITS[suit].name+"</span>، وهو يبدأ اللعب"));
+  beep(780,.12);
+  scheduleBotGhna();
   if(MODE!=="guest")driveLater({kind:"playTurn"},900,playTurn);
 }
 
@@ -1101,8 +1114,9 @@ function ghnaPairs(hand){
   return out;
 }
 /* Ghna credit depends on the contract level: nothing under 80, only a
-   side Ghna (20) at 80, up to 40 at 90, everything from 100. It is
-   near-guaranteed now: the Ghna activates as soon as trump is chosen. */
+   side Ghna (20) at 80, up to 40 at 90, everything from 100. Singing
+   is manual now, but a bot always presses his own button, so his
+   estimate can still count on it. */
 function ghnaCredit(hand,trump,bid){
   if(bid&&bid<80)return 0;
   var cap=bid===80?20:(bid===90?40:(!bid?40:999));
@@ -1189,7 +1203,7 @@ function botBid(p){
     return;
   }
   /* partner is buying: never fight him. With a count, add +20 on his
-     contract (the Ghna, worth at least 20, now activates at once).
+     contract (the Ghna is worth at least 20 once he sings it).
      Only a monster hand raises over him to choose its own trump. */
   if(S.highBidder===partner){
     if(value>=S.highBid+30){
@@ -1314,29 +1328,87 @@ function clearTrickAndContinue(){
   S.leader=winner;S.turn=winner;
   playTurn();
 }
-/* Ghna activates immediately when trump is chosen: every count held
-   by the buyer or his partner counts at once, within the contract
-   cap (under 80 none, 80 one side Ghna of 20, 90 up to 40, 100+ all).
-   No waiting to win a trick or for a turn to announce it. */
-function activateGhnaAtStart(){
+/* Manual Ghna. When the trump is chosen, every count held by the
+   buyer or his partner is recorded as ready to sing — but no points
+   are credited yet. The holder himself presses "غنّي" (his partner
+   has his own button for his own count), and only then do the
+   points count, within the contract cap (under 80 none, 80 one side
+   Ghna of 20, 90 up to 40 in total, 100+ all). The button is only
+   offered while its value still fits the remaining cap, so at 90 a
+   sung 20 leaves no room for a later 40, and a sung 40 closes the
+   20s. If nobody presses before the round ends, nothing counts. */
+function ghnaCap(){
+  if(!S||S.highBid<80)return 0;
+  return S.highBid===80?20:(S.highBid===90?40:999);
+}
+function eligibleGhnaEntries(){
   if(S.highBid<80)return [];
-  var cap=S.highBid===80?20:(S.highBid===90?40:999);
-  var candidates=[];
+  var entries=[];
   [S.bidder,(S.bidder+2)%4].forEach(function(player){
     ghnaPairs(S.hands[player]).forEach(function(s){
-      if(!S.ghnaSuits[s])
-        candidates.push({player:player,suit:s,value:s===S.trump?40:20});
+      entries.push({player:player,suit:s,
+        value:s===S.trump?40:20,claimed:false});
     });
   });
-  candidates.sort(function(a,b){return b.value-a.value;});
-  var activated=[];
-  candidates.forEach(function(g){
-    if(S.ghnaPoints+g.value>cap)return;
-    S.ghnaSuits[g.suit]=true;S.ghnaPoints+=g.value;
-    S.roundPoints[teamOf(S.bidder)]+=g.value;
-    activated.push(g);
+  /* Trump Ghna first: bots sing in this order too. */
+  entries.sort(function(a,b){return b.value-a.value;});
+  return entries;
+}
+function ghnaEntryFits(g){
+  return !!g&&!g.claimed&&S.ghnaPoints+g.value<=ghnaCap();
+}
+/* The local player's own singable counts — the only ones that get a
+   button on this device. A partner online sees his own button. */
+function localGhnaEntries(){
+  if(!S||S.phase!=="play"||S.migrationHold||!Array.isArray(S.ghnaPending))
+    return [];
+  return S.ghnaPending.filter(function(g){
+    return g.player===LOCAL_SEAT&&ghnaEntryFits(g);
   });
-  return activated;
+}
+/* Authority only (bots mode / host): credit one pressed Ghna, write
+   "فلان غنى 20/40" for the whole table and play the soft alert. */
+function claimGhna(player,suit){
+  if(MODE==="guest"||!S||S.phase!=="play"||S.migrationHold)return false;
+  var entry=null;
+  (S.ghnaPending||[]).forEach(function(g){
+    if(g.player===player&&g.suit===suit)entry=g;
+  });
+  if(!ghnaEntryFits(entry))return false;
+  entry.claimed=true;
+  S.ghnaSuits[entry.suit]=true;S.ghnaPoints+=entry.value;
+  S.roundPoints[teamOf(S.bidder)]+=entry.value;
+  announceGhna(entry);
+  ghnaSound();
+  renderAll();
+  return true;
+}
+/* A bot presses his own button shortly after the trump is chosen,
+   trump Ghna before side Ghna. A bot holding a side 20 waits while
+   his human partner still holds an unsung trump 40 that his 20
+   would block at a 90 contract; late in the round he sings anyway
+   rather than lose the 20 altogether. If a human takes the bot's
+   seat before the timer fires, the button becomes his to press. */
+function scheduleBotGhna(){
+  if(MODE==="guest"||!S||S.phase!=="play")return;
+  var round=S.round,delay=850;
+  (S.ghnaPending||[]).forEach(function(g){
+    if(g.claimed||!isBotSeat(g.player))return;
+    var entry=g,wait=delay;delay+=650;
+    later(function botSing(){
+      if(!S||S.round!==round||S.phase!=="play"||entry.claimed)return;
+      if(!isBotSeat(entry.player))return; /* a human took the seat */
+      if(S.migrationHold){later(botSing,1200);return;}
+      if(!ghnaEntryFits(entry))return;
+      var blocksHumanTrump=(S.ghnaPending||[]).some(function(o){
+        return o!==entry&&!o.claimed&&o.value>entry.value
+          &&!isBotSeat(o.player)
+          &&S.ghnaPoints+entry.value+o.value>ghnaCap();
+      });
+      if(blocksHumanTrump&&S.tricksPlayed<8){later(botSing,2500);return;}
+      claimGhna(entry.player,entry.suit);
+    },wait);
+  });
 }
 function teamNames(team){return dispName(team)+" و"+dispName(team+2);}
 function endRound(){
@@ -1399,11 +1471,12 @@ function botChooseCard(p){
   function isMaster(c){return higherUnseen(c)===0;}
   function oppVoidIn(s){return isVoid((p+1)%4,s)||isVoid((p+3)%4,s);}
   function partnerHasTrump(){return !isVoid(partner,trump)&&unseenTrump>0;}
-  /* Ghna already activated at trump choice, so a count pair no
-     longer needs protecting until a trick is won. */
-  var ghnaPending=false;
+  /* The bot sings his Ghna right after the trump is chosen, and the
+     right to sing is recorded then, so a count pair no longer needs
+     protecting until a trick is won. */
+  var ghnaPairNeedsProtection=false;
   function breaksGhna(c){
-    if(!ghnaPending||(c.rank!==12&&c.rank!==11))return false;
+    if(!ghnaPairNeedsProtection||(c.rank!==12&&c.rank!==11))return false;
     return hasCard(hand,c.suit,c.rank===12?11:12)&&!S.ghnaSuits[c.suit];
   }
   /* contract arithmetic: how badly are points needed right now? */
@@ -1434,7 +1507,7 @@ function botChooseCard(p){
         sc+=pts;
         return sc;
       }
-      if(ghnaPending&&(isMaster(c)))sc+=16; /* win a trick, announce the Ghna */
+      if(ghnaPairNeedsProtection&&(isMaster(c)))sc+=16; /* win a trick, announce the Ghna */
       if(isTrump){
         if(buying){
           if(myTrumps>=3){ /* draw the defence's trump with a high one */
@@ -1476,7 +1549,7 @@ function botChooseCard(p){
       else if(suitLen>=3)sc+=9+suitLen;   /* low from length: establish the suit */
       else sc+=6;
       if(hasCard(hand,c.suit,1))sc-=5;    /* keep the suit for the ace */
-      if(ghnaPending&&hasCard(hand,c.suit,12)&&hasCard(hand,c.suit,11))sc+=4;
+      if(ghnaPairNeedsProtection&&hasCard(hand,c.suit,12)&&hasCard(hand,c.suit,11))sc+=4;
       return sc;
     }
 
@@ -1519,7 +1592,7 @@ function botChooseCard(p){
         if(pos===1&&trickPts<8&&!desperate)sc-=15; /* second hand low: partner is behind */
         if(pos===2)sc+=7;                   /* third hand fights for partner's lead */
         if(lastToPlay)sc+=trickPts>=4?10:-6;/* fourth hand: take it if it pays */
-        if(ghnaPending)sc+=15;              /* win now, announce the Ghna */
+        if(ghnaPairNeedsProtection)sc+=15;              /* win now, announce the Ghna */
         if(desperate)sc+=16;
         if(contractDone)sc-=8;
         if(tricksLeft===1)sc+=34;           /* the last 10 points */
@@ -1565,8 +1638,8 @@ function scrubDepartedName(oldName){
     $("modalTitle").textContent=modalState.title;
     $("modalLines").textContent=modalState.lines;
   }
-  /* A visible Ghna notice re-renders with current names, so a player
-     who just left reads "Bot" there too. */
+  /* A visible Ghna announcement re-renders with current names, so a
+     player who just left reads "Bot" there too. */
   var gn=$("ghnaNotice");
   if(gn&&gn.classList.contains("on")&&ghnaNoticeState)
     gn.innerHTML=ghnaNoticeHtml(ghnaNoticeState);
@@ -1585,17 +1658,19 @@ function toast(text){
   showToast(text);
   if(MODE==="host"&&typeof broadcastState==="function")broadcastState();
 }
-/* ---- Ghna notice ----
-   The Ghna activates by itself the moment the trump is chosen, and
-   players kept looking for where to press to claim it. So at that
-   exact moment a clear notice appears under the atout banner for
-   everyone at the table: who got it, for which team, and the exact
-   value (+20 ordinary, +40 trump). It needs no tap, covers nothing
-   (it sits in the flow), and fades by itself after a few seconds;
-   the atout banner keeps a small "Ghna +X" chip for the whole round.
-   Online, the host broadcasts the notice with the snapshot (seq +
-   round), so guests see the same notice at the same moment, while a
-   player joining mid-round does not get a stale one. */
+/* ---- Manual Ghna button + written announcement ----
+   Singing is manual: the buyer or his partner who holds an eligible
+   count gets his own "غنّي" button above his hand and presses it
+   himself. Only then is it written at the table for everyone —
+   "فلان غنى 20" or "فلان غنى 40 في الأتو" — with a soft alert
+   sound, and the points are credited. Nothing appears or counts by
+   itself when the trump is chosen. The announcement sits in the
+   flow under the atout banner, covers nothing, and fades after a
+   few seconds; the atout banner keeps a small "Ghna +X" chip for
+   the whole round. Online, the host broadcasts the announcement
+   with the snapshot (seq + round + trick), so guests see and hear
+   it at the same moment, while a player joining later in the round
+   does not get a stale one. */
 var ghnaNoticeState=null,ghnaNoticeSeq=0,lastGhnaNoticeSeq=0,ghnaNoticeTimer=null;
 function curLang(){return document.documentElement.lang==="fr"?"fr":"ar";}
 function escNotice(t){
@@ -1608,29 +1683,29 @@ function noticeName(p){
   return dispName(p);
 }
 function ghnaNoticeHtml(notice){
-  var fr=curLang()==="fr",total=0;
+  var fr=curLang()==="fr";
   var lines=notice.items.map(function(g){
-    total+=g.value;
     var team=teamOf(g.player);
     var teamNames=noticeName(team)+(fr?" et ":" و")+noticeName(team+2);
     var suitName=fr?SUITS[g.suit].fr:SUITS[g.suit].name;
-    var kind=g.value===40
-      ?(fr?"Ghna d'atout":"غنا الأتو")
-      :(fr?"Ghna ordinaire":"غنا عادي");
-    var holder=(!fr&&MODE==="bots"&&g.player===0)
-      ?"عندك أنت":(fr?"chez ":"عند ")+escNotice(noticeName(g.player));
-    return '<span class="ghna-line">'+kind+" · "+escNotice(suitName)
-      +' <span class="ghna-val">+'+g.value+"</span> — "+holder
-      +" · "+(fr?"équipe ":"فريق ")+escNotice(teamNames)+"</span>";
+    var title;
+    if(fr){
+      title=(g.player===LOCAL_SEAT
+        ?"Vous avez chanté "
+        :escNotice(noticeName(g.player))+" a chanté ")
+        +g.value+(g.value===40?" à l'atout":"");
+    }else{
+      title=(g.player===LOCAL_SEAT
+        ?"غنيت "
+        :escNotice(noticeName(g.player))+" غنى ")
+        +g.value+(g.value===40?" في الأتو":"");
+    }
+    return '<span class="ghna-title">♪ '+title+'</span>'
+      +'<span class="ghna-line">'+escNotice(suitName)
+      +' <span class="ghna-val">+'+g.value+"</span> · "
+      +(fr?"équipe ":"فريق ")+escNotice(teamNames)+"</span>";
   }).join("");
-  return '<span class="ghna-title">✓ '
-    +(fr?"Ghna activée automatiquement":"تفعّل الغنا أوتوماتيكياً")
-    +(notice.items.length>1?' <span class="ghna-val">+'+total+"</span>":"")
-    +"</span>"+lines
-    +'<span class="ghna-note">'
-    +(fr?"Rien à faire — les points sont comptés tout de suite"
-        :"ما خاصك تدير والو — النقاط تحسبات مباشرة")
-    +"</span>";
+  return lines;
 }
 function showGhnaNotice(notice){
   var el=$("ghnaNotice");if(!el||!notice||!notice.items||!notice.items.length)return;
@@ -1645,15 +1720,55 @@ function hideGhnaNotice(){
   clearTimeout(ghnaNoticeTimer);ghnaNoticeTimer=null;
   var el=$("ghnaNotice");if(el)el.classList.remove("on");
 }
-/* Called by the authority (bots mode / host) right when the trump is
-   chosen, before the next broadcast, so every player sees it. */
-function announceGhna(ghnas){
-  if(!ghnas||!ghnas.length){ghnaNoticeState=null;hideGhnaNotice();return;}
+/* Called by the authority (bots mode / host) the moment a player
+   presses to sing, before the next broadcast, so every player sees
+   "فلان غنى 20/40" at the same moment. */
+function announceGhna(entry){
+  if(!entry)return;
   ghnaNoticeState={seq:++ghnaNoticeSeq,round:S.round,trump:S.trump,
-    items:ghnas.map(function(g){
-      return {player:g.player,suit:g.suit,value:g.value};})};
+    tricks:S.tricksPlayed,
+    items:[{player:entry.player,suit:entry.suit,value:entry.value}]};
   lastGhnaNoticeSeq=ghnaNoticeSeq;
   showGhnaNotice(ghnaNoticeState);
+}
+/* The local player's own sing button(s): one per eligible count he
+   holds, shown only while it can still be sung. His partner online
+   gets his own button on his own device for his own count. */
+var ghnaActionsSig="";
+function renderGhnaActions(){
+  var el=$("ghnaActions");if(!el)return;
+  var entries=(typeof localGhnaEntries==="function")?localGhnaEntries():[];
+  var fr=curLang()==="fr";
+  var sig=(S?S.round:0)+"|"+LOCAL_SEAT+"|"+(fr?"fr":"ar")+"|"
+    +entries.map(function(g){return g.suit+"-"+g.value;}).join(",");
+  if(sig===ghnaActionsSig)return; /* leave the button under the finger alone */
+  ghnaActionsSig=sig;
+  if(!entries.length){el.className="ghna-actions";el.innerHTML="";return;}
+  el.dir=fr?"ltr":"rtl";
+  el.innerHTML=entries.map(function(g){
+    var suitName=fr?SUITS[g.suit].fr:SUITS[g.suit].name;
+    var label=fr
+      ?("♪ Chanter "+g.value+(g.value===40?" à l'atout":""))
+      :("♪ غنّي "+g.value+(g.value===40?" في الأتو":""));
+    var small=fr
+      ?("Vous avez le count de "+suitName+" — appuyez pour chanter")
+      :("عندك كونط "+suitName+" — اضغط باش تغني وتتحسب ليك");
+    return '<button type="button" class="ghna-btn" data-suit="'+g.suit+'">'
+      +escNotice(label)+"<small>"+escNotice(small)+"</small></button>";
+  }).join("");
+  el.className="ghna-actions on";
+  Array.prototype.forEach.call(el.querySelectorAll(".ghna-btn"),function(btn){
+    btn.addEventListener("click",function(){
+      if(btn.disabled)return;
+      btn.disabled=true; /* one press; the snapshot removes the button */
+      var suit=+btn.getAttribute("data-suit");
+      if(MODE==="guest"){
+        sendIntent({type:"ghna",suit:suit});
+        /* If the host never confirms, let him press again. */
+        setTimeout(function(){if(btn.isConnected)btn.disabled=false;},3000);
+      }else claimGhna(LOCAL_SEAT,suit);
+    });
+  });
 }
 var masterGain=null;
 function ensureAudio(){
@@ -1674,6 +1789,22 @@ function beep(freq,dur){
     g.gain.setValueAtTime(.1,ctx.currentTime);
     g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+dur);
     o.connect(g);g.connect(masterGain);o.start();o.stop(ctx.currentTime+dur);
+  }catch(e){}
+}
+/* Soft two-note alert when somebody sings the Ghna. */
+function ghnaSound(){
+  if(!soundOn)return;
+  try{
+    var ctx=ensureAudio(),now=ctx.currentTime;
+    [880,1174.66].forEach(function(freq,i){
+      var t=now+i*.14;
+      var o=ctx.createOscillator(),g=ctx.createGain();
+      o.type="triangle";o.frequency.value=freq;
+      g.gain.setValueAtTime(.0001,t);
+      g.gain.exponentialRampToValueAtTime(.055,t+.025);
+      g.gain.exponentialRampToValueAtTime(.0001,t+.34);
+      o.connect(g);g.connect(masterGain);o.start(t);o.stop(t+.38);
+    });
   }catch(e){}
 }
 /* ---- Background music: the oud MP3 supplied by the owner,
@@ -1881,7 +2012,7 @@ function renderHand(){
   });
 }
 function renderAll(){
-  renderScores();renderSeats();renderTrick();renderHand();
+  renderScores();renderSeats();renderTrick();renderHand();renderGhnaActions();
   if(MODE==="host"&&typeof broadcastState==="function")broadcastState();
 }
 function hidePanels(){$("bidPanel").classList.remove("on");$("trumpPanel").classList.remove("on");$("game").classList.remove("panel-on");}
@@ -2044,6 +2175,7 @@ function setLang(lang){
   });
   document.documentElement.lang=lang==="fr"?"fr":"ar";
   renderAtout(); /* atout banner + Ghna chip follow the toggle */
+  renderGhnaActions(); /* sing button follows the toggle */
   var gn=$("ghnaNotice");
   if(gn&&gn.classList.contains("on")&&ghnaNoticeState)showGhnaNotice(ghnaNoticeState);
 }
@@ -2155,7 +2287,8 @@ function fullStateForMig(){
     supported:S.supported,hadSupportChance:S.hadSupportChance,supportTurn:S.supportTurn,
     trump:S.trump,bidder:S.bidder,trick:S.trick,leader:S.leader,turn:S.turn,
     tricksPlayed:S.tricksPlayed,roundPoints:S.roundPoints,
-    ghnaPoints:S.ghnaPoints,ghnaSuits:S.ghnaSuits,busy:S.busy,busyStage:S.busyStage,
+    ghnaPoints:S.ghnaPoints,ghnaSuits:S.ghnaSuits,ghnaPending:S.ghnaPending,
+    busy:S.busy,busyStage:S.busyStage,
     collectWinner:S.collectWinner,played:S.played,voids:S.voids,
     resume:S.resume,migrationHold:!!S.migrationHold,hands:S.hands}));
 }
@@ -2462,6 +2595,7 @@ function guestLeft(seat,conn){
     scrubDepartedName(leavingName);
     toast(leavingName+" خرج — بلاصتو ولات Bot فقط حتى يدخل حد آخر مكانه");
     renderAll();updateRoomBar();
+    scheduleBotGhna(); /* the bot now presses that seat's sing button */
     if(S.phase==="bidding"&&S.turn===LOCAL_SEAT
         &&$("bidPanel").classList.contains("on"))showBidPanel();
     if(migrationHoldHost||S.resume)return; /* pending step drives itself */
@@ -2491,6 +2625,9 @@ function handleIntent(seat,msg){
   }else if(msg.type==="trump"&&S.phase==="trump"&&S.bidder===seat
       &&msg.suit>=0&&msg.suit<4){
     chooseTrump(msg.suit);
+  }else if(msg.type==="ghna"&&S.phase==="play"
+      &&msg.suit>=0&&msg.suit<4){
+    claimGhna(seat,msg.suit); /* validates his own count + cap */
   }else if(msg.type==="play"&&S.phase==="play"&&S.turn===seat&&!S.busy&&msg.card){
     var card=null;
     S.hands[seat].forEach(function(c){
@@ -2518,7 +2655,12 @@ function snapshotFor(seat){
       supported:S.supported,hadSupportChance:S.hadSupportChance,supportTurn:S.supportTurn,
       trump:S.trump,bidder:S.bidder,trick:S.trick,leader:S.leader,turn:S.turn,
       tricksPlayed:S.tricksPlayed,roundPoints:S.roundPoints,
-      ghnaPoints:S.ghnaPoints,ghnaSuits:S.ghnaSuits,busy:S.busy,busyStage:S.busyStage,
+      ghnaPoints:S.ghnaPoints,ghnaSuits:S.ghnaSuits,
+      /* Only this seat's own singable counts: nobody learns from the
+         snapshot that another player is holding a count. */
+      ghnaPending:(S.ghnaPending||[]).filter(function(g){
+        return g.player===seat;}),
+      busy:S.busy,busyStage:S.busyStage,
       collectWinner:S.collectWinner,played:S.played,voids:S.voids,
       migrationHold:!!S.migrationHold,
       hands:S.hands.map(function(h,i){return i===seat?h:[];})}};
@@ -2935,8 +3077,8 @@ function becomeHost(mig,claimedPeer){
       startHostGame();return;
     }
     S=mig.state;
-    /* Keep the Ghna notice state (already seen, so it is not shown
-       again) and keep its seq monotonic for the next activation. */
+    /* Keep the Ghna announcement state (already seen, so it is not
+       shown again) and keep its seq monotonic for the next singing. */
     ghnaNoticeState=check.ghnaNotice||null;
     if(ghnaNoticeState){
       ghnaNoticeSeq=Math.max(ghnaNoticeSeq,ghnaNoticeState.seq);
@@ -3005,6 +3147,7 @@ function resumeMigration(){
   if(S)S.migrationHold=false;
   clearTimeout(resumeMigrationTimer);resumeMigrationTimer=null;
   toast("اللعب كيكمل — بلاصة المضيف اللي خرج ولات Bot فقط حتى يدخل حد آخر مكانه");
+  scheduleBotGhna(); /* bot seats sing any count still unsung */
   if(modalState&&S&&S.phase==="roundEnd"){renderAll();return;}
   if(executeResume())return;
   if(!S)return;
@@ -3073,6 +3216,15 @@ function sanitizeSnapshot(msg){
   st.signals=Array.isArray(st.signals)?st.signals.slice(0,4).map(function(x){
     return (x==="as"||x==="count")?x:null;}):[null,null,null,null];
   st.ghnaSuits=(st.ghnaSuits&&typeof st.ghnaSuits==="object")?st.ghnaSuits:{};
+  /* Singable counts: only the game's own shape survives. */
+  st.ghnaPending=Array.isArray(st.ghnaPending)
+    ?st.ghnaPending.filter(function(g){
+        return g&&g.player>=0&&g.player<4&&g.suit>=0&&g.suit<4
+          &&(g.value===20||g.value===40);})
+      .slice(0,4).map(function(g){
+        return {player:g.player,suit:g.suit,value:g.value,
+          claimed:!!g.claimed};})
+    :[];
   st.played=Array.isArray(st.played)?st.played.filter(function(t){
     return t&&t.player>=0&&t.player<4&&validCard(t.card);}):[];
   st.voids=(Array.isArray(st.voids)&&st.voids.length===4)
@@ -3097,8 +3249,8 @@ function sanitizeSnapshot(msg){
   msg.msg=sanitizeMsg(msg.msg||"");
   if(msg.toast)msg.toast={text:String(msg.toast.text||"").slice(0,120),
     seq:+msg.toast.seq||0};
-  /* Ghna notice from the host: only the game's own shape survives —
-     who (seat), which suit, and the exact +20/+40 value. */
+  /* Ghna announcement from the host: only the game's own shape
+     survives — who sang (seat), which suit, the exact +20/+40. */
   if(msg.ghnaNotice&&typeof msg.ghnaNotice==="object"
       &&Array.isArray(msg.ghnaNotice.items)
       &&msg.ghnaNotice.items.length>=1&&msg.ghnaNotice.items.length<=4
@@ -3107,6 +3259,7 @@ function sanitizeSnapshot(msg){
           &&(g.value===20||g.value===40);})){
     msg.ghnaNotice={seq:Math.max(0,+msg.ghnaNotice.seq||0),
       round:Math.max(0,+msg.ghnaNotice.round||0),
+      tricks:Math.min(10,Math.max(0,+msg.ghnaNotice.tricks||0)),
       trump:(msg.ghnaNotice.trump>=-1&&msg.ghnaNotice.trump<4)
         ?msg.ghnaNotice.trump:-1,
       items:msg.ghnaNotice.items.map(function(g){
@@ -3220,14 +3373,19 @@ function applySnapshot(msg){
     else setMsg(msg.msg||"");
   }
   if(S.phase==="bidding")hideGhnaNotice();
-  /* Same Ghna notice the host showed, at the same moment — but only
-     at the start of that round's play, never stale for a late joiner. */
+  /* Same written "فلان غنى…" the host showed, at the same moment,
+     with the same soft sound — but never stale for a late joiner:
+     only when it was sung in this round, this trick or the last. */
   if(msg.ghnaNotice&&msg.ghnaNotice.seq>lastGhnaNoticeSeq){
     lastGhnaNoticeSeq=msg.ghnaNotice.seq;
     ghnaNoticeSeq=Math.max(ghnaNoticeSeq,msg.ghnaNotice.seq);
     ghnaNoticeState=msg.ghnaNotice;
-    if(S.phase==="play"&&S.tricksPlayed===0&&msg.ghnaNotice.round===S.round)
+    if((S.phase==="play"||S.phase==="roundEnd")
+        &&msg.ghnaNotice.round===S.round
+        &&S.tricksPlayed<=(msg.ghnaNotice.tricks||0)+1){
       showGhnaNotice(msg.ghnaNotice);
+      ghnaSound();
+    }
   }
   if(msg.toast&&msg.toast.seq>lastToastSeq){
     lastToastSeq=msg.toast.seq;showToast(msg.toast.text);
