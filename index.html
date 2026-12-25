@@ -530,6 +530,77 @@ footer{color:#dccba6}
   .ghna-notice .ghna-title{font-size:1.04rem}
   .ghna-notice .ghna-line{font-size:.95rem}
 }
+/* ---------- Chat: quick phrases during the round, free chat after ----------
+   The drawer sits above everything (including the round-end modal, so
+   the free chat is reachable the moment a round finishes). A sent
+   phrase also pops as a speech bubble next to its player's seat, so
+   nobody has to open the drawer to follow the table talk. */
+.chat-open-btn{position:relative}
+.chat-badge{position:absolute;top:-7px;inset-inline-end:-7px;min-width:20px;height:20px;
+  padding:0 5px;border-radius:999px;background:linear-gradient(180deg,var(--burgundy2),var(--burgundy));
+  color:#fff;border:1.5px solid var(--gold2);font-size:.72rem;font-weight:800;
+  display:grid;place-items:center;line-height:1}
+.chat-badge[hidden]{display:none}
+.chat-backdrop{position:fixed;inset:0;background:rgba(4,18,14,.55);z-index:79;
+  opacity:0;pointer-events:none;transition:opacity .25s}
+.chat-backdrop.on{opacity:1;pointer-events:auto}
+.chat-drawer{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);
+  width:min(580px,100vw);height:min(74dvh,600px);z-index:80;
+  display:flex;flex-direction:column;
+  background:linear-gradient(180deg,#15503f,#0c3128);
+  border:2px solid var(--gold);border-bottom:none;border-radius:24px 24px 0 0;
+  box-shadow:0 -18px 50px rgba(0,0,0,.6);transition:transform .28s ease;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.chat-drawer.on{transform:translate(-50%,0)}
+.chat-head{display:flex;align-items:center;gap:.6rem;padding:.7rem 1rem .5rem;
+  border-bottom:1px solid rgba(198,161,91,.4)}
+.chat-head strong{font-size:1.08rem;color:var(--gold2);white-space:nowrap}
+.chat-head .chat-mode{flex:1;font-size:.82rem;color:#dccba6;line-height:1.5}
+.chat-close{background:#0e352a;border:1px solid var(--line);color:var(--ivory);
+  border-radius:999px;width:2.3rem;height:2.3rem;min-height:2.3rem;font-weight:800;flex:none}
+.chat-messages{flex:1;overflow-y:auto;padding:.7rem .9rem;display:flex;
+  flex-direction:column;gap:.45rem}
+.chat-empty{text-align:center;color:#dccba6;padding:1.2rem .5rem;line-height:1.9}
+.chat-msg{max-width:82%;background:rgba(7,30,24,.85);
+  border:1px solid rgba(198,161,91,.35);border-radius:16px;
+  padding:.4rem .75rem;line-height:1.65;align-self:flex-start;word-break:break-word}
+.chat-msg.own{align-self:flex-end;background:linear-gradient(180deg,#efd49c,var(--gold));
+  color:#2b1f08;border-color:var(--gold-dark)}
+.chat-msg .chat-name{display:block;font-size:.74rem;font-weight:800;color:var(--gold2)}
+.chat-msg.own .chat-name{color:#5a4315}
+.chat-phrases{display:grid;grid-template-columns:repeat(3,1fr);gap:.45rem;
+  padding:.55rem .8rem .2rem}
+.chat-phrase{background:#0e352a;border:1px solid var(--line);color:var(--ivory);
+  border-radius:999px;padding:.42rem .3rem;font-weight:700;font-size:.9rem;min-height:2.35rem}
+.chat-phrase:active{transform:scale(.96)}
+.chat-phrase:disabled{opacity:.5;cursor:wait}
+.chat-form{display:flex;gap:.5rem;padding:.55rem .8rem .35rem}
+.chat-form input{flex:1;min-width:0;font-family:inherit;font-size:1rem;color:var(--ink);
+  background:#fffaf0;border:2px solid var(--gold);border-radius:12px;padding:.55rem .8rem}
+.chat-form input:disabled{background:#cfc4ab;color:#6b5a3e}
+.chat-form button{background:linear-gradient(180deg,#efd49c,var(--gold));color:#2b1f08;
+  border:1px solid var(--gold-dark);border-radius:12px;font-weight:800;
+  font-size:1rem;padding:.55rem 1.25rem}
+.chat-form button:disabled{opacity:.45;cursor:not-allowed}
+.chat-hint{margin:0;padding:0 .9rem .65rem;font-size:.82rem;color:#dccba6;
+  text-align:center;line-height:1.7}
+.chat-bubble{position:absolute;z-index:6;max-width:min(240px,52vw);
+  background:#fff6df;color:var(--ink);border:2px solid var(--gold-dark);
+  border-radius:16px;padding:.35rem .7rem;font-weight:700;line-height:1.55;
+  text-align:center;box-shadow:0 10px 24px rgba(0,0,0,.45);
+  pointer-events:none;word-break:break-word;animation:chatPop .25s ease}
+.chat-bubble .chat-name{display:block;font-size:.7rem;color:var(--burgundy);font-weight:800}
+@keyframes chatPop{from{opacity:0}to{opacity:1}}
+.bubble-0{bottom:86px;left:50%;transform:translateX(-50%)}
+.bubble-2{top:86px;left:50%;transform:translateX(-50%)}
+.bubble-1{top:30%;right:58px}
+.bubble-3{top:30%;left:58px}
+@media (max-width:560px){
+  .chat-phrase{font-size:.84rem;padding:.4rem .15rem}
+  .chat-bubble{max-width:46vw;font-size:.9rem}
+  .bubble-1{right:50px}.bubble-3{left:50px}
+  .bubble-0{bottom:80px}.bubble-2{top:80px}
+}
 </style>
 </head>
 <body class="page-bg">
@@ -673,6 +744,10 @@ footer{color:#dccba6}
         <h4>8. شكون كيربح المباراة؟</h4>
         <p>اللعب كيبقى مستمر حتى يوصل شي فريق لـ600 نقطة أو يفوتها. جمع مع شريكك، خطط مزيان، وربح التحدي!</p>
       </div>
+      <div class="rule-item">
+        <h4>9. الدردشة (الشات)</h4>
+        <p>اضغط زر <strong>💬</strong> في الطبلة. <strong>أثناء الجولة</strong> الشات محدود غير بعبارات سريعة جاهزة — «عندي كونط»، «عندي آس»، «غنّي انت»… — وكتبان فوق اللاعب اللي قالها، باش اللعب يبقى نقي وما تتكشفش الورق. <strong>بعد ما تسالي الجولة</strong> كيفتح الشات الحر وتقدر تهضر عادي مع اللاعبين حتى تبدا الجولة الجاية.</p>
+      </div>
     </div>
 
     <div class="rules-panel" id="rulesFr" dir="ltr" lang="fr" hidden>
@@ -737,6 +812,10 @@ footer{color:#dccba6}
         <h4>8. Qui remporte la partie ?</h4>
         <p>Le jeu continue jusqu'à ce qu'une équipe atteigne ou dépasse 600 points. Faites équipe avec votre partenaire, planifiez bien et remportez le défi !</p>
       </div>
+      <div class="rule-item">
+        <h4>9. Le chat</h4>
+        <p>Appuyez sur le bouton <strong>💬</strong> à la table. <strong>Pendant la manche</strong>, le chat est limité à des phrases rapides toutes prêtes — « J'ai un count », « J'ai un as », « Chante, toi »… — qui s'affichent au-dessus du joueur qui les dit, pour garder le jeu propre sans révéler les cartes. <strong>Après la manche</strong>, le chat libre s'ouvre et vous pouvez discuter normalement jusqu'à la manche suivante.</p>
+      </div>
     </div>
   </section>
   <div class="frieze-divider" aria-hidden="true"><svg><use href="#moroccan-star"/></svg></div>
@@ -750,6 +829,7 @@ footer{color:#dccba6}
     <button class="icon-btn" id="exitBtn" data-fr="✕ Quitter">✕ خروج</button>
     <div class="title" data-fr="Le Touti marocain">التوتي المغربي</div>
     <button class="icon-btn" id="soundBtn" aria-label="الصوت — موسيقى هادئة للتركيز" title="موسيقى هادئة للتركيز">🔊</button>
+    <button class="icon-btn chat-open-btn" id="chatBtn" type="button" aria-label="الدردشة — عبارات سريعة أثناء الجولة وشات حر بعدها" title="الدردشة — عبارات سريعة أثناء الجولة وشات حر بعدها">💬<span class="chat-badge" hidden>0</span></button>
     <button class="icon-btn" id="newMatchBtn" data-fr="Nouvelle partie">مباراة جديدة</button>
   </div>
   <div class="room-bar" id="roomBar"><span id="roomBarText"></span><button id="roomBarCopy" type="button">نسخ رابط الغرفة</button></div>
@@ -767,6 +847,7 @@ footer{color:#dccba6}
     </div>
     <div class="trick" id="trick"></div>
     <div id="seats"></div>
+    <div id="chatBubbles" aria-live="polite"></div>
   </div>
 
   <div class="msg" id="msg"></div>
@@ -824,11 +905,29 @@ footer{color:#dccba6}
       <button id="copyLinkBtn" type="button">نسخ الرابط</button>
       <button id="copyCodeBtn" type="button">نسخ الكود</button>
       <a id="whatsBtn" href="#" target="_blank" rel="noopener">واتساب</a>
+      <button id="roomChatBtn" class="chat-open-btn" type="button">💬 الدردشة<span class="chat-badge" hidden>0</span></button>
     </div>
     <button class="cta" id="startRoomBtn" type="button" style="font-size:1.12rem;padding:.7rem 2.2rem;margin-top:1rem">ابدأ اللعب</button>
     <div class="lobby-status" id="roomStatus" aria-live="polite"></div>
     <button class="lobby-close" id="roomLeaveBtn" type="button">خروج من الغرفة</button>
   </div>
+</div>
+
+<!-- Chat drawer: quick phrases during the round, free text after it -->
+<div class="chat-backdrop" id="chatBackdrop"></div>
+<div class="chat-drawer" id="chatDrawer" role="dialog" aria-label="الدردشة" inert>
+  <div class="chat-head">
+    <strong id="chatTitle">💬 الدردشة</strong>
+    <span class="chat-mode" id="chatModeNote"></span>
+    <button class="chat-close" id="chatClose" type="button" aria-label="إغلاق الدردشة">✕</button>
+  </div>
+  <div class="chat-messages" id="chatMessages" role="log" aria-live="polite"></div>
+  <div class="chat-phrases" id="chatPhrases"></div>
+  <form class="chat-form" id="chatForm">
+    <input id="chatInput" maxlength="140" autocomplete="off" placeholder="اكتب رسالتك…">
+    <button id="chatSend" type="submit">صيفط</button>
+  </form>
+  <p class="chat-hint" id="chatHint"></p>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -840,6 +939,7 @@ footer{color:#dccba6}
     <div class="lines" id="modalLines"></div>
     <div style="margin-top:1.1rem;display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap">
       <button class="cta" id="modalBtn" style="font-size:1.1rem;padding:.7rem 2.2rem"></button>
+      <button class="icon-btn chat-open-btn" id="modalChatBtn" type="button" style="padding:.7rem 1.4rem">💬 الدردشة<span class="chat-badge" hidden>0</span></button>
       <button class="icon-btn" id="modalExit" style="padding:.7rem 1.4rem" data-fr="Retour à l'accueil">الخروج للرئيسية</button>
     </div>
   </div>
@@ -1638,6 +1738,13 @@ function scrubDepartedName(oldName){
     $("modalTitle").textContent=modalState.title;
     $("modalLines").textContent=modalState.lines;
   }
+  /* Past chat messages from the departed player read "Bot" too. */
+  if(typeof chatLog!=="undefined"){
+    chatLog.forEach(function(item){
+      if(item.name===oldName)item.name=BOT_LABEL;
+    });
+    renderChatMessages();
+  }
   /* A visible Ghna announcement re-renders with current names, so a
      player who just left reads "Bot" there too. */
   var gn=$("ghnaNotice");
@@ -1770,6 +1877,250 @@ function renderGhnaActions(){
     });
   });
 }
+/* ---- Chat: quick phrases during the round, free chat after it ----
+   While a round is being played (bidding / trump / play) the chat
+   is limited to the ready-made phrases below — "عندي كونط",
+   "عندي آس", "غنّي انت"… — so the game stays clean and nobody can
+   describe his hand in free text. The moment the round ends (and
+   in the private-room lobby, before the game starts) the free
+   chat opens and people talk normally until the next round.
+   A sent message pops as a speech bubble next to its player's
+   seat and is kept in the drawer history. Online, the host is the
+   authority: guests send a chat intent, the host validates it
+   (phrase id only during the round, length, rate limit) and
+   relays it to the whole table; against the bots it is local and
+   the bots answer with phrases of their own. */
+var CHAT_PHRASES=[
+  {ar:"السلام عليكم",fr:"Salut !"},
+  {ar:"عندي كونط",fr:"J'ai un count"},
+  {ar:"عندي آس",fr:"J'ai un as"},
+  {ar:"غنّي انت",fr:"Chante, toi"},
+  {ar:"غادي نغني أنا",fr:"Je vais chanter"},
+  {ar:"زيد +20",fr:"+20, vas-y"},
+  {ar:"عندي الأتو",fr:"J'ai de l'atout"},
+  {ar:"ما عنديش الأتو",fr:"Pas d'atout pour moi"},
+  {ar:"رد بالك",fr:"Attention"},
+  {ar:"برافو!",fr:"Bravo !"},
+  {ar:"واخا",fr:"D'accord"},
+  {ar:"شكراً",fr:"Merci"}
+];
+var chatLog=[],chatSeq=0,lastChatSeq=0,chatUnread=0,chatIsOpen=false;
+var chatSendLocked=false,botChatLocked=false,chatBubbleTimers={};
+function chatFreeAllowed(){
+  if(MODE!=="bots"&&typeof roomStarted!=="undefined"&&!roomStarted)return true;
+  return !!(S&&S.phase==="roundEnd");
+}
+function chatPhraseText(id){
+  var p=CHAT_PHRASES[id];if(!p)return "";
+  return curLang()==="fr"?p.fr:p.ar;
+}
+function chatItemText(item){
+  return item.kind==="quick"?chatPhraseText(item.phraseId):String(item.text||"");
+}
+function updateChatBadges(){
+  Array.prototype.forEach.call(document.querySelectorAll(".chat-badge"),function(b){
+    b.hidden=chatUnread<=0;
+    b.textContent=chatUnread>9?"9+":String(chatUnread);
+  });
+}
+function renderChatPhrases(){
+  var el=$("chatPhrases");if(!el)return;
+  el.innerHTML=CHAT_PHRASES.map(function(p,i){
+    return '<button type="button" class="chat-phrase" data-phrase="'+i+'">'
+      +escNotice(curLang()==="fr"?p.fr:p.ar)+"</button>";
+  }).join("");
+  Array.prototype.forEach.call(el.querySelectorAll(".chat-phrase"),function(btn){
+    btn.addEventListener("click",function(){
+      sendChatQuick(+btn.getAttribute("data-phrase"));
+    });
+  });
+}
+function renderChatMessages(){
+  var el=$("chatMessages");if(!el)return;
+  var fr=curLang()==="fr";
+  if(!chatLog.length){
+    el.innerHTML='<div class="chat-empty">'
+      +(fr?"Aucun message pour l'instant.<br>Envoyez une phrase rapide pendant la manche, discutez librement après."
+          :"مازال ما كاين حتى رسالة.<br>صيفط عبارة سريعة أثناء الجولة، وهضر بحرية بعد ما تسالي.")
+      +"</div>";
+    return;
+  }
+  el.innerHTML=chatLog.map(function(item){
+    var own=item.seat===LOCAL_SEAT;
+    var name=own?(fr?"Vous":"أنت"):item.name;
+    return '<div class="chat-msg'+(own?" own":"")+'">'
+      +'<span class="chat-name">'+escNotice(name)+"</span>"
+      +escNotice(chatItemText(item))+"</div>";
+  }).join("");
+  el.scrollTop=el.scrollHeight;
+}
+function updateChatMode(){
+  var input=$("chatInput"),send=$("chatSend"),note=$("chatModeNote"),hint=$("chatHint");
+  if(!input||!send||!note||!hint)return;
+  var fr=curLang()==="fr",free=chatFreeAllowed();
+  $("chatTitle").textContent=fr?"💬 Chat":"💬 الدردشة";
+  note.textContent=free
+    ?(fr?"Chat libre — discutez normalement":"شات حر — هضرو عادي")
+    :(fr?"Pendant la manche : phrases rapides uniquement":"أثناء الجولة: عبارات سريعة فقط");
+  input.disabled=!free;send.disabled=!free;
+  input.placeholder=free
+    ?(fr?"Écrivez votre message…":"اكتب رسالتك…")
+    :(fr?"Chat libre après la manche":"الشات الحر بعد الجولة");
+  send.textContent=fr?"Envoyer":"صيفط";
+  hint.textContent=free
+    ?(fr?"Vous pouvez discuter normalement. Les phrases rapides marchent aussi."
+        :"تقدر تهضر عادي دابا، والعبارات السريعة حتى هي خدامة.")
+    :(fr?"Pendant la manche, seules les phrases rapides sont permises, pour garder le jeu propre sans révéler les cartes. Le chat libre s'ouvre après la manche."
+        :"أثناء الجولة غير العبارات السريعة، باش اللعب يبقى نقي وما تتكشفش الورق. الشات الحر كيفتح بعد الجولة.");
+  $("chatDrawer").dir=fr?"ltr":"rtl";
+}
+function openChat(){
+  chatIsOpen=true;chatUnread=0;updateChatBadges();
+  renderChatPhrases();renderChatMessages();updateChatMode();
+  $("chatDrawer").removeAttribute("inert");
+  $("chatDrawer").classList.add("on");
+  $("chatBackdrop").classList.add("on");
+  if(chatFreeAllowed())setTimeout(function(){$("chatInput").focus();},320);
+}
+function closeChat(){
+  chatIsOpen=false;
+  var d=$("chatDrawer"),b=$("chatBackdrop");
+  if(d){d.classList.remove("on");d.setAttribute("inert","");}
+  if(b)b.classList.remove("on");
+}
+function showChatBubble(item){
+  var wrap=$("chatBubbles");if(!wrap)return;
+  var seat=item.seat,old=wrap.querySelector(".bubble-seat-"+seat);
+  if(old)old.remove();
+  clearTimeout(chatBubbleTimers[seat]);
+  var text=chatItemText(item);
+  if(text.length>70)text=text.slice(0,70)+"…";
+  var own=seat===LOCAL_SEAT;
+  var name=own?(curLang()==="fr"?"Vous":"أنت"):item.name;
+  var el=document.createElement("div");
+  el.className="chat-bubble bubble-"+dispSeat(seat)+" bubble-seat-"+seat;
+  el.innerHTML='<span class="chat-name">'+escNotice(name)+"</span>"+escNotice(text);
+  wrap.appendChild(el);
+  chatBubbleTimers[seat]=setTimeout(function(){el.remove();},3800);
+}
+function addChatItem(item,isHistory){
+  if(!item||!(item.seat>=0&&item.seat<4))return;
+  if(item.seq){
+    if(chatLog.some(function(x){return x.seq===item.seq;}))return;
+    lastChatSeq=Math.max(lastChatSeq,item.seq);
+  }
+  chatLog.push(item);
+  if(chatLog.length>80)chatLog=chatLog.slice(-80);
+  renderChatMessages();
+  if(isHistory)return;
+  showChatBubble(item);
+  if(item.seat!==LOCAL_SEAT){
+    if(!chatIsOpen){chatUnread++;updateChatBadges();}
+    beep(740,.045);
+  }
+}
+function mergeChatHistory(items){
+  if(!Array.isArray(items))return;
+  items.forEach(function(item){addChatItem(item,true);});
+  chatLog.sort(function(a,b){return (a.seq||0)-(b.seq||0);});
+  renderChatMessages();
+}
+function clearChat(){
+  chatLog=[];chatUnread=0;lastChatSeq=0;updateChatBadges();
+  var wrap=$("chatBubbles");if(wrap)wrap.innerHTML="";
+  renderChatMessages();
+}
+/* Anti-spam lock on a plain timer, never on the device clock:
+   a clock jump (or a frozen clock) cannot lock the chat. */
+function chatCooldownOk(){
+  if(chatSendLocked)return false;
+  chatSendLocked=true;
+  setTimeout(function(){chatSendLocked=false;},900);
+  return true;
+}
+function sendChatQuick(phraseId){
+  if(!(phraseId>=0&&phraseId<CHAT_PHRASES.length))return;
+  if(!chatCooldownOk())return;
+  if(MODE==="guest")sendIntent({type:"chat",kind:"quick",phraseId:phraseId});
+  else if(MODE==="host")hostDeliverChat(LOCAL_SEAT,"quick",phraseId,"");
+  else{
+    var item={seq:++chatSeq,seat:LOCAL_SEAT,name:dispName(LOCAL_SEAT),
+      kind:"quick",phraseId:phraseId,text:""};
+    addChatItem(item);maybeBotChatReply(item);
+  }
+  /* Back to the game at once during the round; stay to talk after it. */
+  if(!chatFreeAllowed())closeChat();
+}
+function sendChatText(text){
+  text=String(text||"").replace(/[\u0000-\u001f\u007f]/g," ").trim().slice(0,140);
+  if(!text)return;
+  if(!chatFreeAllowed()){
+    toast(curLang()==="fr"
+      ?"Chat libre après la manche — pendant la manche, phrases rapides uniquement"
+      :"الشات الحر غير بعد الجولة — أثناء الجولة غير العبارات السريعة");
+    updateChatMode();return;
+  }
+  if(!chatCooldownOk())return;
+  if(MODE==="guest")sendIntent({type:"chat",kind:"text",text:text});
+  else if(MODE==="host")hostDeliverChat(LOCAL_SEAT,"text",-1,text);
+  else{
+    var item={seq:++chatSeq,seat:LOCAL_SEAT,name:dispName(LOCAL_SEAT),
+      kind:"text",phraseId:-1,text:text};
+    addChatItem(item);maybeBotChatReply(item);
+  }
+}
+/* Against the bots they answer in kind: phrases during the round,
+   a friendly line after it. Telling your partner bot "غنّي انت"
+   really makes him press his sing button if he holds a count. */
+function maybeBotChatReply(item){
+  if(MODE!=="bots"||botChatLocked)return;
+  var partner=(LOCAL_SEAT+2)%4,speaker=partner,replyPhrase=-1,replyText="";
+  if(item.kind==="quick"){
+    var id=item.phraseId;
+    if(id===0)replyPhrase=0;                                  /* سلام -> سلام */
+    else if(id===1||id===2||id===5)replyPhrase=9;             /* كونط/آس/+20 -> برافو */
+    else if(id===3){                                          /* غنّي انت */
+      replyPhrase=10;                                         /* واخا */
+      var pending=(S&&S.ghnaPending||[]).filter(function(g){
+        return g.player===partner&&ghnaEntryFits(g);})[0];
+      if(pending)setTimeout(function(){
+        if(MODE==="bots"&&S&&S.phase==="play")claimGhna(partner,pending.suit);
+      },900);
+    }
+    else if(id===9){replyPhrase=11;speaker=[1,2,3][Math.floor(Math.random()*3)];} /* برافو -> شكراً */
+    else if(id===11)replyPhrase=Math.random()<.5?10:-1;       /* شكراً -> واخا */
+    else if(Math.random()<.45)replyPhrase=Math.random()<.6?10:9;
+  }else{
+    var lines=["برافو عليك!","كانت جولة مزيانة","يالله، الجولة الجاية",
+      "حظ سعيد في الجولة الجاية","لعبتي مزيان"];
+    replyText=lines[Math.floor(Math.random()*lines.length)];
+    speaker=Math.random()<.7?partner:(Math.random()<.5?1:3);
+  }
+  if(replyPhrase<0&&!replyText)return;
+  botChatLocked=true;
+  setTimeout(function(){botChatLocked=false;},4500);
+  setTimeout(function(){
+    if(MODE!=="bots")return;
+    addChatItem({seq:++chatSeq,seat:speaker,name:dispName(speaker),
+      kind:replyText?"text":"quick",phraseId:replyPhrase,text:replyText});
+  },1100+Math.random()*1100);
+}
+$("chatBtn").addEventListener("click",openChat);
+$("modalChatBtn").addEventListener("click",openChat);
+$("roomChatBtn").addEventListener("click",openChat);
+$("chatClose").addEventListener("click",closeChat);
+$("chatBackdrop").addEventListener("click",closeChat);
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"&&chatIsOpen)closeChat();
+});
+$("chatForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var input=$("chatInput"),text=input.value;
+  if(!text.trim())return;
+  input.value="";
+  sendChatText(text);
+});
+renderChatPhrases();renderChatMessages();updateChatMode();
 var masterGain=null;
 function ensureAudio(){
   if(!audioCtx){
@@ -2013,6 +2364,7 @@ function renderHand(){
 }
 function renderAll(){
   renderScores();renderSeats();renderTrick();renderHand();renderGhnaActions();
+  updateChatMode(); /* free chat opens the moment the round ends */
   if(MODE==="host"&&typeof broadcastState==="function")broadcastState();
 }
 function hidePanels(){$("bidPanel").classList.remove("on");$("trumpPanel").classList.remove("on");$("game").classList.remove("panel-on");}
@@ -2086,7 +2438,7 @@ function showTrumpPanel(){
 }
 var modalAction=null;
 function showModal(title,lines,btnText,action){
-  $("modalTitle").textContent=title;$("modalLines").innerHTML=lines;
+  $("modalTitle").textContent=title;$("modalLines").textContent=lines;
   $("modalBtn").textContent=btnText;modalAction=action;
   modalState={title:title,lines:lines,btn:btnText};
   $("modal").classList.add("on");
@@ -2102,7 +2454,7 @@ $("modalBtn").addEventListener("click",function(){
 });
 $("modalExit").addEventListener("click",exitToHome);
 function exitToHome(){
-  clearTimers();hideGhnaNotice();
+  clearTimers();hideGhnaNotice();closeChat();clearChat();
   if(MODE!=="bots"&&typeof leaveRoom==="function")leaveRoom();
   hideModal();
   $("roomBar").classList.remove("on");
@@ -2116,6 +2468,7 @@ function startGame(){
   if(MODE!=="bots"&&typeof leaveRoom==="function")leaveRoom();
   leavingIntentionally=false;
   MODE="bots";LOCAL_SEAT=0;NAMES=BOT_NAMES.slice();
+  closeChat();clearChat();
   $("roomBar").classList.remove("on");
   $("home").style.display="none";
   $("game").classList.add("on");
@@ -2176,6 +2529,7 @@ function setLang(lang){
   document.documentElement.lang=lang==="fr"?"fr":"ar";
   renderAtout(); /* atout banner + Ghna chip follow the toggle */
   renderGhnaActions(); /* sing button follows the toggle */
+  renderChatPhrases();renderChatMessages();updateChatMode(); /* chat follows too */
   var gn=$("ghnaNotice");
   if(gn&&gn.classList.contains("on")&&ghnaNoticeState)showGhnaNotice(ghnaNoticeState);
 }
@@ -2238,6 +2592,7 @@ var designatedSeat=-1,cachedMigPack=null,cachedMigFor=-1,migRefreshSeq=0;
 var migrationDeadline=0,expectedSeats=[],reconnectedSeats={};
 var migrationHoldHost=false,resumeMigrationTimer=null;
 var leavingIntentionally=false,suppressHostLeaving=false;
+var chatLockedSeats={};
 function publicId(n){return "touti-ma-public-"+n+"-v1";}
 function roomPeerId(code){return "touti-ma-room-"+code.toLowerCase()+"-v1";}
 function cleanName(n){return String(n||"").replace(/[<>&"']/g,"").trim().slice(0,18);}
@@ -2301,6 +2656,7 @@ function migObject(){
     seats:roomSeats?JSON.parse(JSON.stringify(roomSeats)):null,
     msg:lastMsgHtml,toast:toastState,modal:modalState,seq:stateSeq,
     ghnaNotice:ghnaNoticeState,
+    chat:chatLog.slice(-30),chatSeq:chatSeq,
     state:roomStarted?fullStateForMig():null};
 }
 function encryptMigForSeat(seat){
@@ -2494,6 +2850,7 @@ function hostSetup(info){
   migrating=false;expectedSeats=[];reconnectedSeats={};migrationHoldHost=false;
   leavingIntentionally=false;suppressHostLeaving=false;
   guestConns={};guestMigKeys={};designatedSeat=-1;cachedMigPack=null;cachedMigFor=-1;
+  chatLockedSeats={};closeChat();clearChat();
   seatOwners=[myName,null,null,null];
   ensureMigKeys();
   roomSeats=[{name:myName,human:true},
@@ -2546,6 +2903,8 @@ function handleGuestConn(conn){
       var expected=migrationHoldHost&&expectedSeats.indexOf(seat)>-1;
       try{conn.send({type:"welcome",seat:seat,room:roomInfo,started:roomStarted,
         successorSeat:designatedSuccessorSeat()});}catch(e){}
+      /* Recent table talk, once — live messages relay as they come. */
+      try{conn.send({type:"chatHistory",items:chatLog.slice(-30)});}catch(e){}
       if(roomStarted){
         S.humans[seat]=true;NAMES[seat]=name;
         if(roomSeats)roomSeats[seat]={name:name,human:true};
@@ -2604,7 +2963,49 @@ function guestLeft(seat,conn){
     else if(S.phase==="play"&&S.turn===seat&&!S.busy)playTurn();
   }
 }
+/* Chat relay: the host validates every message before the table
+   sees it. During the round only a quick-phrase id is accepted —
+   free text is refused even if a modified client sends it — and
+   after the round (or in the lobby) free text up to 140 chars is
+   relayed. A per-seat rate limit keeps the table talk readable. */
+function hostAcceptChat(seat,kind,phraseId,text){
+  if(chatLockedSeats[seat])return null;
+  var item;
+  if(kind==="quick"){
+    if(!(phraseId>=0&&phraseId<CHAT_PHRASES.length))return null;
+    item={seq:++chatSeq,seat:seat,name:NAMES[seat],kind:"quick",
+      phraseId:phraseId,text:""};
+  }else if(kind==="text"){
+    var free=!roomStarted||(S&&S.phase==="roundEnd");
+    if(!free)return "locked";
+    text=String(text||"").replace(/[\u0000-\u001f\u007f]/g," ").trim().slice(0,140);
+    if(!text)return null;
+    item={seq:++chatSeq,seat:seat,name:NAMES[seat],kind:"text",
+      phraseId:-1,text:text};
+  }else return null;
+  chatLockedSeats[seat]=true;
+  setTimeout(function(){delete chatLockedSeats[seat];},900);
+  addChatItem(item);
+  Object.keys(guestConns).forEach(function(s){
+    try{guestConns[s].send({type:"chat",item:item});}catch(e){}
+  });
+  return item;
+}
+function hostDeliverChat(seat,kind,phraseId,text){ /* the host's own message */
+  var r=hostAcceptChat(seat,kind,phraseId,text);
+  if(r==="locked"){
+    toast("الشات الحر غير بعد الجولة — أثناء الجولة غير العبارات السريعة");
+    updateChatMode();
+  }
+  return !!r&&r!=="locked";
+}
 function handleIntent(seat,msg){
+  if(msg.type==="chat"){
+    var r=hostAcceptChat(seat,msg.kind,+msg.phraseId,msg.text);
+    if(r==="locked"&&guestConns[seat])
+      try{guestConns[seat].send({type:"chatRejected"});}catch(e){}
+    return;
+  }
   if(msg.type==="ping"){
     if(roomStarted&&S)sendSnapshot(seat);else broadcastLobby();
     return;
@@ -2711,6 +3112,7 @@ function migrationLater(fn,ms){
 function leaveRoom(){
   leavingIntentionally=true;
   migrating=false;migrationToken++;
+  closeChat();
   clearMigrationTimers();stopNetTimers();
   clearTimeout(connectTimer);
   if(MODE==="host"){
@@ -2770,7 +3172,8 @@ function joinAsGuest(hostPeerId,info,onFull,onFail,opts){
   opts=opts||{};
   MODE="guest";welcomed=false;
   if(!opts.migrationReconnect){roomStarted=false;lastStateSeq=-1;
-    ghnaNoticeState=null;lastGhnaNoticeSeq=0;hideGhnaNotice();}
+    ghnaNoticeState=null;lastGhnaNoticeSeq=0;hideGhnaNotice();
+    closeChat();clearChat();}
   leavingIntentionally=false;
   var settled=false,token=opts.token;
   function stale(){return token!==undefined&&token!==migrationToken;}
@@ -2995,6 +3398,7 @@ function becomeHostRedeal(meta,claimedPeer){
   roomInfo.hostSeat=mySeat;
   peer=claimedPeer;hostConn=null;guestConns={};welcomed=true;
   guestMigKeys={};designatedSeat=-1;cachedMigPack=null;cachedMigFor=-1;
+  chatSeq=Math.max(chatSeq,lastChatSeq)+1000;chatLockedSeats={};
   leavingIntentionally=false;suppressHostLeaving=false;
   NAMES=(Array.isArray(meta.names)?meta.names:[]).slice(0,4)
     .map(function(n){return cleanName(n)||"لاعب";});
@@ -3054,12 +3458,25 @@ function becomeHost(mig,claimedPeer){
     :{text:"",seq:0};
   lastToastSeq=Math.max(lastToastSeq,toastState.seq);
   modalState=(mig.modal&&typeof mig.modal==="object")
-    ?{title:String(mig.modal.title||"").slice(0,160),
-      lines:String(mig.modal.lines||"").slice(0,300),
-      btn:String(mig.modal.btn||"").slice(0,60)}:null;
+    ?{title:String(mig.modal.title||"").replace(/[<>&]/g,"").slice(0,160),
+      lines:String(mig.modal.lines||"").replace(/[<>&]/g,"").slice(0,300),
+      btn:String(mig.modal.btn||"").replace(/[<>&]/g,"").slice(0,60)}:null;
   namesBeforeMigration.forEach(function(n,i){
     if(i!==mySeat)scrubDepartedName(n);
   });
+  /* Table talk survives the migration; seq stays monotonic so
+     reconnecting guests do not dedupe the new host's messages.
+     Only the departed host reads "Bot" — players who reconnect
+     keep their name on what they said. */
+  chatLog=(Array.isArray(mig.chat)?mig.chat:[])
+    .map(sanitizeChatItem).filter(Boolean).slice(-30);
+  chatLog.forEach(function(item){
+    if(item.name===namesBeforeMigration[oldHost])item.name=BOT_LABEL;
+  });
+  chatSeq=Math.max(chatSeq,lastChatSeq,+mig.chatSeq||0);
+  lastChatSeq=Math.max(lastChatSeq,chatSeq);
+  chatLockedSeats={};
+  renderChatMessages();
 
   if(mig.started&&mig.state){
     var check={names:NAMES.slice(),humans:humans.slice(),seat:mySeat,
@@ -3265,13 +3682,47 @@ function sanitizeSnapshot(msg){
       items:msg.ghnaNotice.items.map(function(g){
         return {player:g.player,suit:g.suit,value:g.value};})};
   }else msg.ghnaNotice=null;
-  if(msg.modal)msg.modal={title:String(msg.modal.title||"").slice(0,160),
-    lines:String(msg.modal.lines||"").slice(0,300),
-    btn:String(msg.modal.btn||"").slice(0,60)};
+  if(msg.modal)msg.modal={
+    title:String(msg.modal.title||"").replace(/[<>&]/g,"").slice(0,160),
+    lines:String(msg.modal.lines||"").replace(/[<>&]/g,"").slice(0,300),
+    btn:String(msg.modal.btn||"").replace(/[<>&]/g,"").slice(0,60)};
   return true;
+}
+function sanitizeChatItem(item){
+  if(!item||typeof item!=="object")return null;
+  if(!(item.seat>=0&&item.seat<4))return null;
+  if(item.kind==="quick"){
+    if(!(item.phraseId>=0&&item.phraseId<CHAT_PHRASES.length))return null;
+    return {seq:Math.max(0,+item.seq||0),seat:item.seat,
+      name:cleanName(item.name)||"لاعب",kind:"quick",
+      phraseId:item.phraseId,text:""};
+  }
+  if(item.kind==="text"){
+    var text=String(item.text||"").replace(/[\u0000-\u001f\u007f]/g," ")
+      .trim().slice(0,140);
+    if(!text)return null;
+    return {seq:Math.max(0,+item.seq||0),seat:item.seat,
+      name:cleanName(item.name)||"لاعب",kind:"text",phraseId:-1,text:text};
+  }
+  return null;
 }
 function handleGuestData(msg){
   lastHostSeen=Date.now();
+  if(msg.type==="chat"){
+    var chatItem=sanitizeChatItem(msg.item);
+    if(chatItem)addChatItem(chatItem);
+    return;
+  }
+  if(msg.type==="chatHistory"){
+    if(Array.isArray(msg.items))
+      mergeChatHistory(msg.items.map(sanitizeChatItem).filter(Boolean));
+    return;
+  }
+  if(msg.type==="chatRejected"){
+    toast("الشات الحر غير بعد الجولة — أثناء الجولة غير العبارات السريعة");
+    updateChatMode();
+    return;
+  }
   if(msg.type==="hostLeaving"){
     rememberTableMeta(msg.room,msg.hostSeat,msg.humans,msg.names,
       msg.started,msg.successorSeat,msg.seats);
@@ -3343,7 +3794,11 @@ function applySnapshot(msg){
       msg.modal.title=String(msg.modal.title||"").split(n).join(BOT_LABEL);
       msg.modal.lines=String(msg.modal.lines||"").split(n).join(BOT_LABEL);
     }
+    chatLog.forEach(function(item){
+      if(item.name===n)item.name=BOT_LABEL;
+    });
   });
+  if(departedNames.length)renderChatMessages();
   $("lobbyModal").classList.remove("on");
   $("roomModal").classList.remove("on");
   if(!$("game").classList.contains("on"))showGameScreen();
@@ -3370,7 +3825,7 @@ function applySnapshot(msg){
     hidePanels();
     if(S.phase==="play"&&S.turn===LOCAL_SEAT&&!S.busy)
       setMsg(S.trick.length===0?"دورك — العب ورقة":"دورك — اختر ورقة (المضاءة مسموحة)");
-    else setMsg(msg.msg||"");
+    else setMsg(sanitizeMsg(msg.msg||""));
   }
   if(S.phase==="bidding")hideGhnaNotice();
   /* Same written "فلان غنى…" the host showed, at the same moment,
