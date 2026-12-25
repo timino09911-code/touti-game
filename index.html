@@ -722,7 +722,7 @@ footer{color:#dccba6}
           <li>شرا 100 أو أكثر: كل الغنا</li>
         </ul>
         <p>هنا كيبان دور زر +20: إلا شرا شريكك بـ70 وعندك كونط، زدتي +20 ولات 90 والغنا ديالك كيتحسب.</p>
-        <p>النقاط ما كتحسب حتى يضغط صاحب الكونط على زر <strong>«غنّي 20»</strong> أو <strong>«غنّي 40 في الأتو»</strong>. ملي يغني، كتبان مكتوبة في الطبلة «فلان غنى 20» أو «فلان غنى 40 في الأتو» مع صوت تنبيه خفيف، والنقاط كتزاد لفريقو. إلا ما ضغطش قبل ما تسالي الجولة، الغنا ما كيتحسبش.</p>
+        <p>النقاط ما كتحسب حتى يضغط صاحب الكونط على زر <strong>«غنّي»</strong>. ملي يغني، كتبان مكتوبة في الطبلة «فلان غنى 20» أو «فلان غنى 40 في الأتو» مع صوت تنبيه خفيف، والنقاط كتزاد لفريقو. إلا ما ضغطش قبل ما تسالي الجولة، الغنا ما كيتحسبش.</p>
       </div>
       <div class="rule-item">
         <h4>6. حساب النقاط</h4>
@@ -790,7 +790,7 @@ footer{color:#dccba6}
           <li>Enchère 100 ou plus : toutes les Ghna</li>
         </ul>
         <p>C'est là que le +20 sert : votre partenaire achète à 70, vous avez un count, vous ajoutez +20 → 90, et votre Ghna compte.</p>
-        <p>Les points ne comptent que lorsque le joueur appuie sur <strong>« Chanter 20 »</strong> ou <strong>« Chanter 40 à l'atout »</strong>. Il s'affiche alors à la table « Untel a chanté 20 » ou « Untel a chanté 40 à l'atout », avec un léger son, et les points sont ajoutés à son équipe. Sans appui avant la fin de la manche, la Ghna ne compte pas.</p>
+        <p>Les points ne comptent que lorsque le joueur appuie sur le bouton <strong>« Chanter »</strong>. Il s'affiche alors à la table « Untel a chanté 20 » ou « Untel a chanté 40 à l'atout », avec un léger son, et les points sont ajoutés à son équipe. Sans appui avant la fin de la manche, la Ghna ne compte pas.</p>
       </div>
       <div class="rule-item">
         <h4>6. Calcul des points</h4>
@@ -1854,14 +1854,16 @@ function renderGhnaActions(){
   el.dir=fr?"ltr":"rtl";
   el.innerHTML=entries.map(function(g){
     var suitName=fr?SUITS[g.suit].fr:SUITS[g.suit].name;
-    var label=fr
-      ?("♪ Chanter "+g.value+(g.value===40?" à l'atout":""))
-      :("♪ غنّي "+g.value+(g.value===40?" في الأتو":""));
-    var small=fr
-      ?("Vous avez le count de "+suitName+" — appuyez pour chanter")
-      :("عندك كونط "+suitName+" — اضغط باش تغني وتتحسب ليك");
-    return '<button type="button" class="ghna-btn" data-suit="'+g.suit+'">'
-      +escNotice(label)+"<small>"+escNotice(small)+"</small></button>";
+    /* The button itself carries one word only — "غنّي" (owner's
+       request); the value and suit stay in the aria-label and are
+       written at the table once he presses. */
+    var label=fr?"Chanter":"غنّي";
+    var aria=fr
+      ?("Chanter "+g.value+(g.value===40?" à l'atout":"")+" — count de "+suitName)
+      :("غنّي "+g.value+(g.value===40?" في الأتو":"")+" — كونط "+suitName);
+    return '<button type="button" class="ghna-btn" data-suit="'+g.suit
+      +'" aria-label="'+escNotice(aria)+'">'
+      +escNotice(label)+"</button>";
   }).join("");
   el.className="ghna-actions on";
   Array.prototype.forEach.call(el.querySelectorAll(".ghna-btn"),function(btn){
@@ -2170,7 +2172,7 @@ function ghnaSound(){
    the end of each round and the victory music at 600 stay as they
    were, and the oud ducks under them. ---- */
 var wantBgMusic=false,bgAudio=null,bgFadeTimer=null,bgDuckTimer=null,bgFallbackTried=false;
-var BG_VOLUME=.22; /* low: a gentle presence under the game */
+var BG_VOLUME=.10; /* very low: just a gentle presence under the game */
 function fadeBgTo(target,ms,done){
   if(!bgAudio)return;
   clearInterval(bgFadeTimer);
@@ -2212,7 +2214,7 @@ function stopBgMusic(){
 }
 function duckMusic(seconds){ /* let applause / victory speak over the oud */
   clearTimeout(bgDuckTimer);
-  if(bgAudio&&wantBgMusic)fadeBgTo(.06,250);
+  if(bgAudio&&wantBgMusic)fadeBgTo(.03,250);
   bgDuckTimer=setTimeout(function(){
     if(bgAudio&&wantBgMusic&&soundOn)fadeBgTo(BG_VOLUME,1200);
   },seconds*1000);
