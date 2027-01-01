@@ -1111,10 +1111,12 @@ function clearTimers(){timers.forEach(clearTimeout);timers=[];}
 /* Every delayed game step records how to resume it in S.resume, so if
    the host leaves mid-step, the player who takes over the table can
    continue from exactly this point instead of restarting the round. */
+var driveDueAt=0;
 function driveLater(resume,ms,fn){
   if(S)S.resume=resume;
+  driveDueAt=Date.now()+ms;
   var t=later(function(){
-    if(S&&S.resume===resume)S.resume=null;
+    if(S&&S.resume===resume){S.resume=null;driveDueAt=0;}
     fn();
   },ms);
   if(MODE==="host"&&typeof broadcastState==="function")broadcastState();
@@ -1138,6 +1140,71 @@ function executeResume(){
   else return false;
   return true;
 }
+/* Anti-stall watchdog (2027-01-02): players reported the game
+   freezing mid-play and having to close/reopen the site. Causes
+   covered: a delayed step whose timer was throttled/lost when the
+   phone locked or the tab went to background (resume overdue),
+   a bot turn with no pending step, a remote human seat whose
+   connection died without a close event (seat becomes a bot and
+   play continues), and a busy trick that never resolved. Human
+   thinking time is never interrupted. */
+function seatConnGone(p){
+  return MODE==="host"&&p!==LOCAL_SEAT&&S&&S.humans&&S.humans[p]
+    &&!(typeof guestConns!=="undefined"&&guestConns[p]);
+}
+function reviveSeat(p){
+  if(seatConnGone(p)){S.humans[p]=false;NAMES[p]=BOT_LABEL;
+    if(typeof roomSeats!=="undefined"&&roomSeats)roomSeats[p]={name:BOT_LABEL,human:false};}
+}
+function gameWatchdog(){
+  if(!S||document.hidden)return;
+  if(MODE==="guest"){
+    /* Ask the host for a fresh snapshot if things look stuck on us. */
+    if(typeof welcomed!=="undefined"&&welcomed&&S.phase==="play"
+       &&S.turn===LOCAL_SEAT&&S.busy&&Date.now()-(window.__busySince||0)>8000){
+      window.__busySince=Date.now();
+      if(typeof sendIntent==="function")sendIntent({type:"ping"});
+    }
+    if(S.phase==="play"&&S.turn===LOCAL_SEAT&&S.busy&&!window.__busySince)
+      window.__busySince=Date.now();
+    if(!(S.phase==="play"&&S.turn===LOCAL_SEAT&&S.busy))window.__busySince=0;
+    return;
+  }
+  if(S.migrationHold)return;
+  if(S.resume){
+    if(driveDueAt&&Date.now()>driveDueAt+4000)executeResume();
+    return;
+  }
+  if(S.phase==="bidding"&&S.turn>=0){
+    reviveSeat(S.turn);
+    if(isBotSeat(S.turn))bidTurn(S.turn);
+  }else if(S.phase==="trump"&&S.bidder>=0){
+    reviveSeat(S.bidder);
+    if(isBotSeat(S.bidder))finishBidding();
+  }else if(S.phase==="play"){
+    if(S.busy&&S.trick.length===4){
+      if(S.busyStage==="collect")clearTrickAndContinue();else resolveTrick();
+    }else if(S.turn>=0&&!S.busy){
+      reviveSeat(S.turn);
+      if(isBotSeat(S.turn))playTurn();
+    }
+  }
+}
+setInterval(gameWatchdog,2000);
+function wakeGame(){
+  if(document.hidden)return;
+  gameWatchdog();
+  if(MODE==="host"&&typeof broadcastState==="function"&&typeof roomStarted!=="undefined"&&roomStarted)broadcastState();
+  if(MODE==="guest"&&typeof sendIntent==="function")sendIntent({type:"ping"});
+  if(typeof peer!=="undefined"&&peer&&peer.disconnected&&!peer.destroyed){
+    try{peer.reconnect();}catch(e){}
+  }
+}
+document.addEventListener("visibilitychange",wakeGame);
+window.addEventListener("pageshow",wakeGame);
+window.addEventListener("online",wakeGame);
+window.addEventListener("focus",wakeGame);
+
 function newMatch(){
   clearTimers();
   var humans,names;
@@ -1168,6 +1235,7 @@ function startRound(){
   S.supported=[false,false,false,false];S.hadSupportChance=[false,false,false,false];S.supportTurn=-1;
   S.resume=null;S.busyStage=null;S.migrationHold=false;
   S.trump=-1;S.bidder=-1;S.trick=[];S.leader=-1;S.turn=-1;S.tricksPlayed=0;
+  S.starter=(S.dealer+1)%4; /* à tour de rôle: starter rotates every round, not the buyer */
   S.roundPoints=[0,0];S.ghnaPoints=0;S.ghnaSuits={};S.ghnaPending=[];S.ghnaTurnSeat=-1;
   S.busy=false;S.collectWinner=-1;
   S.played=[];S.voids=[[false,false,false,false],[false,false,false,false],[false,false,false,false],[false,false,false,false]];
@@ -1279,7 +1347,7 @@ function finishBidding(){
   }
 }
 function chooseTrump(suit){
-  S.trump=suit;S.phase="play";S.leader=S.bidder;S.turn=S.bidder;
+  S.trump=suit;S.phase="play";S.starter=(S.starter>=0&&S.starter<4)?S.starter:(S.dealer+1)%4;S.leader=S.starter;S.turn=S.starter;
   /* Manual Ghna: counts held by the buyer or his partner are
      recorded, but no box shows yet. The "غنّي" box (40 / 20, the
      held count lit) activates for a holder — buyer or partner,
@@ -1296,7 +1364,7 @@ function chooseTrump(suit){
      broadcast text names the buyer; on the buyer's own screen it
      reads "شريت" — the same in the three modes (a guest buyer
      derives it from the snapshot, see applySnapshot). */
-  setMsg("<span class='hl'>"+escName(S.bidder)+"</span> شرا بـ<span class='hl'>"+S.highBid+"</span> — الأتو <span class='hl'>"+SUITS[suit].name+"</span>");
+  setMsg("<span class='hl'>"+escName(S.bidder)+"</span> شرا بـ<span class='hl'>"+S.highBid+"</span> — الأتو <span class='hl'>"+SUITS[suit].name+"</span> — كيبدا <span class='hl'>"+escName(S.starter)+"</span>");
   if(S.bidder===LOCAL_SEAT)
     setLocalMsg("شريت بـ<span class='hl'>"+S.highBid+"</span> — الأتو <span class='hl'>"+SUITS[suit].name+"</span>");
   beep(780,.12);
@@ -1972,14 +2040,17 @@ function ghnaNoticeHtml(notice){
   var fr=curLang()==="fr";
   return notice.items.map(function(g){
     var title;
+    var suitName=(g.suit>=0&&g.suit<4)?(fr?SUITS[g.suit].fr:SUITS[g.suit].name):"";
     if(fr){
       title=(g.player===LOCAL_SEAT
         ?"Vous avez chanté "
-        :escNotice(noticeName(g.player))+" a chanté ")+g.value;
+        :escNotice(noticeName(g.player))+" a chanté ")+g.value
+        +(suitName?" en "+escNotice(suitName):"");
     }else{
       title=(g.player===LOCAL_SEAT
         ?"غنيت "
-        :escNotice(noticeName(g.player))+" غنى ")+g.value;
+        :escNotice(noticeName(g.player))+" غنى ")+g.value
+        +(suitName?" في "+escNotice(suitName):"");
     }
     return '<span class="ghna-title">♪ '+title+'</span>';
   }).join("");
@@ -2867,7 +2938,7 @@ function fullStateForMig(){
     scores:S.scores,dealer:S.dealer,round:S.round,phase:S.phase,
     highBid:S.highBid,highBidder:S.highBidder,passed:S.passed,signals:S.signals,
     supported:S.supported,hadSupportChance:S.hadSupportChance,supportTurn:S.supportTurn,
-    trump:S.trump,bidder:S.bidder,trick:S.trick,leader:S.leader,turn:S.turn,
+    trump:S.trump,bidder:S.bidder,trick:S.trick,leader:S.leader,turn:S.turn,starter:S.starter,
     tricksPlayed:S.tricksPlayed,roundPoints:S.roundPoints,
     ghnaPoints:S.ghnaPoints,ghnaSuits:S.ghnaSuits,ghnaPending:S.ghnaPending,
     ghnaTurnSeat:S.ghnaTurnSeat,busy:S.busy,busyStage:S.busyStage,
@@ -3356,7 +3427,7 @@ function snapshotFor(seat){
 }
 function sendSnapshot(seat){
   var conn=guestConns[seat];
-  if(conn)try{conn.send(snapshotFor(seat));}catch(e){}
+  if(conn){stateSeq++;try{conn.send(snapshotFor(seat));}catch(e){}}
 }
 function broadcastState(){
   if(MODE!=="host"||!roomStarted||!S)return;
@@ -3953,6 +4024,7 @@ function sanitizeSnapshot(msg){
     :[[false,false,false,false],[false,false,false,false],
       [false,false,false,false],[false,false,false,false]];
   st.ghnaTurnSeat=(st.ghnaTurnSeat>=0&&st.ghnaTurnSeat<4)?st.ghnaTurnSeat:-1;
+  st.starter=(st.starter>=0&&st.starter<4)?st.starter:((st.dealer+1)%4);
   st.busy=!!st.busy;
   st.busyStage=(st.busyStage==="resolve"||st.busyStage==="collect")
     ?st.busyStage:null;
